@@ -54,7 +54,7 @@ export GOOGLE_ANALYTICS_ID=G-XXXXXXXXXX
 docker run -d \
   -e GOOGLE_ANALYTICS_ID=G-XXXXXXXXXX \
   ...其他选项...
-  calciumion/new-api:latest
+  ghcr.io/lcyluke/tokenhub:latest
 ```
 
 #### 3. Restart the Application
@@ -157,7 +157,7 @@ You can also view the page source code and look for the injected scripts in the 
 
 ```bash
 # Check if environment variables are set
-docker exec new-api env | grep -E "GOOGLE_ANALYTICS|UMAMI"
+docker exec tokenhub env | grep -E "GOOGLE_ANALYTICS|UMAMI"
 ```
 
 ---

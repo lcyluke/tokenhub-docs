@@ -124,8 +124,8 @@ Treat hook arguments and nested values as read-only. Return updated values expli
 Validate the source code using the TokenHub executable that includes the plugin CLI:
 
 ```bash
-new-api plugin lint plugin.js
-new-api plugin test plugin.js --fixture golden.json
+tokenhub plugin lint plugin.js
+tokenhub plugin test plugin.js --fixture golden.json
 ```
 
 Save the following content as `golden.json`, covering model mapping, invalid input, and unknown states:

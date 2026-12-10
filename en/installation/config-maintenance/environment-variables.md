@@ -20,12 +20,12 @@ This document lists all environment variables supported by TokenHub and explains
 
 | Environment Variable | Description | Default | Example |
 | -------------------- | ----------- | ------- | ------- |
-| `SQL_DSN` | Database connection string | SQLite (`one-api.db`) | PostgreSQL (recommended) `SQL_DSN=postgresql://root:123456@postgres:5432/new-api` \| MySQL `SQL_DSN=root:123456@tcp(localhost:3306)/new-api` |
+| `SQL_DSN` | Database connection string | SQLite (`one-api.db`) | PostgreSQL (recommended) `SQL_DSN=postgresql://root:123456@postgres:5432/tokenhub` \| MySQL `SQL_DSN=root:123456@tcp(localhost:3306)/tokenhub` |
 | `SQL_MAX_IDLE_CONNS` | Maximum number of idle connections in the pool | `100` | `SQL_MAX_IDLE_CONNS=50` |
 | `SQL_MAX_OPEN_CONNS` | Maximum number of open connections in the pool | `1000` | `SQL_MAX_OPEN_CONNS=500` |
 | `SQL_MAX_LIFETIME` | Maximum connection lifetime (seconds) | `60` | `SQL_MAX_LIFETIME=120` |
 | `LOG_SQL_DSN` | Connection string for a separate database that stores the log table | - | `LOG_SQL_DSN=postgresql://root:123456@postgres:5432/oneapi_logs` |
-| `SQLITE_PATH` | SQLite database path | `one-api.db` | `SQLITE_PATH=/var/lib/new-api/new-api.db` |
+| `SQLITE_PATH` | SQLite database path | `one-api.db` | `SQLITE_PATH=/var/lib/tokenhub/tokenhub.db` |
 
 > [!NOTE]
 > **Database Recommendation**
@@ -218,10 +218,10 @@ The database is the sole source of truth for dashboard session state. The TTL of
 | Environment Variable | Description | Default | Example |
 | -------------------- | ----------- | ------- | ------- |
 | `PYROSCOPE_URL` | Pyroscope server URL. Leave blank to disable profiling. | - | `PYROSCOPE_URL=http://pyroscope:4040` |
-| `PYROSCOPE_APP_NAME` | Application name reported to Pyroscope | `new-api` | `PYROSCOPE_APP_NAME=my-api` |
+| `PYROSCOPE_APP_NAME` | Application name reported to Pyroscope | `tokenhub` | `PYROSCOPE_APP_NAME=my-api` |
 | `PYROSCOPE_BASIC_AUTH_USER` | Pyroscope Basic Auth username | - | `PYROSCOPE_BASIC_AUTH_USER=admin` |
 | `PYROSCOPE_BASIC_AUTH_PASSWORD` | Pyroscope Basic Auth password | - | `PYROSCOPE_BASIC_AUTH_PASSWORD=secret` |
-| `HOSTNAME` | Hostname label reported to Pyroscope | `new-api` | `HOSTNAME=node-1` |
+| `HOSTNAME` | Hostname label reported to Pyroscope | `tokenhub` | `HOSTNAME=node-1` |
 | `PYROSCOPE_MUTEX_RATE` | Mutex profiling sampling rate | `5` | `PYROSCOPE_MUTEX_RATE=10` |
 | `PYROSCOPE_BLOCK_RATE` | Block profiling sampling rate | `5` | `PYROSCOPE_BLOCK_RATE=10` |
 
@@ -304,8 +304,8 @@ The following example shows how to set environment variables in a Docker Compose
 
 ```yaml
 services:
-  new-api:
-    image: calciumion/new-api:latest
+  tokenhub:
+    image: ghcr.io/lcyluke/tokenhub:latest
     environment:
       - TZ=Asia/Shanghai
       - SQL_DSN=postgresql://newapi:123456@postgres:5432/oneapi

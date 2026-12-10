@@ -7,7 +7,7 @@ This document provides methods and best practices for updating the TokenHub syst
 Before updating the system, it is recommended to perform the following preparations:
 
 1.  **Back up data**: Back up your database and important configuration files
-2.  **Check update logs**: Review the update content for the latest version on [GitHub Releases](https://github.com/Calcium-Ion/new-api/releases)
+2.  **Check update logs**: Review the update content for the latest version on [GitHub Releases](https://github.com/lcyluke/tokenhub/releases)
 3.  **Check compatibility**: Confirm whether the new version is compatible with your existing plugins, integrations, or custom configurations
 4.  **Choose an appropriate time**: Perform the update during off-peak hours to minimize impact on users
 
@@ -19,18 +19,18 @@ If you have deployed TokenHub using a single Docker container, you can update by
 
 ```shell
 # 拉取最新镜像
-docker pull calciumion/new-api:latest
+docker pull ghcr.io/lcyluke/tokenhub:latest
 
 # 停止并移除旧容器
-docker stop new-api
-docker rm new-api
+docker stop tokenhub
+docker rm tokenhub
 
 # 使用相同的参数重新运行容器
-docker run --name new-api -d --restart always \
+docker run --name tokenhub -d --restart always \
   -p 3000:3000 \
   -e TZ=Asia/Shanghai \
   -v /your/data/path:/data \
-  calciumion/new-api:latest
+  ghcr.io/lcyluke/tokenhub:latest
 ```
 
 > [!WARNING]
@@ -46,7 +46,7 @@ If you are deploying using Docker Compose (see [Docker Compose Configuration Ins
 
 ```shell
 # 进入项目目录
-cd new-api
+cd tokenhub
 
 # 拉取最新镜像
 docker compose pull
@@ -86,7 +86,7 @@ If you have deployed TokenHub by compiling from source code, the update steps ar
 
 ```shell
 # 进入项目目录
-cd new-api
+cd tokenhub
 
 # 拉取最新代码
 git pull
@@ -98,10 +98,10 @@ bun run build
 cd ..
 
 # Compile backend after web/dist is ready
-go build -o new-api
+go build -o tokenhub
 
 # 重启服务
-./new-api --port 3000
+./tokenhub --port 3000
 ```
 
 ## Multi-node Deployment Update Strategy
@@ -139,25 +139,25 @@ If issues arise after an update, you can roll back to a previous stable version:
 
 ```shell
 # 拉取特定版本的镜像
-docker pull calciumion/new-api:v1.x.x
+docker pull ghcr.io/lcyluke/tokenhub:v1.x.x
 
 # 停止并移除当前容器
-docker stop new-api
-docker rm new-api
+docker stop tokenhub
+docker rm tokenhub
 
 # 使用旧版本镜像重新创建容器
-docker run --name new-api -d --restart always \
+docker run --name tokenhub -d --restart always \
   -p 3000:3000 \
   -e TZ=Asia/Shanghai \
   -v /your/data/path:/data \
-  calciumion/new-api:v1.x.x
+  ghcr.io/lcyluke/tokenhub:v1.x.x
 ```
 
 ### Source Code Rollback
 
 ```shell
 # 进入项目目录
-cd new-api
+cd tokenhub
 
 # 切换到特定版本
 git checkout v1.x.x
@@ -169,10 +169,10 @@ bun run build
 cd ..
 
 # Recompile backend after web/dist is ready
-go build -o new-api
+go build -o tokenhub
 
 # 重启服务
-./new-api --port 3000
+./tokenhub --port 3000
 ```
 
 ## Common Issues
@@ -202,7 +202,7 @@ For users who wish to automate updates, Watchtower can be used to automatically 
 ```shell
 docker run --rm -v /var/run/docker.sock:/var/run/docker.sock \
   containrrr/watchtower -c \
-  --run-once new-api
+  --run-once tokenhub
 ```
 
 > [!WARNING]

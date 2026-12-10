@@ -2,6 +2,10 @@
 
 > Choose the deployment method that suits you
 
+> [!IMPORTANT]
+> The TokenHub repository `github.com/lcyluke/tokenhub` and the image `ghcr.io/lcyluke/tokenhub` are currently available to team members only.
+> Sign in before pulling the image: `echo <GitHub personal token> | docker login ghcr.io -u <GitHub username> --password-stdin` (the token needs `read:packages`).
+
 ## Overview
 
 TokenHub supports multiple deployment methods. You can choose the most suitable solution based on your technical background and usage scenario.

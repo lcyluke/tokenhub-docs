@@ -6,7 +6,7 @@
 
 管理员需要先[安装插件](installation.md)、[配置渠道](configuration.md)和[设置价格](billing.md)。调用者使用**自己 TokenHub 实例的 API 密钥**，并确认密钥可访问相应模型和分组。
 
-本页中的 `https://your-newapi.example` 是实例地址占位符，不是官网。官网用于浏览和下载插件；实际生成请求发往你配置的实例。
+本页中的 `https://your-tokenhub.example` 是实例地址占位符，不是官网。官网用于浏览和下载插件；实际生成请求发往你配置的实例。
 
 在[插件市场](README.md)详情中查看插件支持的端点与模型。并非每个插件都支持下面列出的全部协议。
 
@@ -22,8 +22,8 @@
 ### 提交任务
 
 ```bash
-curl 'https://your-newapi.example/v1/tasks/<plugin-key>' \
-  -H 'Authorization: Bearer <NEW_API_KEY>' \
+curl 'https://your-tokenhub.example/v1/tasks/<plugin-key>' \
+  -H 'Authorization: Bearer <TOKENHUB_API_KEY>' \
   -H 'Content-Type: application/json' \
   -d '{
     "model": "<model>",
@@ -31,7 +31,7 @@ curl 'https://your-newapi.example/v1/tasks/<plugin-key>' \
   }'
 ```
 
-替换 `<plugin-key>`、`<model>` 和 `<NEW_API_KEY>`。`model` 是必填项，其余字段由所选插件的请求构造逻辑决定。上面是请求结构示意，具体插件可能要求图片、视频、时长或其他字段；不是任意插件都接受仅有 `prompt` 的请求。
+替换 `<plugin-key>`、`<model>` 和 `<TOKENHUB_API_KEY>`。`model` 是必填项，其余字段由所选插件的请求构造逻辑决定。上面是请求结构示意，具体插件可能要求图片、视频、时长或其他字段；不是任意插件都接受仅有 `prompt` 的请求。
 
 通用提交响应包含 TokenHub 生成的公开任务 ID，例如：
 
@@ -50,8 +50,8 @@ curl 'https://your-newapi.example/v1/tasks/<plugin-key>' \
 ### 查询状态
 
 ```bash
-curl 'https://your-newapi.example/v1/tasks/<public-task-id>' \
-  -H 'Authorization: Bearer <NEW_API_KEY>'
+curl 'https://your-tokenhub.example/v1/tasks/<public-task-id>' \
+  -H 'Authorization: Bearer <TOKENHUB_API_KEY>'
 ```
 
 查询响应直接包含 `task_id`、`platform`、`status`、`progress`、`fail_reason`、`created_at` 和 `finished_at`。任务可能经过 `NOT_START`、`SUBMITTED`、`QUEUED`、`IN_PROGRESS`，最终进入 `SUCCESS` 或 `FAILURE`。
@@ -61,8 +61,8 @@ curl 'https://your-newapi.example/v1/tasks/<public-task-id>' \
 ### 获取产物
 
 ```bash
-curl 'https://your-newapi.example/v1/tasks/<public-task-id>/artifacts' \
-  -H 'Authorization: Bearer <NEW_API_KEY>'
+curl 'https://your-tokenhub.example/v1/tasks/<public-task-id>/artifacts' \
+  -H 'Authorization: Bearer <TOKENHUB_API_KEY>'
 ```
 
 插件支持产物时，响应的 `artifacts` 数组包含稳定的 `key`、`type`、可选 `mime_type` 和 `content_url`。使用实际返回的 key，不要假设所有插件都使用 `video`。
@@ -70,8 +70,8 @@ curl 'https://your-newapi.example/v1/tasks/<public-task-id>/artifacts' \
 可以读取返回的 `content_url`，也可以通过带 API 密钥的内容接口下载：
 
 ```bash
-curl 'https://your-newapi.example/v1/tasks/<public-task-id>/artifacts/<artifact-key>/content' \
-  -H 'Authorization: Bearer <NEW_API_KEY>' \
+curl 'https://your-tokenhub.example/v1/tasks/<public-task-id>/artifacts/<artifact-key>/content' \
+  -H 'Authorization: Bearer <TOKENHUB_API_KEY>' \
   --output result.bin
 ```
 
@@ -96,8 +96,8 @@ curl 'https://your-newapi.example/v1/tasks/<public-task-id>/artifacts/<artifact-
 声明 `openai_image` 的插件可接管支持模型的图片生成与编辑。两种操作都在当前请求中等待结果，不返回供图片协议轮询的任务句柄，也不声明 Responses 的 `stream` / `sync` / `background` 模式。生成使用 JSON；编辑可使用 JSON 或 multipart，具体字段由插件决定。
 
 ```bash
-curl 'https://your-newapi.example/v1/images/generations' \
-  -H 'Authorization: Bearer <NEW_API_KEY>' \
+curl 'https://your-tokenhub.example/v1/images/generations' \
+  -H 'Authorization: Bearer <TOKENHUB_API_KEY>' \
   -H 'Content-Type: application/json' \
   -d '{
     "model": "<supported-image-model>",
@@ -106,8 +106,8 @@ curl 'https://your-newapi.example/v1/images/generations' \
     "response_format": "b64_json"
   }'
 
-curl 'https://your-newapi.example/v1/images/edits' \
-  -H 'Authorization: Bearer <NEW_API_KEY>' \
+curl 'https://your-tokenhub.example/v1/images/edits' \
+  -H 'Authorization: Bearer <TOKENHUB_API_KEY>' \
   --form-string 'model=<supported-image-model>' \
   -F 'prompt=将两张参考图片组合成一幅插画' \
   -F 'image[]=@reference-1.png' \
@@ -127,16 +127,16 @@ curl 'https://your-newapi.example/v1/images/edits' \
 只有声明 `openai_video` 的插件才会参与此协议的路由。
 
 ```bash
-curl 'https://your-newapi.example/v1/videos' \
-  -H 'Authorization: Bearer <NEW_API_KEY>' \
+curl 'https://your-tokenhub.example/v1/videos' \
+  -H 'Authorization: Bearer <TOKENHUB_API_KEY>' \
   -H 'Content-Type: application/json' \
   -d '{
     "model": "<supported-video-model>",
     "prompt": "海边日出，缓慢向前移动的镜头"
   }'
 
-curl 'https://your-newapi.example/v1/videos/<video-id>' \
-  -H 'Authorization: Bearer <NEW_API_KEY>'
+curl 'https://your-tokenhub.example/v1/videos/<video-id>' \
+  -H 'Authorization: Bearer <TOKENHUB_API_KEY>'
 ```
 
 协议入口支持 JSON 或 multipart，具体字段和格式仍取决于插件的解码逻辑。产物内容接口为 `GET /v1/videos/{video-id}/content`，也支持 HEAD。
@@ -156,8 +156,8 @@ Video 查询可以保留插件提供的扩展字段，标准的 ID、模型、�
 下面以支持 `background` 的插件为例：
 
 ```bash
-curl 'https://your-newapi.example/v1/responses' \
-  -H 'Authorization: Bearer <NEW_API_KEY>' \
+curl 'https://your-tokenhub.example/v1/responses' \
+  -H 'Authorization: Bearer <TOKENHUB_API_KEY>' \
   -H 'Content-Type: application/json' \
   -d '{
     "model": "<supported-responses-model>",
@@ -165,8 +165,8 @@ curl 'https://your-newapi.example/v1/responses' \
     "background": true
   }'
 
-curl 'https://your-newapi.example/v1/responses/<response-id>' \
-  -H 'Authorization: Bearer <NEW_API_KEY>'
+curl 'https://your-tokenhub.example/v1/responses/<response-id>' \
+  -H 'Authorization: Bearer <TOKENHUB_API_KEY>'
 ```
 
 请求内容必须符合该插件的 `decodeRequest` 约定。未声明的模式会在渠道选择阶段被拒绝，不会因为都属于 Responses 协议就自动获得流式或后台能力。查询已创建 Response 是独立操作，不是第四种模式。

@@ -15,10 +15,10 @@
 
 ```shell
 # 下载项目源码
-git clone https://github.com/QuantumNous/new-api.git
+git clone https://github.com/lcyluke/tokenhub.git
 
 # 进入项目目录
-cd new-api
+cd tokenhub
 
 # 根据需要编辑 docker-compose.yml 文件
 # 使用nano编辑器
@@ -40,8 +40,8 @@ nano docker-compose.yml
 1. 创建一个目录用于TokenHub部署：
 
 ```shell
-mkdir new-api
-cd new-api
+mkdir tokenhub
+cd tokenhub
 ```
 
 1. 在该目录中创建`docker-compose.yml`文件
@@ -81,10 +81,10 @@ docker compose up -d
 docker compose logs -f
 ```
 
-- **指定服务日志**（示例：`new-api`、`postgres`、`redis`）
+- **指定服务日志**（示例：`tokenhub`、`postgres`、`redis`）
 
 ```bash
-docker compose logs -f new-api
+docker compose logs -f tokenhub
 docker compose logs -f postgres
 docker compose logs -f redis
 ```
@@ -92,19 +92,19 @@ docker compose logs -f redis
 - **仅查看最近 N 行**
 
 ```bash
-docker compose logs --tail=100 new-api
+docker compose logs --tail=100 tokenhub
 ```
 
 - **查看最近一段时间内的日志**
 
 ```bash
-docker compose logs --since=10m new-api
+docker compose logs --since=10m tokenhub
 ```
 
 - **显示时间戳**
 
 ```bash
-docker compose logs -f -t new-api
+docker compose logs -f -t tokenhub
 ```
 
 - **前台模式调试（随启动实时输出日志）**
@@ -112,7 +112,7 @@ docker compose logs -f -t new-api
 ```bash
 docker compose up
 # 或仅启动并跟随某个服务
-docker compose up new-api
+docker compose up tokenhub
 ```
 
 按 Ctrl+C 退出前台模式（会停止相应服务）。后台运行请使用 `-d`。
@@ -123,10 +123,10 @@ docker compose up new-api
 docker compose ps
 ```
 
-- **使用容器名查看日志**（当 `container_name` 已设置，如配置里的 `new-api`）
+- **使用容器名查看日志**（当 `container_name` 已设置，如配置里的 `tokenhub`）
 
 ```bash
-docker logs -f new-api
+docker logs -f tokenhub
 ```
 
 ## 停止服务

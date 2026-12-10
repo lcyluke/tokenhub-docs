@@ -58,7 +58,7 @@ Ensure the Pyroscope service is accessible and record its address (e.g., `http:/
 ```yaml
 environment:
   - PYROSCOPE_URL=http://localhost:4040
-  - PYROSCOPE_APP_NAME=new-api
+  - PYROSCOPE_APP_NAME=tokenhub
   - PYROSCOPE_BASIC_AUTH_USER=your-user
   - PYROSCOPE_BASIC_AUTH_PASSWORD=your-password
   - PYROSCOPE_MUTEX_RATE=5
@@ -70,7 +70,7 @@ environment:
 
 ```bash
 export PYROSCOPE_URL=http://localhost:4040
-export PYROSCOPE_APP_NAME=new-api
+export PYROSCOPE_APP_NAME=tokenhub
 export PYROSCOPE_BASIC_AUTH_USER=your-user
 export PYROSCOPE_BASIC_AUTH_PASSWORD=your-password
 export PYROSCOPE_MUTEX_RATE=5
@@ -103,7 +103,7 @@ Restart the application to apply changes.
 
 ```bash
 # Check env vars
-docker exec new-api env | grep -E "PPROF|PYROSCOPE"
+docker exec tokenhub env | grep -E "PPROF|PYROSCOPE"
 ```
 
 ---

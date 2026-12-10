@@ -23,12 +23,12 @@ This document provides detailed steps for deploying TokenHub using Docker.
 PostgreSQL is the preferred database for production deployments:
 
 ```shell
-docker run --name new-api -d --restart always \
+docker run --name tokenhub -d --restart always \
   -p 3000:3000 \
   -e SQL_DSN="postgresql://username:password@database-host:5432/database-name" \
   -e TZ=Asia/Shanghai \
   -v /your/data/path:/data \
-  calciumion/new-api:latest
+  ghcr.io/lcyluke/tokenhub:latest
 ```
 
 > [!NOTE]
@@ -40,22 +40,22 @@ docker run --name new-api -d --restart always \
 ### Using MySQL (Compatible)
 
 ```shell
-docker run --name new-api -d --restart always \
+docker run --name tokenhub -d --restart always \
   -p 3000:3000 \
   -e SQL_DSN="username:password@tcp(database-host:3306)/database-name" \
   -e TZ=Asia/Shanghai \
   -v /your/data/path:/data \
-  calciumion/new-api:latest
+  ghcr.io/lcyluke/tokenhub:latest
 ```
 
 ### Using SQLite (Testing Only)
 
 ```shell
-docker run --name new-api -d --restart always \
+docker run --name tokenhub -d --restart always \
   -p 3000:3000 \
   -e TZ=Asia/Shanghai \
   -v /your/data/path:/data \
-  calciumion/new-api:latest
+  ghcr.io/lcyluke/tokenhub:latest
 ```
 
 > [!WARNING]

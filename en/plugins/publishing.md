@@ -90,11 +90,11 @@ Release notes describe actual capabilities, behavioral changes, fixes, and migra
 
 ## Generating Market Index
 
-`index.json` is compiled derived data, **do not edit manually**. The indexing tool relies on a sibling `new-api` checkout:
+`index.json` is compiled derived data, **do not edit manually**. The indexing tool relies on a sibling `tokenhub` checkout:
 
 ```text
 workspace/
-├── new-api/
+├── tokenhub/
 └── new-api-plugins/
 ```
 

@@ -22,12 +22,12 @@
 生产环境优先推荐 PostgreSQL：
 
 ```shell
-docker run --name new-api -d --restart always \
+docker run --name tokenhub -d --restart always \
   -p 3000:3000 \
   -e SQL_DSN="postgresql://用户名:密码@数据库地址:5432/数据库名" \
   -e TZ=Asia/Shanghai \
   -v /your/data/path:/data \
-  calciumion/new-api:latest
+  ghcr.io/lcyluke/tokenhub:latest
 ```
 
 > [!NOTE]
@@ -39,22 +39,22 @@ docker run --name new-api -d --restart always \
 ### 使用 MySQL 数据库（兼容）
 
 ```shell
-docker run --name new-api -d --restart always \
+docker run --name tokenhub -d --restart always \
   -p 3000:3000 \
   -e SQL_DSN="用户名:密码@tcp(数据库地址:3306)/数据库名" \
   -e TZ=Asia/Shanghai \
   -v /your/data/path:/data \
-  calciumion/new-api:latest
+  ghcr.io/lcyluke/tokenhub:latest
 ```
 
 ### 使用 SQLite 数据库（仅测试）
 
 ```shell
-docker run --name new-api -d --restart always \
+docker run --name tokenhub -d --restart always \
   -p 3000:3000 \
   -e TZ=Asia/Shanghai \
   -v /your/data/path:/data \
-  calciumion/new-api:latest
+  ghcr.io/lcyluke/tokenhub:latest
 ```
 
 > [!WARNING]

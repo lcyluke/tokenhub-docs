@@ -54,7 +54,7 @@ export GOOGLE_ANALYTICS_ID=G-XXXXXXXXXX
 docker run -d \
   -e GOOGLE_ANALYTICS_ID=G-XXXXXXXXXX \
   ...其他选项...
-  calciumion/new-api:latest
+  ghcr.io/lcyluke/tokenhub:latest
 ```
 
 #### 3. 重启应用
@@ -157,7 +157,7 @@ environment:
 
 ```bash
 # 检查环境变量是否设置
-docker exec new-api env | grep -E "GOOGLE_ANALYTICS|UMAMI"
+docker exec tokenhub env | grep -E "GOOGLE_ANALYTICS|UMAMI"
 ```
 
 ---

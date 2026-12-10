@@ -40,7 +40,7 @@ New API adopts the **GNU AGPLv3** open-source license. It can be used for free a
 
 > [!WARNING]
 > Before using New API, please read the full license terms in the [project
-> LICENSE](https://github.com/QuantumNous/new-api/blob/main/LICENSE).
+> LICENSE](https://github.com/lcyluke/tokenhub/blob/main/LICENSE).
 
 ### Open-Source License (AGPLv3)
 
@@ -68,7 +68,7 @@ All contributions to New API are licensed under AGPLv3.
 ### Additional Terms
 
 - License policies may be updated through official channels (GitHub, website).
-- In case of dispute, please refer to the official [LICENSE](https://github.com/QuantumNous/new-api/blob/main/LICENSE) document.
+- In case of dispute, please refer to the official [LICENSE](https://github.com/lcyluke/tokenhub/blob/main/LICENSE) document.
 
 ## Disclaimer
 

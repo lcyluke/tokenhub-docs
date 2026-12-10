@@ -203,7 +203,7 @@
 <div className="[&_table]:min-w-[36rem] [&_td:first-child]:whitespace-nowrap [&_th]:whitespace-nowrap">
 | 区域 | 定义 | 显示条件 | 备注 |
 | --- | --- | --- | --- |
-| 调用示例 | 调用该模型的示例代码，可选 cURL、Python、TypeScript、JavaScript。 | 模型支持多种端点时，先选择端点类型。 | 示例中的地址为站点设置的服务器地址；请将示例中的密钥占位符（如 `$NEW_API_KEY`、`<YOUR_API_KEY>`）替换为在 API 密钥页创建的密钥。点击代码右上角的按钮复制。 |
+| 调用示例 | 调用该模型的示例代码，可选 cURL、Python、TypeScript、JavaScript。 | 模型支持多种端点时，先选择端点类型。 | 示例中的地址为站点设置的服务器地址；请将示例中的密钥占位符（如 `$TOKENHUB_API_KEY`、`<YOUR_API_KEY>`）替换为在 API 密钥页创建的密钥。点击代码右上角的按钮复制。 |
 | 身份验证 | 请求头的写法。 | 始终显示。 | 请求需带 `Authorization: Bearer <TOKEN>`；Anthropic 格式的端点也可使用 `x-api-key`。说明中的「令牌」即 API 密钥。 |
 | 支持的参数 | 按模型类型（对话、推理、嵌入、图片、视频）列出的常用请求参数。 | 所有模型均显示。 | 参考示例，并非该模型实际支持的参数清单，以 API 文档为准。 |
 | 速率限制 | 各分组的 RPM、TPM、RPD 数值。 | 所有模型均显示。 | 参考示例，不代表本站的实际限制；实际限制由管理员设置。 |

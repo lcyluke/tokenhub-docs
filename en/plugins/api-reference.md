@@ -41,7 +41,7 @@
 
 ### Request processing
 
-In `meta.scope`, `models` accepts up to 100 distinct names of 1 to 128 characters and `channelTypes` up to 64 distinct positive new-api channel type numbers. Supply at least one model or channel type. An empty or omitted list leaves that dimension unrestricted.
+In `meta.scope`, `models` accepts up to 100 distinct names of 1 to 128 characters and `channelTypes` up to 64 distinct positive tokenhub channel type numbers. Supply at least one model or channel type. An empty or omitted list leaves that dimension unrestricted.
 
 A hook on another host may receive `ctx.client` (the recognized application) and `ctx.session` (an object with `id` and `turn`). TokenHub leaves both fields unset.
 

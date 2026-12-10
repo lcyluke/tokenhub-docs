@@ -128,4 +128,4 @@ head -c 16 /dev/urandom | xxd -p
 - [环境变量配置](../config-maintenance/environment-variables.md)
 - [Docker Compose 部署](docker-compose-installation.md)
 - [常见问题](../../support/faq.md)
-- [GitHub 仓库](https://github.com/QuantumNous/new-api)
+- [GitHub 仓库](https://github.com/lcyluke/tokenhub)

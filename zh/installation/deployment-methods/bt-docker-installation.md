@@ -30,7 +30,7 @@
 2. 搜索并找到 **New-API**
 3. 点击 **安装**
 4. 配置以下基本选项：
-   - **容器名称**：可自定义，默认为 `new-api`
+   - **容器名称**：可自定义，默认为 `tokenhub`
    - **端口映射**：默认为 `3000:3000`
    - **环境变量**：
      - `SESSION_SECRET`：会话密钥（**必填**，多机部署时必须一致）
@@ -43,15 +43,15 @@
 
 适合需要更多自定义配置的场景。
 
-1. 在宝塔面板中创建网站目录，如 `/www/wwwroot/new-api`
+1. 在宝塔面板中创建网站目录，如 `/www/wwwroot/tokenhub`
 2. 创建 `docker-compose.yml` 文件：
 
 ```yaml
 version: '3'
 services:
-  new-api:
-    image: calciumion/new-api:latest
-    container_name: new-api
+  tokenhub:
+    image: ghcr.io/lcyluke/tokenhub:latest
+    container_name: tokenhub
     restart: always
     ports:
       - "3000:3000"
@@ -65,7 +65,7 @@ services:
 3. 通过 SSH 终端进入目录并启动：
 
 ```bash
-cd /www/wwwroot/new-api
+cd /www/wwwroot/tokenhub
 docker-compose up -d
 ```
 
@@ -78,12 +78,12 @@ docker-compose up -d
 
 1. 在宝塔面板 Docker 功能中，点击 **镜像管理**
 2. 点击 **获取镜像** → **拉取镜像**
-3. 输入镜像名称：`calciumion/new-api:latest`
+3. 输入镜像名称：`ghcr.io/lcyluke/tokenhub:latest`
 4. 点击 **提交**，等待镜像拉取完成
 5. 拉取完成后，进入 **容器列表**，点击 **创建容器**
 6. 填写以下信息：
-   - **容器名称**：`new-api`（可自定义）
-   - **镜像**：选择刚刚拉取的 `calciumion/new-api:latest`
+   - **容器名称**：`tokenhub`（可自定义）
+   - **镜像**：选择刚刚拉取的 `ghcr.io/lcyluke/tokenhub:latest`
    - **端口映射**：添加 `3000:3000`
    - **目录映射**：添加 `/your/host/path:/data`（替换为您的主机路径）
    - **环境变量**：根据需要添加
@@ -141,7 +141,7 @@ volumes:
 
 ```bash
 # 拉取最新镜像
-docker pull calciumion/new-api:latest
+docker pull ghcr.io/lcyluke/tokenhub:latest
 
 # 使用 Docker Compose 重启
 docker-compose down && docker-compose up -d
@@ -154,4 +154,4 @@ docker-compose down && docker-compose up -d
 - [环境变量配置](../config-maintenance/environment-variables.md)
 - [Docker Compose 部署](docker-compose-installation.md)
 - [常见问题](../../support/faq.md)
-- [GitHub 仓库](https://github.com/QuantumNous/new-api)
+- [GitHub 仓库](https://github.com/lcyluke/tokenhub)

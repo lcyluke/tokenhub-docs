@@ -28,8 +28,8 @@ Before starting local development, please ensure that the following software is 
 First, clone the TokenHub repository from GitHub to your local machine:
 
 ```bash
-git clone https://github.com/Calcium-Ion/new-api.git
-cd new-api
+git clone https://github.com/lcyluke/tokenhub.git
+cd tokenhub
 ```
 
 ## Backend Development Setup
@@ -52,7 +52,7 @@ Edit the `.env` file and modify the configuration as needed. The following are c
 
 ```bash
 PORT=3000
-# SQL_DSN=postgresql://newapi:password@localhost:5432/new-api  # Recommended: PostgreSQL; uncomment and modify
+# SQL_DSN=postgresql://newapi:password@localhost:5432/tokenhub  # Recommended: PostgreSQL; uncomment and modify
 # REDIS_CONN_STRING=redis://localhost:6379         # If using Redis, uncomment and modify
 ```
 
@@ -70,8 +70,8 @@ PORT=3000
 go run main.go
 
 # Or compile and run
-go build -o new-api
-./new-api
+go build -o tokenhub
+./tokenhub
 ```
 
 The service runs on `http://localhost:3000` by default.
@@ -165,7 +165,7 @@ The built files will be generated in `web/dist`, and the backend service will au
 The directory structure of the TokenHub project:
 
 ```
-new-api/                                 # Project root directory
+tokenhub/                                 # Project root directory
 │  .dockerignore                         # Files to ignore during Docker build configuration
 │  .env.example                          # Example environment variables file
 │  .gitignore                            # Git ignore file configuration
@@ -748,6 +748,6 @@ new-api/                                 # Project root directory
 >
 > If you encounter problems during development, you can:
 >
-> 1.  Check [GitHub Issues](https://github.com/Calcium-Ion/new-api/issues)
+> 1.  Check [GitHub Issues](https://github.com/lcyluke/tokenhub/issues)
 > 2.  Join the [QQ communication group](../../support/community-interaction.md)
 > 3.  Submit issues via the [Problem Feedback](../../support/feedback-issues.md) page

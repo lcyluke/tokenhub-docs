@@ -54,7 +54,7 @@ Please use your self-deployed TokenHub, or ensure that the service provider has 
 5. After confirmation, AQBot opens **Settings → Provider Management**. It reuses a provider with the same API host + type, or creates a new one
 6. Open that provider, click **Sync Models**, then return to chat and select a model
 
-`{address}` is the TokenHub site root (for example `https://your-newapi.example`), with no query string. For the OpenAI type, AQBot appends `/v1` automatically. Import does not validate the key or sync models.
+`{address}` is the TokenHub site root (for example `https://your-tokenhub.example`), with no query string. For the OpenAI type, AQBot appends `/v1` automatically. Import does not validate the key or sync models.
 
 ### Method 2: Manual Configuration
 
@@ -66,7 +66,7 @@ Please use your self-deployed TokenHub, or ensure that the service provider has 
 | --- | --- |
 | Provider Name | For example `New API` |
 | Provider Type | `OpenAI` (recommended) |
-| API Host | TokenHub site address, such as `https://your-newapi.example` |
+| API Host | TokenHub site address, such as `https://your-tokenhub.example` |
 | API Key | Your TokenHub token |
 
 4. Click **Sync Models** to pull the models currently exposed by TokenHub

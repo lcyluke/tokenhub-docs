@@ -15,10 +15,10 @@ If you have normal access to GitHub, this method is recommended. The project alr
 
 ```shell
 # Download project source code
-git clone https://github.com/QuantumNous/new-api.git
+git clone https://github.com/lcyluke/tokenhub.git
 
 # Enter project directory
-cd new-api
+cd tokenhub
 
 # Edit docker-compose.yml file as needed
 # Use nano editor
@@ -41,8 +41,8 @@ If you cannot access GitHub or clone the repository, you can manually create the
 1. Create a directory for TokenHub deployment:
 
 ```shell
-mkdir new-api
-cd new-api
+mkdir tokenhub
+cd tokenhub
 ```
 
 2. Create the `docker-compose.yml` file in this directory
@@ -82,10 +82,10 @@ This command will automatically pull the required images and start the services 
 docker compose logs -f
 ```
 
-- **Logs for a specific service** (Examples: `new-api`, `postgres`, `redis`)
+- **Logs for a specific service** (Examples: `tokenhub`, `postgres`, `redis`)
 
 ```bash
-docker compose logs -f new-api
+docker compose logs -f tokenhub
 docker compose logs -f postgres
 docker compose logs -f redis
 ```
@@ -93,19 +93,19 @@ docker compose logs -f redis
 - **View only the last N lines**
 
 ```bash
-docker compose logs --tail=100 new-api
+docker compose logs --tail=100 tokenhub
 ```
 
 - **View logs from a recent period**
 
 ```bash
-docker compose logs --since=10m new-api
+docker compose logs --since=10m tokenhub
 ```
 
 - **Show timestamps**
 
 ```bash
-docker compose logs -f -t new-api
+docker compose logs -f -t tokenhub
 ```
 
 - **Foreground mode debugging (real-time log output with startup)**
@@ -113,7 +113,7 @@ docker compose logs -f -t new-api
 ```bash
 docker compose up
 # Or only start and follow a specific service
-docker compose up new-api
+docker compose up tokenhub
 ```
 
 Press Ctrl+C to exit foreground mode (this will stop the corresponding service). For background operation, use `-d`.
@@ -124,10 +124,10 @@ Press Ctrl+C to exit foreground mode (this will stop the corresponding service).
 docker compose ps
 ```
 
-- **View logs using container name** (when `container_name` is set, e.g., `new-api` in the configuration)
+- **View logs using container name** (when `container_name` is set, e.g., `tokenhub` in the configuration)
 
 ```bash
-docker logs -f new-api
+docker logs -f tokenhub
 ```
 
 ## Stop Services

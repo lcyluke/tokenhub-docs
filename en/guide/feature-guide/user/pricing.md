@@ -206,7 +206,7 @@ The **Performance** tab shows statistics from actual requests to the model over 
 <div className="[&_table]:min-w-[36rem] [&_td:first-child]:whitespace-nowrap [&_th]:whitespace-nowrap">
 | Section | Definition | When it appears | Notes |
 | --- | --- | --- | --- |
-| Request Examples | Example code for calling the model in cURL, Python, TypeScript, or JavaScript. | If the model supports multiple endpoint types, select one first. | The examples use the server address configured for the site. Replace the API key placeholder, such as `$NEW_API_KEY` or `<YOUR_API_KEY>`, with a key you create on the **API Keys** page. Use the button in the upper-right corner of the code example to copy it. |
+| Request Examples | Example code for calling the model in cURL, Python, TypeScript, or JavaScript. | If the model supports multiple endpoint types, select one first. | The examples use the server address configured for the site. Replace the API key placeholder, such as `$TOKENHUB_API_KEY` or `<YOUR_API_KEY>`, with a key you create on the **API Keys** page. Use the button in the upper-right corner of the code example to copy it. |
 | Authentication | The format of the request headers. | Always shown. | Send `Authorization: Bearer <TOKEN>`. Anthropic-format endpoints also accept `x-api-key`. **Token** here refers to the API key. |
 | Supported Parameters | Common request parameters by model type (chat, reasoning, embedding, image, and video). | Shown for all models. | The parameters are illustrative. See the API documentation for the parameters the specific model supports. |
 | Rate Limits | RPM, TPM, and RPD values for each Group. | Shown for all models. | The values are illustrative. The administrator configures the site's actual limits. |

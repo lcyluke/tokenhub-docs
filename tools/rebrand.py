@@ -1,5 +1,14 @@
 #!/usr/bin/env python3
-"""Rename the product in the docs prose: "New API" / "NewAPI" -> "TokenHub".
+"""Rebrand the docs: product name in prose, plus repository links and commands.
+
+Step 1 renames the product in prose: "New API" / "NewAPI" -> "TokenHub".
+Step 2 (REFS) rewrites references everywhere, code blocks included: the main
+repository URL, the Docker image, container/service/directory/binary names,
+the example domain and the user-chosen NEW_API_KEY variable. It leaves alone
+names that TokenHub's own code still uses (the new-api-body-cache directory,
+the www.newapi.ai plugin marketplace, the Go module path), upstream projects
+that have no TokenHub counterpart (new-api-plugins, new-api-docs, skills,
+new-api-key-tool and the NEWAPI_* variables they read) and image file names.
 
 Run after every re-sync:  python3 tools/rebrand.py zh en README.md
 
@@ -57,6 +66,61 @@ PROTECTED = re.compile(
 )
 FENCE = re.compile(r"^\s*(```|~~~)")
 
+MEDIA = r"(?![\w.-]*\.(?:png|jpe?g|gif|svg|webp|mp4)\b)"
+REFS = [
+    # Main repository: https://github.com/{Calcium-Ion,QuantumNous}/new-api[.git|/...]
+    (re.compile(r"https://github\.com/(?:Calcium-Ion|QuantumNous)/new-api(?![\w-])"),
+     "https://github.com/lcyluke/tokenhub"),
+    # The same repository written without a scheme (link text); a Go import
+    # path continues with "/" and is left alone.
+    (re.compile(r"(?<![/\w])github\.com/(?:Calcium-Ion|QuantumNous)/new-api(?![\w/-])"),
+     "github.com/lcyluke/tokenhub"),
+    # Docker image
+    (re.compile(r"\bcalciumion/new-api(?![\w-])"), "ghcr.io/lcyluke/tokenhub"),
+    # Release binaries and master/slave service names
+    (re.compile(r"(?<![A-Za-z0-9_.@-])(?<!QuantumNous/)(?<!Calcium-Ion/)new-api-(v\d|arm64|macos|master|slave)" + MEDIA),
+     r"tokenhub-\1"),
+    # Container, service, database and directory names
+    # (ASCII word boundaries, so "new-api内部" still matches)
+    (re.compile(r"(?<![A-Za-z0-9_.@-])(?<!QuantumNous/)(?<!Calcium-Ion/)new-api(?![A-Za-z0-9_-])" + MEDIA), "tokenhub"),
+    (re.compile(r"your-newapi\.example"), "your-tokenhub.example"),
+    (re.compile(r"\bNEW_API_KEY\b"), "TOKENHUB_API_KEY"),
+]
+
+
+# Notes inserted after a page's lead line (the first "> ..." line).
+ACCESS_NOTE = {
+    "zh": """> [!IMPORTANT]
+> TokenHub 的代码仓库 `github.com/lcyluke/tokenhub` 和镜像 `ghcr.io/lcyluke/tokenhub` 目前仅团队成员可访问。
+> 拉取镜像前先登录：`echo <GitHub 个人令牌> | docker login ghcr.io -u <GitHub 用户名> --password-stdin`（令牌需要 `read:packages` 权限）。
+""",
+    "en": """> [!IMPORTANT]
+> The TokenHub repository `github.com/lcyluke/tokenhub` and the image `ghcr.io/lcyluke/tokenhub` are currently available to team members only.
+> Sign in before pulling the image: `echo <GitHub personal token> | docker login ghcr.io -u <GitHub username> --password-stdin` (the token needs `read:packages`).
+""",
+}
+NOTE_PAGES = ("installation/README.md",)
+
+
+def add_note(path: Path, lang: str) -> bool:
+    note = ACCESS_NOTE[lang]
+    text = path.read_text(encoding="utf-8")
+    if note in text:
+        return False
+    lines = text.splitlines(keepends=True)
+    for i, line in enumerate(lines):
+        if line.startswith("> "):
+            lines.insert(i + 1, "\n" + note)
+            path.write_text("".join(lines), encoding="utf-8")
+            return True
+    return False
+
+
+def rewrite_refs(text: str) -> str:
+    for pattern, repl in REFS:
+        text = pattern.sub(repl, text)
+    return text
+
 
 def rename_text(text: str) -> str:
     out, pos = [], 0
@@ -68,8 +132,14 @@ def rename_text(text: str) -> str:
     return "".join(out)
 
 
-def rename_file(path: Path, readme: bool) -> bool:
+def rename_file(path: Path, readme: bool, prose: bool = True) -> bool:
     src = path.read_text(encoding="utf-8")
+    if not prose:
+        new = rewrite_refs(src)
+        if new != src:
+            path.write_text(new, encoding="utf-8")
+            return True
+        return False
     lines, fence = [], None
     for line in src.splitlines(keepends=True):
         m = FENCE.match(line)
@@ -86,7 +156,7 @@ def rename_file(path: Path, readme: bool) -> bool:
             lines.append(line)
             continue
         lines.append(rename_text(line))
-    new = "".join(lines)
+    new = rewrite_refs("".join(lines))
     if new != src:
         path.write_text(new, encoding="utf-8")
         return True
@@ -106,8 +176,11 @@ def main(args):
             changed += rename_file(p, readme=True)
             continue
         for f in sorted(p.rglob("*.md")):
-            if not skipped(f, p):
-                changed += rename_file(f, readme=False)
+            changed += rename_file(f, readme=False, prose=not skipped(f, p))
+        if p.name in ACCESS_NOTE:
+            for rel in NOTE_PAGES:
+                if (p / rel).exists():
+                    changed += add_note(p / rel, p.name)
     print(f"{changed} files changed")
 
 

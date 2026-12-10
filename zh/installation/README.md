@@ -2,6 +2,10 @@
 
 > 选择适合您的部署方式
 
+> [!IMPORTANT]
+> TokenHub 的代码仓库 `github.com/lcyluke/tokenhub` 和镜像 `ghcr.io/lcyluke/tokenhub` 目前仅团队成员可访问。
+> 拉取镜像前先登录：`echo <GitHub 个人令牌> | docker login ghcr.io -u <GitHub 用户名> --password-stdin`（令牌需要 `read:packages` 权限）。
+
 ## 概述
 
 TokenHub 支持多种部署方式，您可以根据自己的技术背景和使用场景选择最合适的方案。

@@ -90,11 +90,11 @@ locale: 'zh-CN'
 
 ## 生成市场索引
 
-`index.json` 是编译后的派生数据，**不要手动编辑**。索引工具依赖同级的 `new-api` checkout：
+`index.json` 是编译后的派生数据，**不要手动编辑**。索引工具依赖同级的 `tokenhub` checkout：
 
 ```text
 workspace/
-├── new-api/
+├── tokenhub/
 └── new-api-plugins/
 ```
 

@@ -28,9 +28,9 @@ Docker Compose 配置文件 `docker-compose.yml` 定义了 TokenHub 及其依赖
 version: '3.4' # For compatibility with older Docker versions
 
 services:
-  new-api:
-    image: calciumion/new-api:latest
-    container_name: new-api
+  tokenhub:
+    image: ghcr.io/lcyluke/tokenhub:latest
+    container_name: tokenhub
     restart: always
     command: --log-dir /app/logs
     ports:
@@ -39,8 +39,8 @@ services:
       - ./data:/data
       - ./logs:/app/logs
     environment:
-      - SQL_DSN=postgresql://root:123456@postgres:5432/new-api # ⚠️ IMPORTANT: Change the password in production!
-      #      - SQL_DSN=root:123456@tcp(mysql:3306)/new-api  # Point to the mysql service, uncomment if using MySQL
+      - SQL_DSN=postgresql://root:123456@postgres:5432/tokenhub # ⚠️ IMPORTANT: Change the password in production!
+      #      - SQL_DSN=root:123456@tcp(mysql:3306)/tokenhub  # Point to the mysql service, uncomment if using MySQL
       - REDIS_CONN_STRING=redis://redis
       - TZ=Asia/Shanghai
       - ERROR_LOG_ENABLED=true # 是否启用错误日志记录
@@ -75,7 +75,7 @@ services:
     environment:
       POSTGRES_USER: root
       POSTGRES_PASSWORD: 123456 # ⚠️ IMPORTANT: Change this password in production!
-      POSTGRES_DB: new-api
+      POSTGRES_DB: tokenhub
     volumes:
       - pg_data:/var/lib/postgresql/data
 #    ports:
@@ -87,7 +87,7 @@ services:
 #    restart: always
 #    environment:
 #      MYSQL_ROOT_PASSWORD: 123456  # ⚠️ IMPORTANT: Change this password in production!
-#      MYSQL_DATABASE: new-api
+#      MYSQL_DATABASE: tokenhub
 #    volumes:
 #      - mysql_data:/var/lib/mysql
 #    ports:
@@ -104,9 +104,9 @@ volumes:
 
 ```yaml
 services:
-  new-api:
-    image: calciumion/new-api:latest
-    container_name: new-api
+  tokenhub:
+    image: ghcr.io/lcyluke/tokenhub:latest
+    container_name: tokenhub
     restart: always
     ports:
       - '3000:3000'
@@ -122,7 +122,7 @@ services:
 
 | 参数             | 说明                                                      |
 | ---------------- | --------------------------------------------------------- |
-| `image`          | 镜像名称，通常使用`calciumion/new-api:latest`获取最新版本 |
+| `image`          | 镜像名称，通常使用`ghcr.io/lcyluke/tokenhub:latest`获取最新版本 |
 | `container_name` | 容器名称，可自定义                                        |
 | `restart`        | 容器重启策略，建议设为`always`确保服务自动重启            |
 | `command`        | 启动命令，可自定义启动参数                                |
@@ -138,7 +138,7 @@ TokenHub支持多种环境变量配置，以下是常用的几个：
 
 | 环境变量            | 说明                   | 示例                                  |
 | ------------------- | ---------------------- | ------------------------------------- |
-| `SQL_DSN`           | 数据库连接字符串       | `postgresql://root:123456@postgres:5432/new-api` |
+| `SQL_DSN`           | 数据库连接字符串       | `postgresql://root:123456@postgres:5432/tokenhub` |
 | `REDIS_CONN_STRING` | Redis连接字符串        | `redis://redis`                       |
 | `REDIS_POOL_SIZE`   | Redis连接池大小        | `10`                                  |
 | `TZ`                | 时区设置               | `Asia/Shanghai`                       |
@@ -167,14 +167,14 @@ TokenHub支持多种环境变量配置，以下是常用的几个：
 
 ```yaml
 services:
-  new-api-master:
-    image: calciumion/new-api:latest
-    container_name: new-api-master
+  tokenhub-master:
+    image: ghcr.io/lcyluke/tokenhub:latest
+    container_name: tokenhub-master
     restart: always
     ports:
       - '3000:3000'
     environment:
-      - SQL_DSN=postgresql://newapi:123456@your-db-host:5432/new-api
+      - SQL_DSN=postgresql://newapi:123456@your-db-host:5432/tokenhub
       - REDIS_CONN_STRING=redis://master-redis # 可改为共享 Redis，或删除以禁用 Redis
       - SESSION_SECRET=your_unique_session_secret
       - CRYPTO_SECRET=your_unique_crypto_secret
@@ -187,14 +187,14 @@ services:
 
 ```yaml
 services:
-  new-api-slave:
-    image: calciumion/new-api:latest
-    container_name: new-api-slave
+  tokenhub-slave:
+    image: ghcr.io/lcyluke/tokenhub:latest
+    container_name: tokenhub-slave
     restart: always
     ports:
       - '3001:3000' # 注意端口映射不同
     environment:
-      - SQL_DSN=postgresql://newapi:123456@your-db-host:5432/new-api
+      - SQL_DSN=postgresql://newapi:123456@your-db-host:5432/tokenhub
       - REDIS_CONN_STRING=redis://slave-redis # 可与主节点相同、使用本节点 Redis，或删除
       - SESSION_SECRET=your_unique_session_secret # 必须与主节点相同
       - CRYPTO_SECRET=your_unique_crypto_secret # 共享 Redis 时必须与主节点相同

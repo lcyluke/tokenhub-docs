@@ -28,9 +28,9 @@ Below is the standard Docker Compose configuration, suitable for most production
 version: '3.4' # For compatibility with older Docker versions
 
 services:
-  new-api:
-    image: calciumion/new-api:latest
-    container_name: new-api
+  tokenhub:
+    image: ghcr.io/lcyluke/tokenhub:latest
+    container_name: tokenhub
     restart: always
     command: --log-dir /app/logs
     ports:
@@ -39,8 +39,8 @@ services:
       - ./data:/data
       - ./logs:/app/logs
     environment:
-      - SQL_DSN=postgresql://root:123456@postgres:5432/new-api # ⚠️ IMPORTANT: Change the password in production!
-      #      - SQL_DSN=root:123456@tcp(mysql:3306)/new-api  # Point to the mysql service, uncomment if using MySQL
+      - SQL_DSN=postgresql://root:123456@postgres:5432/tokenhub # ⚠️ IMPORTANT: Change the password in production!
+      #      - SQL_DSN=root:123456@tcp(mysql:3306)/tokenhub  # Point to the mysql service, uncomment if using MySQL
       - REDIS_CONN_STRING=redis://redis
       - TZ=Asia/Shanghai
       - ERROR_LOG_ENABLED=true # Whether to enable error logging
@@ -75,7 +75,7 @@ services:
     environment:
       POSTGRES_USER: root
       POSTGRES_PASSWORD: 123456 # ⚠️ IMPORTANT: Change this password in production!
-      POSTGRES_DB: new-api
+      POSTGRES_DB: tokenhub
     volumes:
       - pg_data:/var/lib/postgresql/data
 #    ports:
@@ -87,7 +87,7 @@ services:
 #    restart: always
 #    environment:
 #      MYSQL_ROOT_PASSWORD: 123456  # ⚠️ IMPORTANT: Change this password in production!
-#      MYSQL_DATABASE: new-api
+#      MYSQL_DATABASE: tokenhub
 #    volumes:
 #      - mysql_data:/var/lib/mysql
 #    ports:
@@ -104,9 +104,9 @@ For testing purposes, you can use the following simplified version, which only i
 
 ```yaml
 services:
-  new-api:
-    image: calciumion/new-api:latest
-    container_name: new-api
+  tokenhub:
+    image: ghcr.io/lcyluke/tokenhub:latest
+    container_name: tokenhub
     restart: always
     ports:
       - '3000:3000'
@@ -122,7 +122,7 @@ services:
 
 | Parameter        | Description                                                                    |
 | ---------------- | ------------------------------------------------------------------------------ |
-| `image`          | Image name, usually `calciumion/new-api:latest` to get the latest version      |
+| `image`          | Image name, usually `ghcr.io/lcyluke/tokenhub:latest` to get the latest version      |
 | `container_name` | Container name, customizable                                                   |
 | `restart`        | Container restart policy, recommended to set to `always` for automatic restart |
 | `command`        | Startup command, customizable startup parameters                               |
@@ -138,7 +138,7 @@ TokenHub supports various environment variable configurations. Here are some com
 
 | Environment Variable | Description                                         | Example                               |
 | -------------------- | --------------------------------------------------- | ------------------------------------- |
-| `SQL_DSN`            | Database connection string                          | `postgresql://root:123456@postgres:5432/new-api` |
+| `SQL_DSN`            | Database connection string                          | `postgresql://root:123456@postgres:5432/tokenhub` |
 | `REDIS_CONN_STRING`  | One Redis-compatible connection endpoint            | `redis://redis`                       |
 | `REDIS_POOL_SIZE`    | Redis connection pool size                           | `10`                                  |
 | `TZ`                 | Time zone setting                                   | `Asia/Shanghai`                       |
@@ -157,14 +157,14 @@ For multi-node deployment scenarios, the configuration for master and slave node
 
 ```yaml
 services:
-  new-api-master:
-    image: calciumion/new-api:latest
-    container_name: new-api-master
+  tokenhub-master:
+    image: ghcr.io/lcyluke/tokenhub:latest
+    container_name: tokenhub-master
     restart: always
     ports:
       - '3000:3000'
     environment:
-      - SQL_DSN=postgresql://newapi:123456@your-db-host:5432/new-api
+      - SQL_DSN=postgresql://newapi:123456@your-db-host:5432/tokenhub
       - REDIS_CONN_STRING=redis://your-master-redis-host:6379 # May be shared with other nodes or dedicated to this node
       - SESSION_SECRET=your_unique_session_secret
       - CRYPTO_SECRET=your_unique_crypto_secret
@@ -178,14 +178,14 @@ services:
 
 ```yaml
 services:
-  new-api-slave:
-    image: calciumion/new-api:latest
-    container_name: new-api-slave
+  tokenhub-slave:
+    image: ghcr.io/lcyluke/tokenhub:latest
+    container_name: tokenhub-slave
     restart: always
     ports:
       - '3001:3000' # Note the different port mapping
     environment:
-      - SQL_DSN=postgresql://newapi:123456@your-db-host:5432/new-api # Must point to the same database as the master
+      - SQL_DSN=postgresql://newapi:123456@your-db-host:5432/tokenhub # Must point to the same database as the master
       - REDIS_CONN_STRING=redis://your-slave-redis-host:6379 # Use the master's address instead to share Redis
       - SESSION_SECRET=your_unique_session_secret # Must be the same as the master node
       - CRYPTO_SECRET=your_unique_crypto_secret # Must match the master when Redis is shared

@@ -132,4 +132,4 @@ newapi-skills 正在持续迭代中，指令和功能可能随版本更新。请
 
 - GitHub 仓库：[github.com/QuantumNous/skills](https://github.com/QuantumNous/skills)
 - New API 官网：[www.newapi.ai](https://www.newapi.ai)
-- New API GitHub：[github.com/QuantumNous/new-api](https://github.com/QuantumNous/new-api)
+- New API GitHub：[github.com/lcyluke/tokenhub](https://github.com/lcyluke/tokenhub)

@@ -132,4 +132,4 @@ newapi-skills is under active development — commands and features may change w
 
 - GitHub Repository: [github.com/QuantumNous/skills](https://github.com/QuantumNous/skills)
 - New API Website: [www.newapi.ai](https://www.newapi.ai)
-- New API GitHub: [github.com/QuantumNous/new-api](https://github.com/QuantumNous/new-api)
+- New API GitHub: [github.com/lcyluke/tokenhub](https://github.com/lcyluke/tokenhub)

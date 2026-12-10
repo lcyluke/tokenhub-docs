@@ -124,8 +124,8 @@ export function extractUsage(ctx) {
 使用包含插件 CLI 的 TokenHub 可执行文件验证源码：
 
 ```bash
-new-api plugin lint plugin.js
-new-api plugin test plugin.js --fixture golden.json
+tokenhub plugin lint plugin.js
+tokenhub plugin test plugin.js --fixture golden.json
 ```
 
 将下面内容保存为 `golden.json`，覆盖模型映射、无效输入和未知状态：

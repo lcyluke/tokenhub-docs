@@ -25,8 +25,8 @@
 首先，从 GitHub 克隆 TokenHub 仓库到本地：
 
 ```bash
-git clone https://github.com/Calcium-Ion/new-api.git
-cd new-api
+git clone https://github.com/lcyluke/tokenhub.git
+cd tokenhub
 ```
 
 ## 后端开发设置
@@ -49,7 +49,7 @@ cp .env.example .env
 
 ```bash
 PORT=3000
-# SQL_DSN=postgresql://newapi:password@localhost:5432/new-api  # 推荐使用 PostgreSQL，取消注释并修改
+# SQL_DSN=postgresql://newapi:password@localhost:5432/tokenhub  # 推荐使用 PostgreSQL，取消注释并修改
 # REDIS_CONN_STRING=redis://localhost:6379         # 如使用Redis，取消注释并修改
 ```
 
@@ -66,8 +66,8 @@ PORT=3000
 go run main.go
 
 # 或者编译后运行
-go build -o new-api
-./new-api
+go build -o tokenhub
+./tokenhub
 ```
 
 服务默认运行在 `http://localhost:3000`
@@ -161,7 +161,7 @@ bun run build   # 使用 bun 构建前端资源
 TokenHub 项目的目录结构：
 
 ```
-new-api/                                 # 项目根目录
+tokenhub/                                 # 项目根目录
 │  .dockerignore                         # Docker 构建时忽略的文件配置
 │  .env.example                          # 环境变量示例文件
 │  .gitignore                            # Git 忽略文件配置
@@ -744,6 +744,6 @@ new-api/                                 # 项目根目录
 >
 > 如果您在开发过程中遇到问题，可以：
 >
-> 1. 查看 [GitHub Issues](https://github.com/Calcium-Ion/new-api/issues)
+> 1. 查看 [GitHub Issues](https://github.com/lcyluke/tokenhub/issues)
 > 2. 加入 [QQ交流群](../../support/community-interaction.md)
 > 3. 通过 [问题反馈](../../support/feedback-issues.md) 页面提交问题

@@ -20,12 +20,12 @@
 
 | 环境变量                | 说明                       | 默认值                   | 示例                                                                                                                             |
 | ----------------------- | -------------------------- | ------------------------ | -------------------------------------------------------------------------------------------------------------------------------- |
-| `SQL_DSN`               | 数据库连接字符串           | SQLite (`one-api.db`) | PostgreSQL（推荐）: `SQL_DSN=postgresql://root:123456@postgres:5432/new-api` \| MySQL: `SQL_DSN=root:123456@tcp(localhost:3306)/new-api` |
+| `SQL_DSN`               | 数据库连接字符串           | SQLite (`one-api.db`) | PostgreSQL（推荐）: `SQL_DSN=postgresql://root:123456@postgres:5432/tokenhub` \| MySQL: `SQL_DSN=root:123456@tcp(localhost:3306)/tokenhub` |
 | `SQL_MAX_IDLE_CONNS`    | 空闲连接池最大连接数       | `100`                    | `SQL_MAX_IDLE_CONNS=50`                                                                                                          |
 | `SQL_MAX_OPEN_CONNS`    | 连接池最大打开连接数       | `1000`                   | `SQL_MAX_OPEN_CONNS=500`                                                                                                         |
 | `SQL_MAX_LIFETIME`      | 连接最大生命周期(秒)       | `60`                     | `SQL_MAX_LIFETIME=120`                                                                                                          |
 | `LOG_SQL_DSN`           | 日志表独立数据库连接字符串 | -                        | `LOG_SQL_DSN=postgresql://root:123456@postgres:5432/oneapi_logs`                                                                 |
-| `SQLITE_PATH`           | SQLite数据库路径           | `one-api.db`             | `SQLITE_PATH=/var/lib/new-api/new-api.db`                                                                                        |
+| `SQLITE_PATH`           | SQLite数据库路径           | `one-api.db`             | `SQLITE_PATH=/var/lib/tokenhub/tokenhub.db`                                                                                        |
 
 > [!NOTE]
 > **数据库推荐**
@@ -218,10 +218,10 @@
 | 环境变量 | 说明 | 默认值 | 示例 |
 |---------|------|-------|------|
 | `PYROSCOPE_URL` | Pyroscope服务器地址，留空禁用 | - | `PYROSCOPE_URL=http://pyroscope:4040` |
-| `PYROSCOPE_APP_NAME` | 上报的应用名称 | `new-api` | `PYROSCOPE_APP_NAME=my-api` |
+| `PYROSCOPE_APP_NAME` | 上报的应用名称 | `tokenhub` | `PYROSCOPE_APP_NAME=my-api` |
 | `PYROSCOPE_BASIC_AUTH_USER` | Pyroscope Basic Auth用户名 | - | `PYROSCOPE_BASIC_AUTH_USER=admin` |
 | `PYROSCOPE_BASIC_AUTH_PASSWORD` | Pyroscope Basic Auth密码 | - | `PYROSCOPE_BASIC_AUTH_PASSWORD=secret` |
-| `HOSTNAME` | 上报的主机名标签 | `new-api` | `HOSTNAME=node-1` |
+| `HOSTNAME` | 上报的主机名标签 | `tokenhub` | `HOSTNAME=node-1` |
 | `PYROSCOPE_MUTEX_RATE` | 互斥锁分析采样率 | `5` | `PYROSCOPE_MUTEX_RATE=10` |
 | `PYROSCOPE_BLOCK_RATE` | 阻塞分析采样率 | `5` | `PYROSCOPE_BLOCK_RATE=10` |
 
@@ -304,8 +304,8 @@ SYNC_FREQUENCY=60
 
 ```yaml
 services:
-  new-api:
-    image: calciumion/new-api:latest
+  tokenhub:
+    image: ghcr.io/lcyluke/tokenhub:latest
     environment:
       - TZ=Asia/Shanghai
       - SQL_DSN=postgresql://newapi:123456@postgres:5432/oneapi

@@ -40,7 +40,7 @@ New API 采用 **GNU AGPLv3** 开源协议，只要遵守开源协议即可免�
 
 > [!WARNING]
 > 在使用 New API 之前，请阅读[项目
-> LICENSE](https://github.com/QuantumNous/new-api/blob/main/LICENSE)
+> LICENSE](https://github.com/lcyluke/tokenhub/blob/main/LICENSE)
 > 中的完整许可条款。
 
 ### 开源许可证（AGPLv3）
@@ -69,7 +69,7 @@ New API 采用 **GNU AGPLv3** 开源协议，只要遵守开源协议即可免�
 ### 附加条款
 
 - 许可证政策可能通过官方渠道（GitHub、网站）更新
-- 如有争议，请参阅正式的 [LICENSE](https://github.com/QuantumNous/new-api/blob/main/LICENSE) 文档
+- 如有争议，请参阅正式的 [LICENSE](https://github.com/lcyluke/tokenhub/blob/main/LICENSE) 文档
 
 ## 免责声明
 

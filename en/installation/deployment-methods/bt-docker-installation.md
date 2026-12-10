@@ -30,7 +30,7 @@ This document provides a graphical tutorial for deploying TokenHub using the Bao
 2. Search for and find **New-API**
 3. Click **Install**
 4. Configure the following basic options:
-   - **Container Name**: Customizable, defaults to `new-api`
+   - **Container Name**: Customizable, defaults to `tokenhub`
    - **Port Mapping**: Defaults to `3000:3000`
    - **Environment Variables**:
      - `SESSION_SECRET`: Session secret (**Required**, must be consistent for multi-node deployment)
@@ -43,15 +43,15 @@ This document provides a graphical tutorial for deploying TokenHub using the Bao
 
 Suitable for scenarios requiring more custom configuration.
 
-1. Create a website directory in Baota Panel, such as `/www/wwwroot/new-api`
+1. Create a website directory in Baota Panel, such as `/www/wwwroot/tokenhub`
 2. Create a `docker-compose.yml` file:
 
 ```yaml
 version: '3'
 services:
-  new-api:
-    image: calciumion/new-api:latest
-    container_name: new-api
+  tokenhub:
+    image: ghcr.io/lcyluke/tokenhub:latest
+    container_name: tokenhub
     restart: always
     ports:
       - "3000:3000"
@@ -65,7 +65,7 @@ services:
 3. Enter the directory via SSH terminal and start:
 
 ```bash
-cd /www/wwwroot/new-api
+cd /www/wwwroot/tokenhub
 docker-compose up -d
 ```
 
@@ -78,12 +78,12 @@ docker-compose up -d
 
 1. In the Baota Panel Docker feature, click **Image Management**
 2. Click **Get Image** → **Pull Image**
-3. Enter Image Name: `calciumion/new-api:latest`
+3. Enter Image Name: `ghcr.io/lcyluke/tokenhub:latest`
 4. Click **Submit** and wait for the image pull to complete
 5. After the pull is complete, go to **Container List** and click **Create Container**
 6. Fill in the following information:
-   - **Container Name**: `new-api` (customizable)
-   - **Image**: Select the `calciumion/new-api:latest` image you just pulled
+   - **Container Name**: `tokenhub` (customizable)
+   - **Image**: Select the `ghcr.io/lcyluke/tokenhub:latest` image you just pulled
    - **Port Mapping**: Add `3000:3000`
    - **Directory Mapping**: Add `/your/host/path:/data` (replace with your host path)
    - **Environment Variables**: Add as needed
@@ -141,7 +141,7 @@ volumes:
 
 ```bash
 # Pull latest image
-docker pull calciumion/new-api:latest
+docker pull ghcr.io/lcyluke/tokenhub:latest
 
 # Restart with Docker Compose
 docker-compose down && docker-compose up -d
@@ -154,4 +154,4 @@ docker-compose down && docker-compose up -d
 - [Environment Variables Configuration](../config-maintenance/environment-variables.md)
 - [Docker Compose Deployment](docker-compose-installation.md)
 - [FAQ](../../support/faq.md)
-- [GitHub Repository](https://github.com/QuantumNous/new-api)
+- [GitHub Repository](https://github.com/lcyluke/tokenhub)

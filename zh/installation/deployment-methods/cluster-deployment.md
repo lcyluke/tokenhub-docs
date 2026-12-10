@@ -73,14 +73,14 @@ Redis 不是共享数据库的替代品，可按部署需求选择：
 
 ```yaml
 services:
-  new-api-master:
-    image: calciumion/new-api:latest
-    container_name: new-api-master
+  tokenhub-master:
+    image: ghcr.io/lcyluke/tokenhub:latest
+    container_name: tokenhub-master
     restart: always
     ports:
       - '3000:3000'
     environment:
-      - SQL_DSN=postgresql://newapi:password@your-db-host:5432/new-api
+      - SQL_DSN=postgresql://newapi:password@your-db-host:5432/tokenhub
       - REDIS_CONN_STRING=redis://default:password@your-redis-host:6379 # 可改为本节点 Redis，或删除以禁用 Redis
       - SESSION_SECRET=your_unique_session_secret
       - CRYPTO_SECRET=your_unique_crypto_secret
@@ -110,14 +110,14 @@ docker compose up -d
 
 ```yaml
 services:
-  new-api-slave:
-    image: calciumion/new-api:latest
-    container_name: new-api-slave
+  tokenhub-slave:
+    image: ghcr.io/lcyluke/tokenhub:latest
+    container_name: tokenhub-slave
     restart: always
     ports:
       - '3000:3000' # 可以与主节点使用相同端口，因为它们在不同服务器上
     environment:
-      - SQL_DSN=postgresql://newapi:password@your-db-host:5432/new-api # 与主节点相同
+      - SQL_DSN=postgresql://newapi:password@your-db-host:5432/tokenhub # 与主节点相同
       - REDIS_CONN_STRING=redis://default:password@your-node-redis-host:6379 # 可与主节点相同、使用本节点 Redis，或删除以禁用 Redis
       - SESSION_SECRET=your_unique_session_secret # 必须与主节点相同
       - CRYPTO_SECRET=your_unique_crypto_secret # 共享 Redis 时必须与主节点相同

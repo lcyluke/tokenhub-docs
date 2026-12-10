@@ -128,4 +128,4 @@ Ensure the `SESSION_SECRET` environment variable is set and not empty.
 - [Environment Variables Configuration](../config-maintenance/environment-variables.md)
 - [Docker Compose Deployment](docker-compose-installation.md)
 - [FAQ](../../support/faq.md)
-- [GitHub Repository](https://github.com/QuantumNous/new-api)
+- [GitHub Repository](https://github.com/lcyluke/tokenhub)

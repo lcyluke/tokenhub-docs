@@ -7,7 +7,7 @@
 在更新系统之前，建议执行以下准备工作：
 
 1. **备份数据**：备份数据库和重要配置文件
-2. **查看更新日志**：在[GitHub Releases](https://github.com/Calcium-Ion/new-api/releases)查看最新版本的更新内容
+2. **查看更新日志**：在[GitHub Releases](https://github.com/lcyluke/tokenhub/releases)查看最新版本的更新内容
 3. **检查兼容性**：确认新版本与您现有的插件、集成或自定义配置是否兼容
 4. **选择合适的时间**：在低峰期执行更新，减少对用户的影响
 
@@ -19,18 +19,18 @@
 
 ```shell
 # 拉取最新镜像
-docker pull calciumion/new-api:latest
+docker pull ghcr.io/lcyluke/tokenhub:latest
 
 # 停止并移除旧容器
-docker stop new-api
-docker rm new-api
+docker stop tokenhub
+docker rm tokenhub
 
 # 使用相同的参数重新运行容器
-docker run --name new-api -d --restart always \
+docker run --name tokenhub -d --restart always \
   -p 3000:3000 \
   -e TZ=Asia/Shanghai \
   -v /your/data/path:/data \
-  calciumion/new-api:latest
+  ghcr.io/lcyluke/tokenhub:latest
 ```
 
 > [!WARNING]
@@ -44,7 +44,7 @@ docker run --name new-api -d --restart always \
 
 ```shell
 # 进入项目目录
-cd new-api
+cd tokenhub
 
 # 拉取最新镜像
 docker compose pull
@@ -84,7 +84,7 @@ docker compose pull && docker compose down && docker compose up -d
 
 ```shell
 # 进入项目目录
-cd new-api
+cd tokenhub
 
 # 拉取最新代码
 git pull
@@ -96,10 +96,10 @@ bun run build
 cd ..
 
 # web/dist 生成后再编译后端
-go build -o new-api
+go build -o tokenhub
 
 # 重启服务
-./new-api --port 3000
+./tokenhub --port 3000
 ```
 
 ## 多节点部署的更新策略
@@ -135,25 +135,25 @@ go build -o new-api
 
 ```shell
 # 拉取特定版本的镜像
-docker pull calciumion/new-api:v1.x.x
+docker pull ghcr.io/lcyluke/tokenhub:v1.x.x
 
 # 停止并移除当前容器
-docker stop new-api
-docker rm new-api
+docker stop tokenhub
+docker rm tokenhub
 
 # 使用旧版本镜像重新创建容器
-docker run --name new-api -d --restart always \
+docker run --name tokenhub -d --restart always \
   -p 3000:3000 \
   -e TZ=Asia/Shanghai \
   -v /your/data/path:/data \
-  calciumion/new-api:v1.x.x
+  ghcr.io/lcyluke/tokenhub:v1.x.x
 ```
 
 ### 源码回滚
 
 ```shell
 # 进入项目目录
-cd new-api
+cd tokenhub
 
 # 切换到特定版本
 git checkout v1.x.x
@@ -165,10 +165,10 @@ bun run build
 cd ..
 
 # web/dist 生成后再重新编译后端
-go build -o new-api
+go build -o tokenhub
 
 # 重启服务
-./new-api --port 3000
+./tokenhub --port 3000
 ```
 
 ## 常见问题
@@ -198,7 +198,7 @@ go build -o new-api
 ```shell
 docker run --rm -v /var/run/docker.sock:/var/run/docker.sock \
   nickfedor/watchtower -c \
-  --run-once new-api
+  --run-once tokenhub
 ```
 
 > [!WARNING]

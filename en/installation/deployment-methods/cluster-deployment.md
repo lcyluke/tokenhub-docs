@@ -74,14 +74,14 @@ Create a `docker-compose.yml` file on the master node server:
 
 ```yaml
 services:
-  new-api-master:
-    image: calciumion/new-api:latest
-    container_name: new-api-master
+  tokenhub-master:
+    image: ghcr.io/lcyluke/tokenhub:latest
+    container_name: tokenhub-master
     restart: always
     ports:
       - '3000:3000'
     environment:
-      - SQL_DSN=postgresql://newapi:password@your-db-host:5432/new-api
+      - SQL_DSN=postgresql://newapi:password@your-db-host:5432/tokenhub
       - REDIS_CONN_STRING=redis://default:password@your-redis-host:6379
       - SESSION_SECRET=your_unique_session_secret
       - CRYPTO_SECRET=your_unique_crypto_secret
@@ -112,14 +112,14 @@ Create a `docker-compose.yml` file on each slave node server:
 
 ```yaml
 services:
-  new-api-slave:
-    image: calciumion/new-api:latest
-    container_name: new-api-slave
+  tokenhub-slave:
+    image: ghcr.io/lcyluke/tokenhub:latest
+    container_name: tokenhub-slave
     restart: always
     ports:
       - '3000:3000' # May use the same port as the master because the nodes are on different servers
     environment:
-      - SQL_DSN=postgresql://newapi:password@your-db-host:5432/new-api # Must match the master
+      - SQL_DSN=postgresql://newapi:password@your-db-host:5432/tokenhub # Must match the master
       - REDIS_CONN_STRING=redis://default:password@your-slave-redis-host:6379 # May match the master or point to this node's independent Redis
       - SESSION_SECRET=your_unique_session_secret # Must match the master
       - CRYPTO_SECRET=your_unique_crypto_secret # Must match the master when Redis is shared
