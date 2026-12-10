@@ -27,7 +27,7 @@
 
 Provider Type: Types supported by TokenHub
 API Key: Obtained from TokenHub
-API Address: TokenHub Site Address
+API Address: the TokenHub site root, for example `https://<your-tokenhub-domain>`, without `/v1`
 
 Please use your self-deployed TokenHub, or ensure that the service provider has a TokenHub service with legal upstream authorization and compliance obligations. Do not integrate API addresses or keys from unknown sources into a production environment.
 

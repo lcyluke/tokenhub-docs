@@ -27,7 +27,7 @@
 
 提供商类型：TokenHub 支持的类型  
 API 密钥：于 TokenHub 获取  
-API 地址：TokenHub 站点地址
+API 地址：TokenHub 站点根地址，例如 `https://<your-tokenhub-domain>`，不带 `/v1`
 
 请使用您自己部署的 TokenHub，或确认服务方具备合法上游授权和合规义务的 TokenHub 服务。不要将来源不明的 API 地址或密钥接入生产环境。
 

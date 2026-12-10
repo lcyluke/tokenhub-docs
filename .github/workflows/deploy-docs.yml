@@ -27,6 +27,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # Pages must match the integration templates exported from TokenHub.
+      - run: python3 tools/check_integrations.py
       - run: npm run docs:build
       - uses: actions/upload-pages-artifact@v3
         with:

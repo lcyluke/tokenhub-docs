@@ -6,12 +6,14 @@
 
 ### API 地址填什么？
 
-按工具使用的接口格式填写，地址末尾不要带 `/chat/completions` 或 `/messages`：
+按工具使用的接口格式填写。除非工具要求完整地址（例如[沉浸式翻译](../apps/immersive-translate.md)），地址末尾不要带 `/chat/completions` 或 `/messages`：
 
 | 工具类型 | 地址写法 | 例子 |
 |---|---|---|
 | Anthropic 原生格式（Claude Code 等） | 站点根地址 | `https://<your-tokenhub-domain>` |
-| OpenAI 兼容格式（Cursor、Cherry Studio、Chatbox、Obsidian Copilot、Hermes 等） | 站点地址加 `/v1` | `https://<your-tokenhub-domain>/v1` |
+| OpenAI 兼容格式（Cursor、Chatbox、LobeChat、Obsidian Copilot、Hermes 等） | 站点地址加 `/v1` | `https://<your-tokenhub-domain>/v1` |
+
+Cherry Studio 和 Fluent Read 会自己补上 `/v1`，填站点根地址即可。
 
 工具文档写的是「Base URL」「API 地址」「接入点」「endpoint」时，指的都是这个地址。各工具的具体填法见 [AI 应用接入](../apps/README.md)。
 

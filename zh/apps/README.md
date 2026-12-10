@@ -6,15 +6,20 @@
 
 TokenHub 兼容多种流行的 AI 应用和工具。以下是已验证支持的应用列表及配置指南。
 
+## 接入指南
+
+每篇按「创建 API Key → 填写配置 → 验证 → 常见问题」组织。地址怎么填、模型名怎么填等通用问题见[使用 FAQ](../support/usage-faq.md)。
+
+- **开发工具**：[Claude Code](claude-code.md) · [Codex CLI](codex-cli.md) · [Cursor](cursor.md) · [Cline / Roo Code](cline.md)
+- **AI 客户端**：[Cherry Studio](cherry-studio.md) · [Chatbox](chatbox.md) · [LobeChat](lobechat.md)
+- **效率工具**：[沉浸式翻译](immersive-translate.md) · [Obsidian Copilot](obsidian.md)
+- **个人助手与即时通讯**：[OpenClaw](openclaw.md) · [Hermes](hermes.md) · [即时通讯机器人](chat-bots.md)（微信、飞书、钉钉、企业微信、Slack、Teams）
+- **代码调用**：[curl / Python / Node.js](api-call.md)
+
 ## 支持的应用
 
   - [**AionUi**](aionui.md) — 免费开源的Cowork，支持多模型、文件管理和实时预览。
-  - ****
-    }
-    title="AQBot"
-    description="本地优先的桌面 AI 工作台，支持多服务商对话、ACP Agent，可通过 aqbot:// 一键导入 TokenHub。"
-    href="aqbot.md"
-  />
+  - [**AQBot**](aqbot.md) — 本地优先的桌面 AI 工作台，支持多服务商对话、ACP Agent，可通过 aqbot:// 一键导入 TokenHub。
   - [**CC Switch**](cc-switch.md) — 支持一键填入，点击 TokenHub 后弹窗配置 Claude/Codex/Gemini 及主模型与各型号。
   - [**Cherry Studio**](cherry-studio.md) — 功能强大的 AI 助手客户端，支持多模型对话。
   - [**DeepChat**](deepchat.md) — 开源全功能AI Agent客户端。

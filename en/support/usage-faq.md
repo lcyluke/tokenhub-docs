@@ -6,12 +6,14 @@
 
 ### What API address do I enter?
 
-It depends on which API format the tool uses. Do not add `/chat/completions` or `/messages` to the end.
+It depends on which API format the tool uses. Unless a tool asks for the full endpoint (for example [Immersive Translate](../apps/immersive-translate.md)), do not add `/chat/completions` or `/messages` to the end.
 
 | Tool type | Address | Example |
 |---|---|---|
 | Anthropic format (Claude Code and others) | Site root | `https://<your-tokenhub-domain>` |
-| OpenAI-compatible format (Cursor, Cherry Studio, Chatbox, Obsidian Copilot, Hermes and others) | Site address plus `/v1` | `https://<your-tokenhub-domain>/v1` |
+| OpenAI-compatible format (Cursor, Chatbox, LobeChat, Obsidian Copilot, Hermes and others) | Site address plus `/v1` | `https://<your-tokenhub-domain>/v1` |
+
+Cherry Studio and Fluent Read add `/v1` themselves, so give them the site root.
 
 When a tool asks for a "Base URL", "API address" or "endpoint", it means this address. See [AI apps](../apps/README.md) for each tool's settings.
 

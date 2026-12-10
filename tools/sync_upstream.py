@@ -338,6 +338,15 @@ LOCAL_PAGES = (
     'guide/wiki/changelog.md',
     'guide/wiki/project-records/changelog.md',
     'support/usage-faq.md',
+    'apps/cursor.md',
+    'apps/cline.md',
+    'apps/chatbox.md',
+    'apps/lobechat.md',
+    'apps/immersive-translate.md',
+    'apps/obsidian.md',
+    'apps/hermes.md',
+    'apps/chat-bots.md',
+    'apps/api-call.md',
 )
 
 

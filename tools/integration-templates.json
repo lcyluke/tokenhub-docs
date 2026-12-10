@@ -1,0 +1,297 @@
+[
+  {
+    "id": "claude-code",
+    "name": "Claude Code",
+    "group": "dev",
+    "protocol": "anthropic",
+    "baseUrl": "root",
+    "configLocation": "Environment variables ANTHROPIC_BASE_URL and ANTHROPIC_AUTH_TOKEN",
+    "keyPreset": {
+      "name": "claude-code",
+      "quotaLimitUsd": 30
+    },
+    "docPath": "apps/claude-code",
+    "verify": "test-request",
+    "homepage": true
+  },
+  {
+    "id": "codex-cli",
+    "name": "Codex CLI",
+    "group": "dev",
+    "protocol": "openai",
+    "baseUrl": "v1",
+    "configLocation": "~/.codex/config.toml and ~/.codex/auth.json",
+    "keyPreset": {
+      "name": "codex-cli",
+      "quotaLimitUsd": 30
+    },
+    "docPath": "apps/codex-cli",
+    "verify": "test-request",
+    "homepage": true
+  },
+  {
+    "id": "cursor",
+    "name": "Cursor",
+    "group": "dev",
+    "protocol": "openai",
+    "baseUrl": "v1",
+    "configLocation": "Settings → Models → Override OpenAI Base URL",
+    "keyPreset": {
+      "name": "cursor",
+      "quotaLimitUsd": 30
+    },
+    "docPath": "apps/cursor",
+    "verify": "test-request",
+    "homepage": true
+  },
+  {
+    "id": "cline",
+    "name": "Cline / Roo Code",
+    "group": "dev",
+    "protocol": "anthropic",
+    "baseUrl": "root",
+    "configLocation": "Extension settings → API Provider → Anthropic → Use custom base URL",
+    "keyPreset": {
+      "name": "cline",
+      "quotaLimitUsd": 30
+    },
+    "docPath": "apps/cline",
+    "verify": "test-request"
+  },
+  {
+    "id": "cherry-studio",
+    "name": "Cherry Studio",
+    "group": "client",
+    "protocol": "openai",
+    "baseUrl": "root",
+    "configLocation": "Settings → Model Provider → add an OpenAI-compatible provider",
+    "keyPreset": {
+      "name": "cherry-studio",
+      "quotaLimitUsd": 20
+    },
+    "docPath": "apps/cherry-studio",
+    "verify": "test-request",
+    "homepage": true
+  },
+  {
+    "id": "chatbox",
+    "name": "Chatbox",
+    "group": "client",
+    "protocol": "openai",
+    "baseUrl": "v1",
+    "configLocation": "Settings → Model Provider → Add → OpenAI API Compatible, API Host ending in /v1",
+    "keyPreset": {
+      "name": "chatbox",
+      "quotaLimitUsd": 20
+    },
+    "docPath": "apps/chatbox",
+    "verify": "test-request"
+  },
+  {
+    "id": "lobechat",
+    "name": "LobeChat",
+    "group": "client",
+    "protocol": "openai",
+    "baseUrl": "v1",
+    "configLocation": "Settings → AI Service Provider → OpenAI → API proxy address",
+    "keyPreset": {
+      "name": "lobechat",
+      "quotaLimitUsd": 20
+    },
+    "docPath": "apps/lobechat",
+    "verify": "test-request"
+  },
+  {
+    "id": "immersive-translate",
+    "name": "Immersive Translate",
+    "group": "productivity",
+    "protocol": "openai",
+    "baseUrl": "chat-completions",
+    "configLocation": "Settings → Translation Services → add a custom OpenAI-compatible service",
+    "keyPreset": {
+      "name": "immersive-translate",
+      "quotaLimitUsd": 10
+    },
+    "docPath": "apps/immersive-translate",
+    "verify": "test-request"
+  },
+  {
+    "id": "obsidian-copilot",
+    "name": "Obsidian Copilot",
+    "group": "productivity",
+    "protocol": "openai",
+    "baseUrl": "v1",
+    "configLocation": "Copilot settings → Model → Add Custom Model → 3rd party (openai-format)",
+    "keyPreset": {
+      "name": "obsidian",
+      "quotaLimitUsd": 10
+    },
+    "docPath": "apps/obsidian",
+    "verify": "test-request"
+  },
+  {
+    "id": "openclaw",
+    "name": "OpenClaw",
+    "group": "assistant",
+    "protocol": "openai",
+    "baseUrl": "v1",
+    "configLocation": "models.providers in the OpenClaw config file",
+    "keyPreset": {
+      "name": "openclaw",
+      "quotaLimitUsd": 20
+    },
+    "docPath": "apps/openclaw",
+    "verify": "first-request",
+    "homepage": true
+  },
+  {
+    "id": "hermes",
+    "name": "Hermes",
+    "group": "assistant",
+    "protocol": "openai",
+    "baseUrl": "v1",
+    "configLocation": "hermes model → Custom endpoint, or model.provider, base_url and api_key in ~/.hermes/config.yaml",
+    "keyPreset": {
+      "name": "hermes",
+      "quotaLimitUsd": 20
+    },
+    "docPath": "apps/hermes",
+    "verify": "first-request",
+    "homepage": true
+  },
+  {
+    "id": "wechat",
+    "name": "WeChat",
+    "translateName": true,
+    "group": "chat",
+    "protocol": "openai",
+    "baseUrl": "v1",
+    "configLocation": "The Hermes or OpenClaw WeChat plugin, logged in by scanning a QR code",
+    "keyPreset": {
+      "name": "wechat-bot",
+      "quotaLimitUsd": 20
+    },
+    "docPath": "apps/chat-bots#wechat",
+    "via": [
+      "Hermes",
+      "OpenClaw"
+    ],
+    "verify": "first-request",
+    "homepage": true
+  },
+  {
+    "id": "feishu",
+    "name": "Feishu",
+    "translateName": true,
+    "group": "chat",
+    "protocol": "openai",
+    "baseUrl": "v1",
+    "configLocation": "A Feishu custom app with the bot capability, connected through OpenClaw, Hermes or AstrBot",
+    "keyPreset": {
+      "name": "feishu-bot",
+      "quotaLimitUsd": 20
+    },
+    "docPath": "apps/chat-bots#feishu",
+    "via": [
+      "OpenClaw",
+      "Hermes",
+      "AstrBot"
+    ],
+    "verify": "first-request",
+    "homepage": true
+  },
+  {
+    "id": "dingtalk",
+    "name": "DingTalk",
+    "translateName": true,
+    "group": "chat",
+    "protocol": "openai",
+    "baseUrl": "v1",
+    "configLocation": "A DingTalk app robot, connected through Hermes, AstrBot or LangBot",
+    "keyPreset": {
+      "name": "dingtalk-bot",
+      "quotaLimitUsd": 20
+    },
+    "docPath": "apps/chat-bots#dingtalk",
+    "via": [
+      "Hermes",
+      "AstrBot",
+      "LangBot"
+    ],
+    "verify": "first-request",
+    "homepage": true
+  },
+  {
+    "id": "wecom",
+    "name": "WeCom",
+    "translateName": true,
+    "group": "chat",
+    "protocol": "openai",
+    "baseUrl": "v1",
+    "configLocation": "A WeCom app robot, connected through Hermes, AstrBot or LangBot",
+    "keyPreset": {
+      "name": "wecom-bot",
+      "quotaLimitUsd": 20
+    },
+    "docPath": "apps/chat-bots#wecom",
+    "via": [
+      "Hermes",
+      "AstrBot",
+      "LangBot"
+    ],
+    "verify": "first-request",
+    "homepage": true
+  },
+  {
+    "id": "slack",
+    "name": "Slack",
+    "group": "chat",
+    "protocol": "openai",
+    "baseUrl": "v1",
+    "configLocation": "A Slack app with a bot token, connected through OpenClaw or Hermes",
+    "keyPreset": {
+      "name": "slack-bot",
+      "quotaLimitUsd": 20
+    },
+    "docPath": "apps/chat-bots#slack",
+    "via": [
+      "OpenClaw",
+      "Hermes"
+    ],
+    "verify": "first-request",
+    "homepage": true
+  },
+  {
+    "id": "teams",
+    "name": "Microsoft Teams",
+    "group": "chat",
+    "protocol": "openai",
+    "baseUrl": "v1",
+    "configLocation": "An Azure Bot registration, connected through OpenClaw or Hermes",
+    "keyPreset": {
+      "name": "teams-bot",
+      "quotaLimitUsd": 20
+    },
+    "docPath": "apps/chat-bots#teams",
+    "via": [
+      "OpenClaw",
+      "Hermes"
+    ],
+    "verify": "first-request",
+    "homepage": true
+  },
+  {
+    "id": "api",
+    "name": "curl / Python / Node.js",
+    "group": "code",
+    "protocol": "openai",
+    "baseUrl": "v1",
+    "configLocation": "The base_url and api_key arguments of the OpenAI or Anthropic SDK",
+    "keyPreset": {
+      "name": "api",
+      "quotaLimitUsd": 20
+    },
+    "docPath": "apps/api-call",
+    "verify": "test-request"
+  }
+]
