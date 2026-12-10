@@ -337,6 +337,7 @@ def write_readme(out, docs, commit):
 LOCAL_PAGES = (
     'guide/wiki/changelog.md',
     'guide/wiki/project-records/changelog.md',
+    'support/usage-faq.md',
 )
 
 

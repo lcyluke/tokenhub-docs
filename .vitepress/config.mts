@@ -99,7 +99,8 @@ function sidebars(): DefaultTheme.SidebarMulti {
 
 function navFor(lang: 'zh' | 'en'): DefaultTheme.NavItemWithLink[] {
   const home = { text: lang === 'zh' ? '文档首页' : 'Docs home', link: `/${lang}/` }
-  return [home, ...sectionsOf(lang).map((s) => ({ text: s.readme ? pageTitle(s.readme) : s.key, link: s.key }))]
+  const faq = { text: lang === 'zh' ? '使用 FAQ' : 'Usage FAQ', link: `/${lang}/support/usage-faq` }
+  return [home, faq, ...sectionsOf(lang).map((s) => ({ text: s.readme ? pageTitle(s.readme) : s.key, link: s.key }))]
 }
 
 // ---- markdown adjustments ----------------------------------------------------
@@ -135,6 +136,11 @@ function markdownPlugin(md: any) {
     const href: string | null = tok.attrGet('href')
     if (!href || /^[a-z]+:|^#|^\//i.test(href) || !env?.path) return
     const [path, hash] = href.split('#')
+    // A README is served as the folder's index page, so link to the folder.
+    if (/(^|\/)README\.md$/i.test(path)) {
+      tok.attrSet('href', (path.replace(/README\.md$/i, '') || './') + (hash ? '#' + hash : ''))
+      return
+    }
     if (!path || path.endsWith('/') || /\.[a-z0-9]+$/i.test(path)) return
     const target = resolve(dirname(env.path), decodeURI(path))
     if (existsSync(join(target, 'README.md'))) tok.attrSet('href', path + '/' + (hash ? '#' + hash : ''))
