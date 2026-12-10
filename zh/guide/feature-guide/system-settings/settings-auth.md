@@ -180,7 +180,7 @@
 > **提示**
 >
 > - LinuxDO 的令牌端点和用户信息端点不在页面中配置，分别由环境变量 `LINUX_DO_TOKEN_ENDPOINT`（默认 `https://connect.linux.do/oauth2/token`）和 `LINUX_DO_USER_ENDPOINT`（默认 `https://connect.linux.do/api/user`）指定。
-> - 两者只在启动时读取，修改后需重启 New API。
+> - 两者只在启动时读取，修改后需重启 TokenHub。
 
 **配置项说明：**
 
@@ -397,7 +397,7 @@ Passkey 使用 WebAuthn。启用后，用户可以注册 Passkey 并用它登录
 
 ## 密码传输加密
 
-密码传输加密由环境变量 `PASSWORD_LOGIN_ENCRYPTION_ENABLED` 控制（布尔，默认 `false`），本页没有对应设置。该变量只在启动时读取，修改后需重启 New API。
+密码传输加密由环境变量 `PASSWORD_LOGIN_ENCRYPTION_ENABLED` 控制（布尔，默认 `false`），本页没有对应设置。该变量只在启动时读取，修改后需重启 TokenHub。
 
 开启后，密码登录和敏感操作中的密码验证会由前端使用 RSA-OAEP 加密后提交；注册不在加密范围内，仍提交原始密码。
 
@@ -416,7 +416,7 @@ Passkey 使用 WebAuthn。启用后，用户可以注册 Passkey 并用它登录
 
 ## 保存与生效
 
-保存方式见<a href="system-setting.md#保存方式" target="_blank" rel="noopener noreferrer">系统设置概览</a>，生效与多实例同步规则见<a href="system-setting.md#生效范围与多实例同步" target="_blank" rel="noopener noreferrer">生效范围与多实例同步</a>，浏览器何时显示新值见<a href="system-setting.md#前端显示与缓存" target="_blank" rel="noopener noreferrer">前端显示与缓存</a>，密钥字段不回显、留空保留的规则见<a href="system-setting.md#敏感配置与审计记录" target="_blank" rel="noopener noreferrer">敏感配置与审计记录</a>。未特别说明时，保存后处理该请求的节点立即使用新值，其他节点约 3 秒内随系统设置同步（最迟一个同步周期，默认 60 秒）。同步周期由环境变量 `SYNC_FREQUENCY` 调整，单位为秒。本页提到的环境变量都只在启动时读取，修改后需重启 New API。各配置项读取新值的时机如下：
+保存方式见<a href="system-setting.md#保存方式" target="_blank" rel="noopener noreferrer">系统设置概览</a>，生效与多实例同步规则见<a href="system-setting.md#生效范围与多实例同步" target="_blank" rel="noopener noreferrer">生效范围与多实例同步</a>，浏览器何时显示新值见<a href="system-setting.md#前端显示与缓存" target="_blank" rel="noopener noreferrer">前端显示与缓存</a>，密钥字段不回显、留空保留的规则见<a href="system-setting.md#敏感配置与审计记录" target="_blank" rel="noopener noreferrer">敏感配置与审计记录</a>。未特别说明时，保存后处理该请求的节点立即使用新值，其他节点约 3 秒内随系统设置同步（最迟一个同步周期，默认 60 秒）。同步周期由环境变量 `SYNC_FREQUENCY` 调整，单位为秒。本页提到的环境变量都只在启动时读取，修改后需重启 TokenHub。各配置项读取新值的时机如下：
 
 <div className="[&_table]:min-w-[36rem] [&_th]:whitespace-nowrap">
 

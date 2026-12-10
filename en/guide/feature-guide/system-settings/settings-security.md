@@ -129,7 +129,7 @@ The **Edit Group Rate Limit** dialog uses the same settings as [Add Group Rate L
 
 **Global rate limiting environment variables**
 
-The following environment variables configure the site and management endpoint rate limits mentioned in the **Enable Rate Limiting** description. These settings are configured in the deployment environment and operate independently of this page's rate limits. New API reads them only at startup, so restart it after making changes. When Redis is enabled, all nodes share counters. Otherwise, each node maintains its own counters.
+The following environment variables configure the site and management endpoint rate limits mentioned in the **Enable Rate Limiting** description. These settings are configured in the deployment environment and operate independently of this page's rate limits. TokenHub reads them only at startup, so restart it after making changes. When Redis is enabled, all nodes share counters. Otherwise, each node maintains its own counters.
 
 **Rate limiting variables for APIs, site pages, and frontend build assets**
 
@@ -234,7 +234,7 @@ SSRF protection restricts the domains, IP addresses, and ports that server-side 
 > [!NOTE]
 > **Tip**
 >
-> - New API checks the limit when a user creates an API key. Once the user reaches the limit, New API rejects new keys. Disabled and expired keys count toward the limit.
+> - TokenHub checks the limit when a user creates an API key. Once the user reaches the limit, TokenHub rejects new keys. Disabled and expired keys count toward the limit.
 > - If a user's key count exceeds the limit, for example after the limit is lowered, searches with the `%` wildcard are rejected. Only exact searches are allowed.
 
 **Settings**
@@ -249,7 +249,7 @@ SSRF protection restricts the domains, IP addresses, and ports that server-side 
 
 ## Saving and Applying Changes
 
-For save behavior, see the <a href="system-setting.md#save-methods" target="_blank" rel="noopener noreferrer">System Settings Overview</a>. For details on when settings take effect and how they sync across instances, see <a href="system-setting.md#scope-and-multi-instance-synchronization" target="_blank" rel="noopener noreferrer">Scope and Multi-Instance Synchronization</a>. Unless specified otherwise, the node that handles the save request uses the new value immediately. Other nodes pick it up through system settings synchronization in about 3 seconds, or within one sync interval at most (60 seconds by default). Set the sync interval in seconds using `SYNC_FREQUENCY`. It defaults to 60 seconds. New API reads all environment variables mentioned on this page only at startup. Restart New API after changing them. The following table shows when each setting takes effect.
+For save behavior, see the <a href="system-setting.md#save-methods" target="_blank" rel="noopener noreferrer">System Settings Overview</a>. For details on when settings take effect and how they sync across instances, see <a href="system-setting.md#scope-and-multi-instance-synchronization" target="_blank" rel="noopener noreferrer">Scope and Multi-Instance Synchronization</a>. Unless specified otherwise, the node that handles the save request uses the new value immediately. Other nodes pick it up through system settings synchronization in about 3 seconds, or within one sync interval at most (60 seconds by default). Set the sync interval in seconds using `SYNC_FREQUENCY`. It defaults to 60 seconds. TokenHub reads all environment variables mentioned on this page only at startup. Restart TokenHub after changing them. The following table shows when each setting takes effect.
 
 <div className="[&_table]:min-w-[36rem] [&_td:first-child]:whitespace-nowrap [&_th]:whitespace-nowrap">
 

@@ -1,11 +1,11 @@
 # LunaTranslator - Open Source GalGame Translator
 
-> LunaTranslator Tutorial — An open-source GalGame / visual novel translator that supports HOOK, OCR, and AI translation engines. Integrates with New API to improve translation quality.
+> LunaTranslator Tutorial — An open-source GalGame / visual novel translator that supports HOOK, OCR, and AI translation engines. Integrates with TokenHub to improve translation quality.
 
 > [!NOTE]
 > **Chat Settings Options**
 >
-> In the New API
+> In the TokenHub
 > console's System Settings -> Chat Settings, you can add the following shortcut option for one-click population into
 > LunaTranslator from the Token Management page:
 
@@ -42,13 +42,13 @@
 
 Download and install from [LunaTranslator Documentation - Download & Launch & Update](https://docs.lunatranslator.org/en/README.html)
 
-## Integrating NewAPI into LunaTranslator
+## Integrating TokenHub into LunaTranslator
 
-LunaTranslator supports integration with locally deployed New API. Please use your own deployed New API, or ensure that the service provider has legitimate upstream authorization and compliance obligations for their New API service. Do not connect API addresses or keys from unknown sources to production environments.
+LunaTranslator supports integration with locally deployed TokenHub. Please use your own deployed TokenHub, or ensure that the service provider has legitimate upstream authorization and compliance obligations for their TokenHub service. Do not connect API addresses or keys from unknown sources to production environments.
 
 ### One-Click Configuration
 
-1.  In the New API console's `System Settings` -> `Chat Settings`, add the following shortcut option:
+1.  In the TokenHub console's `System Settings` -> `Chat Settings`, add the following shortcut option:
 
     ```json
     { "LunaTranslator": "lunatranslator://llmapi/base64?data={cheryConfig}" }
@@ -64,7 +64,7 @@ LunaTranslator supports integration with locally deployed New API. Please use yo
 
     ![设置api](../../assets/luna_translator/api_setting.png)
 
-4.  Click the refresh button next to the **model** dropdown to retrieve the NewAPI platform's model list, select or enter the model name, then click OK to save.
+4.  Click the refresh button next to the **model** dropdown to retrieve the TokenHub platform's model list, select or enter the model name, then click OK to save.
 
     ![设置模型](../../assets/luna_translator/setting_model.png)
 
@@ -92,11 +92,11 @@ LunaTranslator supports integration with locally deployed New API. Please use yo
 
     ![设置 API2](../../assets/luna_translator/setting_api2.png)
 
-5.  Click the refresh button next to the **model** dropdown to retrieve the NewAPI platform's model list, select or enter the model name, then click OK to save.
+5.  Click the refresh button next to the **model** dropdown to retrieve the TokenHub platform's model list, select or enter the model name, then click OK to save.
 
     ![设置 API3](../../assets/luna_translator/setting_api3.png)
 
-6.  Click the toggle switch next to **NewAPI** to enable the interface and start using it.
+6.  Click the toggle switch next to **TokenHub** to enable the interface and start using it.
 
     ![打开API](../../assets/luna_translator/open_api.png)
 

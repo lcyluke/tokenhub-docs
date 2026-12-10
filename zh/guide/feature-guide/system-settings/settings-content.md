@@ -368,7 +368,7 @@
 
 ## 保存与生效
 
-保存方式见<a href="system-setting.md#保存方式" target="_blank" rel="noopener noreferrer">系统设置概览</a>，生效与多实例同步规则见<a href="system-setting.md#生效范围与多实例同步" target="_blank" rel="noopener noreferrer">生效范围与多实例同步</a>，浏览器何时显示新值见<a href="system-setting.md#前端显示与缓存" target="_blank" rel="noopener noreferrer">前端显示与缓存</a>。未特别说明时，保存后处理该请求的节点立即使用新值，其他节点约 3 秒内随系统设置同步（最迟一个同步周期，默认 60 秒）。同步周期由环境变量 `SYNC_FREQUENCY` 调整，单位为秒，默认 60 秒，修改后需重启 New API。各配置项读取新值的时机如下：
+保存方式见<a href="system-setting.md#保存方式" target="_blank" rel="noopener noreferrer">系统设置概览</a>，生效与多实例同步规则见<a href="system-setting.md#生效范围与多实例同步" target="_blank" rel="noopener noreferrer">生效范围与多实例同步</a>，浏览器何时显示新值见<a href="system-setting.md#前端显示与缓存" target="_blank" rel="noopener noreferrer">前端显示与缓存</a>。未特别说明时，保存后处理该请求的节点立即使用新值，其他节点约 3 秒内随系统设置同步（最迟一个同步周期，默认 60 秒）。同步周期由环境变量 `SYNC_FREQUENCY` 调整，单位为秒，默认 60 秒，修改后需重启 TokenHub。各配置项读取新值的时机如下：
 
 <div className="[&_table]:min-w-[36rem] [&_td:first-child]:whitespace-nowrap [&_th]:whitespace-nowrap">
 
@@ -447,7 +447,7 @@ div]:border-t [&_[role=region]>div]:pt-3 [&_[role=region]>div]:pb-3 [&_[role=reg
 
 **可能原因**：
 - 分区未启用。
-- New API 服务器无法访问该 Uptime Kuma 地址。
+- TokenHub 服务器无法访问该 Uptime Kuma 地址。
 - 分组数超过 20。
 
 </details>

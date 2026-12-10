@@ -182,7 +182,7 @@ A “Manage Your LinuxDO OAuth Applications” link appears below the “Setup G
 > **Tip**
 >
 > - Configure the LinuxDO token and user info endpoints through the environment variables `LINUX_DO_TOKEN_ENDPOINT` (default `https://connect.linux.do/oauth2/token`) and `LINUX_DO_USER_ENDPOINT` (default `https://connect.linux.do/api/user`), respectively.
-> - New API reads both variables only at startup. Restart New API after changing them.
+> - TokenHub reads both variables only at startup. Restart TokenHub after changing them.
 
 **Settings**
 
@@ -404,7 +404,7 @@ This section describes the scope of authentication-related security checks. Most
 
 ## Password Transmission Encryption
 
-Password transmission encryption is controlled by the `PASSWORD_LOGIN_ENCRYPTION_ENABLED` environment variable, a boolean that defaults to `false`. This page has no corresponding setting. New API reads the variable only at startup. Restart New API after changing it.
+Password transmission encryption is controlled by the `PASSWORD_LOGIN_ENCRYPTION_ENABLED` environment variable, a boolean that defaults to `false`. This page has no corresponding setting. TokenHub reads the variable only at startup. Restart TokenHub after changing it.
 
 When enabled, the front end uses RSA-OAEP to encrypt passwords before submitting them for password login or password verification during sensitive operations. Registration continues to submit the original password.
 
@@ -426,7 +426,7 @@ When enabled, the front end uses RSA-OAEP to encrypt passwords before submitting
 
 For saving options, see <a href="system-setting.md#save-methods" target="_blank" rel="noopener noreferrer">System Settings Overview</a>. For when changes take effect and how instances synchronize, see <a href="system-setting.md#scope-and-multi-instance-synchronization" target="_blank" rel="noopener noreferrer">Scope and Multi-Instance Synchronization</a>. For when the browser displays new values, see <a href="system-setting.md#frontend-display-and-caching" target="_blank" rel="noopener noreferrer">Front-End Display and Caching</a>. For the rules on hiding stored secrets and preserving existing values when fields are left blank, see <a href="system-setting.md#sensitive-settings-and-audit-logs" target="_blank" rel="noopener noreferrer">Sensitive Settings and Audit Logs</a>.
 
-Unless otherwise specified, the node handling the save request uses the new values immediately. Other nodes pick them up through system settings synchronization within about 3 seconds, or within one synchronization interval at the latest (60 seconds by default). The `SYNC_FREQUENCY` environment variable sets the interval in seconds. New API reads all environment variables mentioned on this page only at startup. Restart New API after changing them. The following table shows when each setting starts using the new value.
+Unless otherwise specified, the node handling the save request uses the new values immediately. Other nodes pick them up through system settings synchronization within about 3 seconds, or within one synchronization interval at the latest (60 seconds by default). The `SYNC_FREQUENCY` environment variable sets the interval in seconds. TokenHub reads all environment variables mentioned on this page only at startup. Restart TokenHub after changing them. The following table shows when each setting starts using the new value.
 
 <div className="[&_table]:min-w-[36rem] [&_th]:whitespace-nowrap">
 

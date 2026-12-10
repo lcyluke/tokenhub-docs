@@ -1,19 +1,19 @@
 # Chat
 
-> Quickly import your New API configuration into a variety of AI chat apps
+> Quickly import your TokenHub configuration into a variety of AI chat apps
 
-- New API lets you quickly import your configuration into a variety of AI chat apps for testing and everyday use.
+- TokenHub lets you quickly import your configuration into a variety of AI chat apps for testing and everyday use.
 
 ## Chat Integration Methods
 
-- New API supports three ways to configure a chat app:
+- TokenHub supports three ways to configure a chat app:
 1. **One-Click Import Using a Chat Preset**
 2. **One-Click Import Using an API Key**
 3. **Configure a Chat App Manually**
 
 ### Before You Begin
 
-1. Sign in to New API and create a key on the “API Keys” page.
+1. Sign in to TokenHub and create a key on the “API Keys” page.
 2. Make sure the key is enabled, has enough quota, and has not expired. Verify that the IP, group, and model restrictions allow the request you want to make.
 
 > [!NOTE]
@@ -64,7 +64,7 @@
 
 If an app does not support one-click import, you can configure it manually:
 
-- Get the following configuration details from New API:<br/>
+- Get the following configuration details from TokenHub:<br/>
 
 <div className="[&_table]:min-w-[36rem] [&_td:first-child]:whitespace-nowrap [&_th]:whitespace-nowrap">
 | Setting | Description | Where to find it |
@@ -83,9 +83,9 @@ If an app does not support one-click import, you can configure it manually:
 > [!NOTE]
 > **Tip**
 >
-> 1. Most apps that support an OpenAI-compatible API can connect to New API through a custom API address.
+> 1. Most apps that support an OpenAI-compatible API can connect to TokenHub through a custom API address.
 > 2. If the app requires a full endpoint URL, use `https://api.example.com/v1/chat/completions`. Check the app’s configuration instructions for the exact path to append.
-> 3. **For a list of AI apps verified to work with New API and their configuration guides, see the <a href="../../../apps/README.md" target="_blank" rel="noopener noreferrer">AI Apps</a> page.**
+> 3. **For a list of AI apps verified to work with TokenHub and their configuration guides, see the <a href="../../../apps/README.md" target="_blank" rel="noopener noreferrer">AI Apps</a> page.**
 
 ## Frequently Asked Questions
 
@@ -197,4 +197,4 @@ div]:border-t [&_[role=region]>div]:pt-3 [&_[role=region]>div]:pb-3 [&_[role=reg
 - <a href="pricing.md" target="_blank" rel="noopener noreferrer">Model Marketplace and Leaderboard</a>: View available models and pricing.
 - <a href="personal-setting.md#choose-which-pages-appear-in-the-left-sidebar" target="_blank" rel="noopener noreferrer">Profile</a>: Choose which pages appear in the left sidebar, including “Chat”.
 - <a href="../system-settings/settings-content.md#chat-presets" target="_blank" rel="noopener noreferrer">Console Content Configuration</a>: How the Root user manages chat presets.
-- <a href="../../../apps/README.md" target="_blank" rel="noopener noreferrer">AI Apps</a>: Find AI apps verified to work with New API and their configuration guides.
+- <a href="../../../apps/README.md" target="_blank" rel="noopener noreferrer">AI Apps</a>: Find AI apps verified to work with TokenHub and their configuration guides.

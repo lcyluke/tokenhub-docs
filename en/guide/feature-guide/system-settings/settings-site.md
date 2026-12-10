@@ -67,7 +67,7 @@ This section covers the four sections in the order they appear in the left navig
 > [!NOTE]
 > **Tip**
 >
-> Use this feature to publish the current document content or an external link. Handle document versioning, signature records, and historical retention separately. If you need auditable agreement versions and a way to request consent again, set up those processes outside New API.
+> Use this feature to publish the current document content or an external link. Handle document versioning, signature records, and historical retention separately. If you need auditable agreement versions and a way to request consent again, set up those processes outside TokenHub.
 
 **Name, logo, and address settings**
 
@@ -191,7 +191,7 @@ Control which built-in sidebar items appear by toggling areas and individual mod
 
 For save behavior, see <a href="system-setting.md#save-methods" target="_blank" rel="noopener noreferrer">System Settings Overview</a>. For activation and synchronization rules, see <a href="system-setting.md#scope-and-multi-instance-synchronization" target="_blank" rel="noopener noreferrer">Scope and Multi-Instance Synchronization</a>. For when browsers display new values, see <a href="system-setting.md#frontend-display-and-caching" target="_blank" rel="noopener noreferrer">Frontend Display and Caching</a>.
 
-Unless otherwise noted, the node that handles the save request uses the new values immediately. Other nodes pick up the changes through system settings synchronization in about 3 seconds, or within one synchronization interval at most. The `SYNC_FREQUENCY` environment variable sets the interval in seconds and defaults to 60. Restart New API after changing it. The tables below show when each setting reads the new value.
+Unless otherwise noted, the node that handles the save request uses the new values immediately. Other nodes pick up the changes through system settings synchronization in about 3 seconds, or within one synchronization interval at most. The `SYNC_FREQUENCY` environment variable sets the interval in seconds and defaults to 60. Restart TokenHub after changing it. The tables below show when each setting reads the new value.
 
 **Branding, addresses, and page content**
 
@@ -230,9 +230,9 @@ Unless otherwise noted, the node that handles the save request uses the new valu
 
 - **The footer renders raw HTML.** Keep untrusted scripts, event handler attributes, and third-party injection code out of the footer.
 - **HTML embedded in the About page, home page, or legal documents.** DOMPurify removes tags such as `<script>` and prevents scripts from running. Isolation and sandboxing also restrict styles and iframe behavior. Avoid relying on arbitrary scripts.
-- **Embedding external URLs.** A remote site may fail to display because of `X-Frame-Options`, CSP, mixed content, or certificate issues. New API respects these browser and remote-site restrictions.
+- **Embedding external URLs.** A remote site may fail to display because of `X-Frame-Options`, CSP, mixed content, or certificate issues. TokenHub respects these browser and remote-site restrictions.
 - **Menu visibility and access.** Hiding **Home**, **Console**, **Docs**, **About**, or a sidebar module still allows direct access by URL. Disabling **Model Marketplace** blocks requests for model pricing data except for Root. Disabling **Leaderboard** blocks requests for leaderboard data. Enabling **Require Sign-in to View Models** or **Require Sign-in to View the Leaderboard** blocks unauthenticated access to the corresponding data.
-- **Public Address for Asynchronous Tasks.** This address is used only for task output URLs and must be reachable over the public internet. In a multi-instance deployment, set the same `CRYPTO_SECRET` on every node. If `CRYPTO_SECRET` is unset, New API uses `SESSION_SECRET`. If both are unset, New API generates a random secret at each startup, so previously issued output URLs fail validation after a restart.
+- **Public Address for Asynchronous Tasks.** This address is used only for task output URLs and must be reachable over the public internet. In a multi-instance deployment, set the same `CRYPTO_SECRET` on every node. If `CRYPTO_SECRET` is unset, TokenHub uses `SESSION_SECRET`. If both are unset, TokenHub generates a random secret at each startup, so previously issued output URLs fail validation after a restart.
 
 ## FAQ
 

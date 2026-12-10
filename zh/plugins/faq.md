@@ -70,7 +70,7 @@ generation 是节点本地编号，不同节点间应比较数据库 revision。
 
 ## 如何查看插件调试日志？
 
-以 `DEBUG=true` 启动 New API，并按 `task_plugin` 过滤日志，可查看注册、路由、渠道选择、提交、轮询与协议观察事件。请求相关事件带 request id，后台事件可能标记为 `SYSTEM`。
+以 `DEBUG=true` 启动 TokenHub，并按 `task_plugin` 过滤日志，可查看注册、路由、渠道选择、提交、轮询与协议观察事件。请求相关事件带 request id，后台事件可能标记为 `SYSTEM`。
 
 插件 `console.log` 在 DEBUG 模式也可能被转发。不要输出密钥、认证头、请求 body、完整上游 payload 或私有 URL。单个钩子的验证可使用[开发指南中的沙盒与 fixture](development.md)。
 

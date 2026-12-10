@@ -2,7 +2,7 @@
 
 ### Overview
 
-New API provides two types of performance analysis capabilities:
+TokenHub provides two types of performance analysis capabilities:
 
 - **pprof (Built-in)**: Suitable for temporary diagnosis and offline analysis
 - **Pyroscope (Optional)**: Suitable for online continuous analysis and flame graph visualization

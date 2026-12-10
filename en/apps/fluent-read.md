@@ -1,11 +1,11 @@
 # FluentRead - Open Source Translation Plugin
 
-> FluentRead configuration guide — open-source browser translation plugin with 20+ engines and AI model support. Connect to New API for immersive bilingual reading.
+> FluentRead configuration guide — open-source browser translation plugin with 20+ engines and AI model support. Connect to TokenHub for immersive bilingual reading.
 
 > [!NOTE]
 > **Chat Settings Options**
 >
-> In the System Settings -> Chat Settings of the New API console, you can add
+> In the System Settings -> Chat Settings of the TokenHub console, you can add
 > the following shortcut options for easy one-click population to FluentRead on
 > the Token Management page:
 
@@ -51,9 +51,9 @@
 
 ## 🚀 Configuration Methods
 
-### Import Configuration from New API Console (Recommended)
+### Import Configuration from TokenHub Console (Recommended)
 
-After the FluentRead plugin is installed in your browser, opening the New API console -> Token Management page will display a prompt to add FluentRead.
+After the FluentRead plugin is installed in your browser, opening the TokenHub console -> Token Management page will display a prompt to add FluentRead.
 
 ![添加提示](../../assets/fluentread/hint.png)
 
@@ -61,7 +61,7 @@ After selecting a model, click 'One-click fill to FluentRead', and a confirmatio
 
 ![确认](../../assets/fluentread/confirm.png)
 
-After confirming the import, the New API configuration in FluentRead will be enabled.
+After confirming the import, the TokenHub configuration in FluentRead will be enabled.
 
 ![配置结果](../../assets/fluentread/fluentread.png)
 
@@ -71,8 +71,8 @@ After confirming the import, the New API configuration in FluentRead will be ena
 
 | Configuration Item  | Content                                 |
 | ------------------- | --------------------------------------- |
-| Translation Service | NewAPI                                  |
-| Access Token        | NewAPI Key                              |
-| NewAPI Endpoint     | NewAPI Deployment Address (without /v1) |
+| Translation Service | TokenHub                                  |
+| Access Token        | TokenHub Key                              |
+| TokenHub Endpoint     | TokenHub Deployment Address (without /v1) |
 | Model               | Select from list, or custom model       |
 | Custom Model        | Model Name                              |

@@ -4,7 +4,7 @@
 
 ## Creating Task Plugin Channels
 
-After installing and enabling the plugin, open "Channel" management in your New API instance and add a channel:
+After installing and enabling the plugin, open "Channel" management in your TokenHub instance and add a channel:
 
 1. Select **Task Plugin (Type 61)**.
 2. Select a registered plugin.
@@ -16,7 +16,7 @@ Channels are bound to plugins via `setting.task_plugin_key`. The plugin must be 
 
 Plugin management is performed by Root; administrators binding plugin channels require `task_plugin:bind` permission and corresponding channel management permissions.
 
-## Connecting to another New API gateway
+## Connecting to another TokenHub gateway
 
 When the upstream is also New API, select **New API (Type 60)**, enter the upstream gateway URL and its API key, and bind plugins supporting the `new_api` upstream kind. Both gateways must have the same plugin installed and enabled, with versions supporting the required contract. A plugin cannot bind to this channel unless `meta.upstreams` declares `new_api`.
 

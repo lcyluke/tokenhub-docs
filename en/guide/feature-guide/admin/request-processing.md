@@ -333,7 +333,7 @@ View the following entries in the <a href="../user/log.md" target="_blank" rel="
 
 ### Built-in Request Processing Plugins
 
-New API includes the following six request processing plugins. The list can change by version. You can also upload other request processing plugins or install them from the plugin marketplace in <a href="task-plugins.md" target="_blank" rel="noopener noreferrer">Plugin Management</a>.
+TokenHub includes the following six request processing plugins. The list can change by version. You can also upload other request processing plugins or install them from the plugin marketplace in <a href="task-plugins.md" target="_blank" rel="noopener noreferrer">Plugin Management</a>.
 
 **Plugin Reference**
 

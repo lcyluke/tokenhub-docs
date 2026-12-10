@@ -1,6 +1,6 @@
 # Claude Code
 
-> Claude Code configuration guide — use Anthropic's terminal-based coding agent with New API. Supports code understanding, multi-file editing, and IDE integration.
+> Claude Code configuration guide — use Anthropic's terminal-based coding agent with TokenHub. Supports code understanding, multi-file editing, and IDE integration.
 
 > [!NOTE]
 > **Project Introduction**

@@ -113,7 +113,7 @@ export function extractUsage(ctx) {
 4. 宿主周期性调用 `buildQueryRequest` 和 `parseTaskResult`，直到任务终态或失败清理。
 5. 宿主读取用量事实，按保存的计费配置完成结算。
 
-`TaskQueryContext.taskId` 是上游 ID，`publicTaskId` 是 New API 公开 ID；轮询上下文没有 `requestBody`。需要跨轮询保留的数据使用 `state`，不能依赖模块全局变量。
+`TaskQueryContext.taskId` 是上游 ID，`publicTaskId` 是 TokenHub 公开 ID；轮询上下文没有 `requestBody`。需要跨轮询保留的数据使用 `state`，不能依赖模块全局变量。
 
 `Task.Data` 保存最近一次上游快照；每轮成功解析会更新它。未知状态返回 `UNKNOWN`，不要默认成 `IN_PROGRESS`，否则异常任务可能持续占用资源。
 
@@ -121,7 +121,7 @@ export function extractUsage(ctx) {
 
 ## 编译与 fixture 测试
 
-使用包含插件 CLI 的 New API 可执行文件验证源码：
+使用包含插件 CLI 的 TokenHub 可执行文件验证源码：
 
 ```bash
 new-api plugin lint plugin.js

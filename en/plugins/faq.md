@@ -70,7 +70,7 @@ Generation is a node-local number; database revisions should be compared between
 
 ## How to view plugin debug logs?
 
-Start New API with `DEBUG=true` and filter logs by `task_plugin` to view registration, routing, channel selection, submission, polling, and protocol observation events. Request-related events include a request ID; background events may be marked as `SYSTEM`.
+Start TokenHub with `DEBUG=true` and filter logs by `task_plugin` to view registration, routing, channel selection, submission, polling, and protocol observation events. Request-related events include a request ID; background events may be marked as `SYSTEM`.
 
 Plugin `console.log` may also be forwarded in DEBUG mode. Do not output keys, authentication headers, request bodies, full upstream payloads, or private URLs. Verification of individual hooks can be done using the [sandbox and fixture in the Development Guide](development.md).
 

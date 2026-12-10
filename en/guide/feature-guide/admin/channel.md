@@ -158,7 +158,7 @@ The toggles to the right of the drawer title control the settings of the same na
 
 **Paste connection information**
 
-1. On another New API site, open the API key's ⋯ menu and click “Copy Connection Info.”
+1. On another TokenHub site, open the API key's ⋯ menu and click “Copy Connection Info.”
 2. When creating a channel on this site, click “Paste Connection Info” in the upper-right corner of the drawer.
 
 > [!NOTE]
@@ -178,7 +178,7 @@ The table follows the order of the fields in the tab.
 | --- | --- | --- | --- |
 | Name | The name administrators use to identify the channel. | Required. | Blank. Defaults to the plugin name when a plugin is selected. |
 | Enabled | Whether the channel participates in routing. | — | On |
-| API URL | The upstream Base URL. Omit the full request path, such as `/v1/chat/completions`, unless the channel type calls for a complete URL. | Required for types such as Azure, Custom (#8), New API, plugin channels, vLLM, and SGLang. For Custom (#8), enter the full legacy endpoint URL. For Advanced Custom, this field is required when using relative upstream paths. | Prefilled based on the type or plugin |
+| API URL | The upstream Base URL. Omit the full request path, such as `/v1/chat/completions`, unless the channel type calls for a complete URL. | Required for types such as Azure, Custom (#8), TokenHub, plugin channels, vLLM, and SGLang. For Custom (#8), enter the full legacy endpoint URL. For Advanced Custom, this field is required when using relative upstream paths. | Prefilled based on the type or plugin |
 | Add Mode | Determines whether to create one channel for a credential or add multiple credentials at once. | Select one of the three modes listed under **Add Mode** below. | Single Key |
 | API Key | The upstream credential. | Required when creating a channel. The format depends on the type. For plugin channels, “Key format: …” appears below the field. The existing credential is omitted when editing. Leave the field blank to keep it. | Blank |
 | Models | The user-facing model names available through the channel. | At least one is required. Use “Fetch Models” or “Quick Actions” to fill in the list. The model list is used for capability indexing and routing. | Blank. Plugins may prefill this field. |
@@ -247,7 +247,7 @@ From top to bottom, the tab has three sections: “Override Rules,” “Request
 
 | Setting | Section | Definition | Requirements and Restrictions | Default |
 | --- | --- | --- | --- | --- |
-| Status Code Mapping | Override Rules | Maps upstream response status codes to the codes New API uses for processing. | Optional. Both the original and mapped values must be integer HTTP status codes. New mappings may affect retry behavior. Mapping 504 or 524 to another status code opens the “Confirm High-Risk Operation” dialog. Enter the full phrase “I understand the risk of multiple charges and crashes and confirm that I want to enable this.” | Blank |
+| Status Code Mapping | Override Rules | Maps upstream response status codes to the codes TokenHub uses for processing. | Optional. Both the original and mapped values must be integer HTTP status codes. New mappings may affect retry behavior. Mapping 504 or 524 to another status code opens the “Confirm High-Risk Operation” dialog. Enter the full phrase “I understand the risk of multiple charges and crashes and confirm that I want to enable this.” | Blank |
 | Parameter Overrides | Override Rules | Rewrites the transformed request JSON before it is sent. | Optional. Enter JSON or use “Visual Editor.” Supports setting, deleting, moving, and copying fields, as well as string operations, conditions, and custom errors. See [Parameter Override System](#parameter-override-system). Configure rules that apply to all channels on the sidebar's “Request Processing” page. The hint below the field reads “Rules that apply to all channels are configured on the Request Processing page.” | Blank |
 | Request Processing Plugins | Override Rules | Adds instances from the sidebar's <a href="request-processing.md#add-an-instance-to-a-channel" target="_blank" rel="noopener noreferrer">Request Processing</a> page to this channel. | Optional. This is a sensitive setting that requires the “Bind Task Plugins” permission. Instances that apply to all requests or to this channel's groups also run. The “Before Reading the Request,” “Before Format Conversion,” and “Before Sending” stages run before parameter overrides. See <a href="request-processing.md#execution-stages-and-order" target="_blank" rel="noopener noreferrer">Execution Stages and Order</a>. | Blank |
 | Request Header Overrides | Override Rules | Sets, deletes, or copies headers on upstream requests. | Optional JSON object. Supports `{api_key}` and `{client_header:NAME}`, with the latter used as the entire value. “Passthrough Template” adds request header passthrough rules. | Blank |
@@ -359,7 +359,7 @@ In New API, you can also use “Upstream Task Plugins” to bind task plugin ext
 >
 > - “Upstream Task Plugins” appears only for accounts with the “Bind Task Plugins” permission.
 > - Binding or unbinding extensions, or duplicating a channel with extensions, requires the “Bind Task Plugins” permission. You can save a channel without this permission if the set of bindings stays the same.
-> - You can copy connection information from another New API instance and fill in the fields in one click. See [Create and Edit Channels](#create-and-edit-channels).
+> - You can copy connection information from another TokenHub instance and fill in the fields in one click. See [Create and Edit Channels](#create-and-edit-channels).
 
 ### Advanced Custom Channels
 
@@ -524,7 +524,7 @@ For a quick test, click the “Test Connection” icon in the row. This sends a 
 > - Manual status changes can only enable or manually disable channels. Reliability logic handles automatic disabling. See [Channel Status](#channel-status).
 > - Deleting a single channel, deleting channels in bulk, and using “Delete All Disabled” require the “Edit Sensitive Channel Settings” permission.
 > - “Delete All Disabled” deletes manually and automatically disabled channels across the entire database, **regardless of the current search, type, Group, tag, or pagination filters**. The confirmation dialog reads “This will permanently delete all manually and automatically disabled channels. This action cannot be undone.”
-> - Export or record the configuration before deleting a channel. New API cannot restore deleted channels.
+> - Export or record the configuration before deleting a channel. TokenHub cannot restore deleted channels.
 
 ### Manage Channels by Tag
 
@@ -666,7 +666,7 @@ Some channel types have their own credential formats, fields, or actions. “Con
 | Codex | OAuth JSON containing at least `access_token` and `account_id`. | Only single-key creation is supported. Use “Refresh Credentials” when editing. Tests use Responses if no endpoint is specified. Open “Account Information” to view usage and Quota reset information. |
 | vLLM/SGLang | Self-hosted Base URL and an API Key or `EMPTY`. | These types use fixed protocol presets. Configure HTTP/2 and model detection as permitted by the options on the page. Advanced custom route editing is unavailable for these types. The balance field shows the inference service status. |
 | Ollama | Uses a local or self-hosted URL by default. You can also switch to the OpenAI-compatible chat endpoint. | Pulling models, deleting models, and checking versions are Ollama-specific operations and may affect upstream models. Open “Manage Ollama Models” in the ⋯ menu. |
-| Custom (#8) | Legacy full-URL configuration. “API URL” supports the `{model}` variable. | The drawer shows “If you are connecting to an upstream One API or New API relay, use the OpenAI type unless you know what you are doing.” |
+| Custom (#8) | Legacy full-URL configuration. “API URL” supports the `{model}` variable. | The drawer shows “If you are connecting to an upstream One API or TokenHub relay, use the OpenAI type unless you know what you are doing.” |
 
 </div>
 
@@ -904,7 +904,7 @@ In “Multi-Key Management,” each key is “Enabled,” “Manually Disabled,�
 
 ## Saving and Applying Changes
 
-Channels are stored in the database. With in-memory caching disabled, every node reads the database directly on each request, and the operations below take effect on each node’s next request. With in-memory caching enabled, including in deployments with Redis enabled, the node handling the request refreshes immediately. Other nodes reload the Channels within about 3 seconds, or within one sync cycle at the latest (60 seconds by default). Automatic disabling after request failures and automatic recovery after tests follow different timing. See “Automatic Changes and Background Tasks” below. The `SYNC_FREQUENCY` environment variable sets the sync interval in seconds and defaults to 60. New API reads all environment variables mentioned on this page at startup, so restart New API after changing them.
+Channels are stored in the database. With in-memory caching disabled, every node reads the database directly on each request, and the operations below take effect on each node’s next request. With in-memory caching enabled, including in deployments with Redis enabled, the node handling the request refreshes immediately. Other nodes reload the Channels within about 3 seconds, or within one sync cycle at the latest (60 seconds by default). Automatic disabling after request failures and automatic recovery after tests follow different timing. See “Automatic Changes and Background Tasks” below. The `SYNC_FREQUENCY` environment variable sets the sync interval in seconds and defaults to 60. TokenHub reads all environment variables mentioned on this page at startup, so restart TokenHub after changing them.
 
 **Administrator Actions**
 
@@ -959,7 +959,7 @@ Channels are stored in the database. With in-memory caching disabled, every node
 - **Automatic syncing updates the channel’s model list directly.** When “Automatically Sync Upstream Models” is enabled, scheduled checks add newly discovered models to the channel’s model list, excluding ignored models. Existing models stay on the list.
 - **“Apply All Upstream Updates” skips individual review.** It applies all pending model additions and removals for every channel that has been checked. To review changes individually, select them in “Preview Upstream Model Changes” and click “Confirm and Apply Selected Changes.”
 - **Sensitive operations require the “Edit Sensitive Channel Settings” permission.** Admins without this permission cannot create, duplicate, or delete channels, or save changes to sensitive settings such as credentials, channel type, Base URL, proxy, header overrides, or parameter overrides. See [Permissions and Security Boundaries](#permissions-and-security-boundaries).
-- **Deletion is irreversible, and duplication copies credentials.** New API cannot restore a deleted channel. A duplicate inherits the original channel’s credentials and therefore cannot serve as credential rotation. See [Enabling, Disabling, and Deleting Channels](#enable-disable-and-delete-channels) and [Duplicating a Channel](#duplicate-channels).
+- **Deletion is irreversible, and duplication copies credentials.** TokenHub cannot restore a deleted channel. A duplicate inherits the original channel’s credentials and therefore cannot serve as credential rotation. See [Enabling, Disabling, and Deleting Channels](#enable-disable-and-delete-channels) and [Duplicating a Channel](#duplicate-channels).
 
 ## Frequently Asked Questions
 
@@ -978,7 +978,7 @@ The page validates the settings first, followed by the server. Common messages a
 | “Unauthorized, insufficient privileges” | You changed sensitive settings such as credentials, channel type, Base URL, proxy, header overrides, or parameter overrides, but your account lacks the “Edit Sensitive Channel Settings” permission. | Ask a Root user to grant the permission or make the change for you. |
 | “Deployment region cannot be empty” or “Deployment region must include a default field” | The Vertex AI “Deployment Region” field is empty, or the JSON is missing `default`. | Enter a region. If you use JSON, include `default`. |
 | “Invalid channel extra settings format: …” | The channel’s extra settings are invalid JSON. | Correct the JSON and save again. |
-| `Codex key must be a valid JSON object`, `New API channel base URL cannot be empty`, or similar messages (English only) | The credentials or Base URL do not meet the requirements of the channel type. For example, Codex credentials must be a JSON object containing `access_token` and `account_id`, and New API, vLLM, and SGLang channels require a Base URL. | Correct the corresponding field as indicated by the message. |
+| `Codex key must be a valid JSON object`, `New API channel base URL cannot be empty`, or similar messages (English only) | The credentials or Base URL do not meet the requirements of the channel type. For example, Codex credentials must be a JSON object containing `access_token` and `account_id`, and TokenHub, vLLM, and SGLang channels require a Base URL. | Correct the corresponding field as indicated by the message. |
 
 </details>
 

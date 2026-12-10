@@ -1,6 +1,6 @@
 # Factory Droid CLI
 
-> Factory Droid CLI 教程 — 安装并配置 AI 软件工程助手，对接 New API。从规划到测试的全流程自动化开发。
+> Factory Droid CLI 教程 — 安装并配置 AI 软件工程助手，对接 TokenHub。从规划到测试的全流程自动化开发。
 
 > [!NOTE]
 > **项目介绍**

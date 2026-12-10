@@ -1,11 +1,11 @@
 # Cherry Studio - Desktop AI Client
 
-> Cherry Studio Tutorial — Connecting the desktop AI client to New API, one-click API Key entry. Built-in 30+ professional AI assistants, covering various work scenarios.
+> Cherry Studio Tutorial — Connecting the desktop AI client to TokenHub, one-click API Key entry. Built-in 30+ professional AI assistants, covering various work scenarios.
 
 > [!NOTE]
 > **Chat Settings Options**
 >
-> In the New API
+> In the TokenHub
 > console's System Settings -> Chat Settings, you can add the following quick options for one-click filling into
 > Cherry Studio on the token management page:
 
@@ -21,19 +21,19 @@
 - Download Link: [https://cherry-ai.com/download](https://cherry-ai.com/download)
 - Official Documentation: [https://docs.cherry-ai.com](https://docs.cherry-ai.com)
 
-## NewAPI Integration Method
+## TokenHub Integration Method
 
 ### Parameter Configuration
 
-Provider Type: Types supported by NewAPI
-API Key: Obtained from NewAPI
-API Address: NewAPI Site Address
+Provider Type: Types supported by TokenHub
+API Key: Obtained from TokenHub
+API Address: TokenHub Site Address
 
-Please use your self-deployed New API, or ensure that the service provider has a New API service with legal upstream authorization and compliance obligations. Do not integrate API addresses or keys from unknown sources into a production environment.
+Please use your self-deployed TokenHub, or ensure that the service provider has a TokenHub service with legal upstream authorization and compliance obligations. Do not integrate API addresses or keys from unknown sources into a production environment.
 
 ### Graphical Guide
 
-1. Copy API key in NewAPI
+1. Copy API key in TokenHub
    ![Copy API Key](../../assets/cherry_studio/copy_api_key.png)
 
 2. Add Provider
@@ -45,7 +45,7 @@ Please use your self-deployed New API, or ensure that the service provider has a
 4. Return to Chat Page
    ![Switch to Chat Page](../../assets/cherry_studio/back_to_chat.png)
 
-5. Switch NewAPI Model
+5. Switch TokenHub Model
    ![Switch Model](../../assets/cherry_studio/switch_model.png)
 
 ## Drawing in Cherry Studio

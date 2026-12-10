@@ -209,9 +209,9 @@ Gemini 分区控制 Gemini 和部分 Vertex 转换链路使用的实例级默认
 > **注意**
 >
 > - 关闭本分区的接入开关不会终止已有 io.net 部署，也不代表第三方费用停止。
-> - 关闭后，New API 中查看、延长和终止已有部署的操作也会被拒绝。
+> - 关闭后，TokenHub 中查看、延长和终止已有部署的操作也会被拒绝。
 > - 创建、延长和终止部署会改变第三方资源和费用，执行前应核对 io.net 账户、资源配置及账单。
-> - New API 不保证第三方容量、账单或部署成功率。
+> - TokenHub 不保证第三方容量、账单或部署成功率。
 
 **测试连接说明：**
 - 使用输入框中的密钥测试，输入为空时使用已保存的密钥；只测试连接，不保存设置。
@@ -232,7 +232,7 @@ Gemini 分区控制 Gemini 和部分 Vertex 转换链路使用的实例级默认
 
 ## 保存与生效
 
-保存方式见<a href="system-setting.md#保存方式" target="_blank" rel="noopener noreferrer">系统设置概览</a>，生效与多实例同步规则见<a href="system-setting.md#生效范围与多实例同步" target="_blank" rel="noopener noreferrer">生效范围与多实例同步</a>。未特别说明时，保存后处理该请求的节点立即使用新值，其他节点约 3 秒内随系统设置同步（最迟一个同步周期，默认 60 秒）。同步周期由环境变量 `SYNC_FREQUENCY` 调整，单位为秒，默认 60 秒，修改后需重启 New API。各配置项读取新值的时机如下：
+保存方式见<a href="system-setting.md#保存方式" target="_blank" rel="noopener noreferrer">系统设置概览</a>，生效与多实例同步规则见<a href="system-setting.md#生效范围与多实例同步" target="_blank" rel="noopener noreferrer">生效范围与多实例同步</a>。未特别说明时，保存后处理该请求的节点立即使用新值，其他节点约 3 秒内随系统设置同步（最迟一个同步周期，默认 60 秒）。同步周期由环境变量 `SYNC_FREQUENCY` 调整，单位为秒，默认 60 秒，修改后需重启 TokenHub。各配置项读取新值的时机如下：
 
 <div className="[&_table]:min-w-[36rem] [&_th]:whitespace-nowrap">
 

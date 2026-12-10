@@ -114,7 +114,7 @@
 >
 > - 异步发送余额不足通知。用户在<a href="../user/personal-setting.md#设置通知和行为偏好" target="_blank" rel="noopener noreferrer">个人资料</a>中关闭「余额不足提醒」时不发送；用户设置的非零提醒阈值优先于此全局值。
 > - 通知方式由用户设置决定，可以是邮件、Webhook、Bark 或 Gotify；未选择时默认使用邮件。通知失败会写入系统错误日志。
-> - 每位用户的同一种通知默认 10 分钟内最多发送 2 条，超出时不发送。条数由环境变量 `NOTIFY_LIMIT_COUNT`（默认 `2`）调整，时间窗口由 `NOTIFICATION_LIMIT_DURATION_MINUTE`（单位分钟，默认 `10`）调整，本页没有对应设置；两者只在启动时读取，修改后需重启 New API。
+> - 每位用户的同一种通知默认 10 分钟内最多发送 2 条，超出时不发送。条数由环境变量 `NOTIFY_LIMIT_COUNT`（默认 `2`）调整，时间窗口由 `NOTIFICATION_LIMIT_DURATION_MINUTE`（单位分钟，默认 `10`）调整，本页没有对应设置；两者只在启动时读取，修改后需重启 TokenHub。
 
 **邮件发送方式：**
 
@@ -198,7 +198,7 @@
 Worker 代理用于源码中明确接入的服务端外部请求链路，例如远程文件或图片下载、用户 Webhook，以及 Bark 和 Gotify 通知。它不是渠道 Relay、支付、OAuth 或所有出站流量的通用代理。
 
 **操作流程：**
-1. 准备受控的 Worker 服务，确认其接受 New API 的请求格式并校验访问密钥，再填写 URL 与密钥。
+1. 准备受控的 Worker 服务，确认其接受 TokenHub 的请求格式并校验访问密钥，再填写 URL 与密钥。
 2. 按目标资源的协议决定是否允许 HTTP，点击页头「保存 Worker 设置」。
 3. 停用时清空 Worker URL 并保存，已保存的访问密钥会一并清除；若同时在密钥框输入了新值，则保存为该新值。仅清空密钥输入框但保留 URL，不会清除旧密钥。
 
@@ -206,7 +206,7 @@ Worker 代理用于源码中明确接入的服务端外部请求链路，例如�
 > **注意**
 >
 > - Worker 负载可能携带目标 URL、请求头、通知内容和认证信息。
-> - 「Worker 访问密钥」随请求 JSON 发送，是否校验由 Worker 实现决定；New API 不使用它验证 Worker 响应，也不能用它替代目标 URL 的访问控制。
+> - 「Worker 访问密钥」随请求 JSON 发送，是否校验由 Worker 实现决定；TokenHub 不使用它验证 Worker 响应，也不能用它替代目标 URL 的访问控制。
 > - 普通下载、Webhook 和通知链路仍会在进入 Worker 前使用相应的 SSRF 校验，但 Worker URL 本身是 Root 配置的外部信任边界。
 > - 只使用由你控制并能审计日志的 Worker。启用 Worker 后，敏感通知或远程资源请求可能经过该服务；确认其 TLS、密钥验证、日志脱敏、超时、目标过滤和数据保留策略。
 
@@ -404,7 +404,7 @@ Worker 代理用于源码中明确接入的服务端外部请求链路，例如�
 
 ## 保存与生效
 
-保存方式见<a href="system-setting.md#保存方式" target="_blank" rel="noopener noreferrer">系统设置概览</a>，生效与多实例同步规则见<a href="system-setting.md#生效范围与多实例同步" target="_blank" rel="noopener noreferrer">生效范围与多实例同步</a>，浏览器何时显示新值见<a href="system-setting.md#前端显示与缓存" target="_blank" rel="noopener noreferrer">前端显示与缓存</a>。未特别说明时，保存后处理该请求的节点立即使用新值，其他节点约 3 秒内随系统设置同步（最迟一个同步周期，默认 60 秒）。同步周期由环境变量 `SYNC_FREQUENCY` 调整，单位为秒。本页提到的环境变量都只在启动时读取，修改后需重启 New API。各配置项读取新值的时机如下：
+保存方式见<a href="system-setting.md#保存方式" target="_blank" rel="noopener noreferrer">系统设置概览</a>，生效与多实例同步规则见<a href="system-setting.md#生效范围与多实例同步" target="_blank" rel="noopener noreferrer">生效范围与多实例同步</a>，浏览器何时显示新值见<a href="system-setting.md#前端显示与缓存" target="_blank" rel="noopener noreferrer">前端显示与缓存</a>。未特别说明时，保存后处理该请求的节点立即使用新值，其他节点约 3 秒内随系统设置同步（最迟一个同步周期，默认 60 秒）。同步周期由环境变量 `SYNC_FREQUENCY` 调整，单位为秒。本页提到的环境变量都只在启动时读取，修改后需重启 TokenHub。各配置项读取新值的时机如下：
 
 **系统行为与性能指标：**
 

@@ -65,7 +65,7 @@
 > [!NOTE]
 > **提示**
 >
-> 该功能用于发布当前内容或外部链接，不是法律版本、签署记录或历史留存系统。如果需要可审计的协议版本和再次同意机制，应在 New API 之外建立相应流程。
+> 该功能用于发布当前内容或外部链接，不是法律版本、签署记录或历史留存系统。如果需要可审计的协议版本和再次同意机制，应在 TokenHub 之外建立相应流程。
 
 **名称、徽标与地址配置项：**
 
@@ -184,7 +184,7 @@
 
 ## 保存与生效
 
-保存方式见<a href="system-setting.md#保存方式" target="_blank" rel="noopener noreferrer">系统设置概览</a>，生效与多实例同步规则见<a href="system-setting.md#生效范围与多实例同步" target="_blank" rel="noopener noreferrer">生效范围与多实例同步</a>，浏览器何时显示新值见<a href="system-setting.md#前端显示与缓存" target="_blank" rel="noopener noreferrer">前端显示与缓存</a>。未特别说明时，保存后处理该请求的节点立即使用新值，其他节点约 3 秒内随系统设置同步（最迟一个同步周期，默认 60 秒）。同步周期由环境变量 `SYNC_FREQUENCY` 调整，单位为秒，默认 60 秒，修改后需重启 New API。各配置项读取新值的时机如下：
+保存方式见<a href="system-setting.md#保存方式" target="_blank" rel="noopener noreferrer">系统设置概览</a>，生效与多实例同步规则见<a href="system-setting.md#生效范围与多实例同步" target="_blank" rel="noopener noreferrer">生效范围与多实例同步</a>，浏览器何时显示新值见<a href="system-setting.md#前端显示与缓存" target="_blank" rel="noopener noreferrer">前端显示与缓存</a>。未特别说明时，保存后处理该请求的节点立即使用新值，其他节点约 3 秒内随系统设置同步（最迟一个同步周期，默认 60 秒）。同步周期由环境变量 `SYNC_FREQUENCY` 调整，单位为秒，默认 60 秒，修改后需重启 TokenHub。各配置项读取新值的时机如下：
 
 **品牌、地址与页面内容：**
 
@@ -222,7 +222,7 @@
 
 - **页脚是裸 HTML**：不要加入不可信脚本、事件属性或第三方注入代码。
 - **关于页/首页/法律正文的嵌入 HTML**：DOMPurify 会移除 `<script>` 等标签，脚本不会执行；样式与 iframe 行为也受到隔离与沙箱限制，不要把逻辑依赖在任意脚本上。
-- **外部 URL 嵌入**：远端站点可能因 `X-Frame-Options`、CSP、混合内容或证书拒绝显示；这是远端策略，New API 无法绕过。
+- **外部 URL 嵌入**：远端站点可能因 `X-Frame-Options`、CSP、混合内容或证书拒绝显示；这是远端策略，TokenHub 无法绕过。
 - **菜单隐藏不等于关闭能力**：「主页」「控制台」「文档」「关于」和侧边栏模块只改变入口显示，仍可通过地址访问；关闭「模型广场」后，服务端拒绝读取模型价格数据（Root 除外），关闭「排行榜」后拒绝读取排行榜数据；开启「要求登录才能查看模型」「要求登录才能查看排行榜」后，拒绝未登录的访问。
 - **异步任务对外地址**：仅用于任务产物地址，需公网可达；多实例部署时各节点需设置相同的 `CRYPTO_SECRET`。未设置时使用 `SESSION_SECRET`，两者都未设置时每次启动随机生成，重启后已发出的产物地址无法通过校验。
 

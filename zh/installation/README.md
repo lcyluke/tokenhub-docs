@@ -4,7 +4,7 @@
 
 ## 概述
 
-New API 支持多种部署方式，您可以根据自己的技术背景和使用场景选择最合适的方案。
+TokenHub 支持多种部署方式，您可以根据自己的技术背景和使用场景选择最合适的方案。
 
 ## 部署方式
 
@@ -19,4 +19,4 @@ New API 支持多种部署方式，您可以根据自己的技术背景和使用
 
   - [**docker-compose.yml 配置**](config-maintenance/docker-compose-yml.md) — 详细了解 Docker Compose 配置文件的各项参数。
   - [**环境变量配置**](config-maintenance/environment-variables.md) — 完整的环境变量配置说明和最佳实践。
-  - [**系统更新**](config-maintenance/system-update.md) — 了解如何安全地更新 New API 到最新版本。
+  - [**系统更新**](config-maintenance/system-update.md) — 了解如何安全地更新 TokenHub 到最新版本。

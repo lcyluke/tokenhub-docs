@@ -117,7 +117,7 @@ The system sends registration verification codes, password resets, user notifica
 >
 > - The system sends low-balance alerts asynchronously. Turning off “Low-Balance Alerts” in the user’s <a href="../user/personal-setting.md#configure-notification-and-behavior-preferences" target="_blank" rel="noopener noreferrer">profile</a> suppresses these alerts. A nonzero threshold set by the user takes precedence over the global default.
 > - Users can choose email, Webhook, Bark, or Gotify. Email is the default. Notification failures are recorded in the system error log.
-> - By default, each user can receive up to two notifications of the same type within 10 minutes. The system skips any additional notifications of that type within the window. Set the count with `NOTIFY_LIMIT_COUNT` (default `2`) and the window in minutes with `NOTIFICATION_LIMIT_DURATION_MINUTE` (default `10`). Both are startup-only environment variables. Restart New API after changing either one.
+> - By default, each user can receive up to two notifications of the same type within 10 minutes. The system skips any additional notifications of that type within the window. Set the count with `NOTIFY_LIMIT_COUNT` (default `2`) and the window in minutes with `NOTIFICATION_LIMIT_DURATION_MINUTE` (default `10`). Both are startup-only environment variables. Restart TokenHub after changing either one.
 
 **Email delivery method**
 
@@ -204,7 +204,7 @@ The Worker proxy handles server-side outbound requests that explicitly integrate
 
 **Steps**
 
-1. Set up a Worker service you control. Confirm that it accepts New API’s request format and validates the access key, then enter its URL and key.
+1. Set up a Worker service you control. Confirm that it accepts TokenHub’s request format and validates the access key, then enter its URL and key.
 2. Decide whether to allow HTTP based on the protocol of the target resources, then click “Save Worker Settings” at the top of the page.
 3. To disable the Worker, clear the Worker URL and save. This also clears the saved access key unless you enter a new key in the same save. If you keep the URL, leaving the key field blank preserves the existing key.
 
@@ -212,7 +212,7 @@ The Worker proxy handles server-side outbound requests that explicitly integrate
 > **Caution**
 >
 > - Worker payloads may include the target URL, request headers, notification content, and authentication information.
-> - New API sends the “Worker Access Key” in the request JSON. The Worker implementation determines whether to validate it. The key is for authenticating requests to the Worker. Worker responses and access controls for target URLs are independent of this key.
+> - TokenHub sends the “Worker Access Key” in the request JSON. The Worker implementation determines whether to validate it. The key is for authenticating requests to the Worker. Worker responses and access controls for target URLs are independent of this key.
 > - Standard downloads, Webhooks, and notifications still undergo the applicable SSRF checks before reaching the Worker. The Worker URL itself is an external trust boundary configured by Root.
 > - Use only a Worker you control and whose logs you can audit. Sensitive notifications or remote resource requests may pass through this service when enabled. Verify its TLS configuration, key validation, log redaction, timeouts, target filtering, and data retention policies.
 
@@ -417,7 +417,7 @@ This section displays **Current Version** and **Running Since** and lets you che
 
 ## Saving and Applying Changes
 
-For saving options, see <a href="system-setting.md#save-methods" target="_blank" rel="noopener noreferrer">System Settings Overview</a>. For when changes take effect and how they propagate across instances, see <a href="system-setting.md#scope-and-multi-instance-synchronization" target="_blank" rel="noopener noreferrer">Scope and Multi-Instance Synchronization</a>. For when the browser displays new values, see <a href="system-setting.md#frontend-display-and-caching" target="_blank" rel="noopener noreferrer">Frontend Display and Caching</a>. Unless otherwise specified, the node handling the request uses the new values immediately after saving. Other nodes typically receive the changes through system settings synchronization within about 3 seconds, and no later than one synchronization interval, which defaults to 60 seconds. The `SYNC_FREQUENCY` environment variable sets this interval in seconds. All environment variables mentioned on this page are read only at startup. Restart New API after changing them. The tables below show when each setting starts using its new value.
+For saving options, see <a href="system-setting.md#save-methods" target="_blank" rel="noopener noreferrer">System Settings Overview</a>. For when changes take effect and how they propagate across instances, see <a href="system-setting.md#scope-and-multi-instance-synchronization" target="_blank" rel="noopener noreferrer">Scope and Multi-Instance Synchronization</a>. For when the browser displays new values, see <a href="system-setting.md#frontend-display-and-caching" target="_blank" rel="noopener noreferrer">Frontend Display and Caching</a>. Unless otherwise specified, the node handling the request uses the new values immediately after saving. Other nodes typically receive the changes through system settings synchronization within about 3 seconds, and no later than one synchronization interval, which defaults to 60 seconds. The `SYNC_FREQUENCY` environment variable sets this interval in seconds. All environment variables mentioned on this page are read only at startup. Restart TokenHub after changing them. The tables below show when each setting starts using its new value.
 
 **System Behavior and Performance Metrics**
 

@@ -1,6 +1,6 @@
 # Claude Code
 
-> Claude Code 教程 — 将 Anthropic 的终端编程助手对接 New API。支持代码理解、多文件编辑，集成 VS Code 与 JetBrains IDE。
+> Claude Code 教程 — 将 Anthropic 的终端编程助手对接 TokenHub。支持代码理解、多文件编辑，集成 VS Code 与 JetBrains IDE。
 
 > [!NOTE]
 > **项目介绍**

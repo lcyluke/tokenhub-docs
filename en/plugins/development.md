@@ -113,7 +113,7 @@ This example submits via the generic interface `POST /v1/tasks/demo-task`, with 
 4. The host periodically calls `buildQueryRequest` and `parseTaskResult` until the task reaches a final state or is cleaned up due to failure.
 5. The host reads usage facts and completes billing according to the saved billing configuration.
 
-`TaskQueryContext.taskId` is the upstream ID, and `publicTaskId` is the New API public ID; the polling context does not have `requestBody`. Data that needs to be preserved across polls should use `state` and should not rely on module global variables.
+`TaskQueryContext.taskId` is the upstream ID, and `publicTaskId` is the TokenHub public ID; the polling context does not have `requestBody`. Data that needs to be preserved across polls should use `state` and should not rely on module global variables.
 
 `Task.Data` saves the most recent upstream snapshot; it is updated with each successful parsing round. Unknown statuses should return `UNKNOWN`, not default to `IN_PROGRESS`, otherwise abnormal tasks might continuously occupy resources.
 
@@ -121,7 +121,7 @@ Treat hook arguments and nested values as read-only. Return updated values expli
 
 ## Compilation and Fixture Testing
 
-Validate the source code using the New API executable that includes the plugin CLI:
+Validate the source code using the TokenHub executable that includes the plugin CLI:
 
 ```bash
 new-api plugin lint plugin.js

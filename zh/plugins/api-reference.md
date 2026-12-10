@@ -44,7 +44,7 @@
 
 `meta.scope.models` 最多包含 100 个不同的模型名，每个名称长 1 到 128 个字符。`channelTypes` 最多包含 64 个不同的正整数，表示 new-api 渠道类型。至少填写一个模型名或渠道类型。某个列表省略或为空时，该项不限。
 
-其他宿主可以通过 `ctx.client` 传入识别到的客户端名称，通过 `ctx.session` 传入会话的 `id` 和轮次 `turn`。New API 不设置这两个字段。
+其他宿主可以通过 `ctx.client` 传入识别到的客户端名称，通过 `ctx.session` 传入会话的 `id` 和轮次 `turn`。TokenHub 不设置这两个字段。
 
 ### 提供商插件路由
 
@@ -102,7 +102,7 @@ description: {
 | 字段                      | 含义                               |
 | ------------------------- | ---------------------------------- |
 | `taskId`                  | 上游任务 ID                        |
-| `publicTaskId`            | New API 公开任务 ID                |
+| `publicTaskId`            | TokenHub 公开任务 ID                |
 | `model` / `upstreamModel` | 用户模型名与渠道映射后的上游模型名 |
 | `action`                  | 已持久化的标准化操作               |
 | `data`                    | 当前 `Task.Data` 快照              |

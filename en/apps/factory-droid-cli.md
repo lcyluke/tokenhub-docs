@@ -1,6 +1,6 @@
 # Factory Droid CLI
 
-> Factory Droid CLI setup guide — install and configure this AI software engineering agent with New API. Supports end-to-end development from planning to testing.
+> Factory Droid CLI setup guide — install and configure this AI software engineering agent with TokenHub. Supports end-to-end development from planning to testing.
 
 > [!NOTE]
 > **Project Introduction**

@@ -1,11 +1,11 @@
 # Environment Variable Configuration Guide
 
-This document lists all environment variables supported by New API and explains how to configure them. You can set these variables to customize system behavior.
+This document lists all environment variables supported by TokenHub and explains how to configure them. You can set these variables to customize system behavior.
 
 > [!NOTE]
 > **Tip**
 >
-> New API can read environment variables from a `.env` file. Use `.env.example`
+> TokenHub can read environment variables from a `.env` file. Use `.env.example`
 > as a template and rename it to `.env` before use.
 
 ## Basic Configuration
@@ -31,7 +31,7 @@ This document lists all environment variables supported by New API and explains 
 > **Database Recommendation**
 >
 > PostgreSQL is recommended for production. MySQL remains a compatible option.
-> If `SQL_DSN` is unset, New API uses SQLite, which is better suited to local development and testing.
+> If `SQL_DSN` is unset, TokenHub uses SQLite, which is better suited to local development and testing.
 
 ## Cache Configuration
 
@@ -44,7 +44,7 @@ This document lists all environment variables supported by New API and explains 
 | `BATCH_UPDATE_ENABLED` | Enables batching of database updates | `false` | `BATCH_UPDATE_ENABLED=true` |
 | `BATCH_UPDATE_INTERVAL` | Interval for batching updates (seconds) | `5` | `BATCH_UPDATE_INTERVAL=10` |
 
-`REDIS_CONN_STRING` must point to a single Redis-compatible endpoint, with credentials included directly in the URI. New API has no built-in support for parsing Redis Cluster or Sentinel node lists. For high availability, use a managed service or proxy that exposes a single compatible endpoint.
+`REDIS_CONN_STRING` must point to a single Redis-compatible endpoint, with credentials included directly in the URI. TokenHub has no built-in support for parsing Redis Cluster or Sentinel node lists. For high availability, use a managed service or proxy that exposes a single compatible endpoint.
 
 The database is the sole source of truth for dashboard session state. The TTL of a session hash in Redis is the lesser of the session’s remaining lifetime and the effective `SYNC_FREQUENCY`. Reads leave the TTL unchanged. A delayed cache write for an active session uses only the time remaining in the observation window that began when the database was read. This prevents the entry from receiving a full TTL after the revocation tombstone expires.
 
@@ -60,12 +60,12 @@ The database is the sole source of truth for dashboard session state. The TTL of
 | `TRUSTED_REDIRECT_DOMAINS` | Comma-separated list of trusted redirect domains | - | `TRUSTED_REDIRECT_DOMAINS=example.com,api.example.com` |
 | `TRUSTED_PROXIES` | Comma-separated list of trusted reverse proxy IP addresses or CIDR ranges. Set to `none` to trust no proxies. If a proxy’s address is outside the trusted ranges, all requests from it are counted against the proxy’s IP address. | When unset or empty, trusts loopback, private network ranges (`10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`), and IPv6 unique local addresses (ULAs) | `TRUSTED_PROXIES=203.0.113.10,10.1.0.0/16` |
 | `NODE_NAME` | Node name used to identify each instance. Use a unique name for each instance. | Uses the operating system hostname when unset | `NODE_NAME=node-1` |
-| `PASSWORD_LOGIN_ENCRYPTION_ENABLED` | Enables encryption of passwords in transit. New API reads this setting at startup, so changes require a restart. Use the same value on all nodes. | `false` | `PASSWORD_LOGIN_ENCRYPTION_ENABLED=true` |
+| `PASSWORD_LOGIN_ENCRYPTION_ENABLED` | Enables encryption of passwords in transit. TokenHub reads this setting at startup, so changes require a restart. Use the same value on all nodes. | `false` | `PASSWORD_LOGIN_ENCRYPTION_ENABLED=true` |
 
 > [!WARNING]
 > **SESSION_SECRET Requirements**
 >
-> New API refuses to start if `SESSION_SECRET` is set to `random_string`. All nodes in a multi-node deployment must use the same secret.
+> TokenHub refuses to start if `SESSION_SECRET` is set to `random_string`. All nodes in a multi-node deployment must use the same secret.
 
 > [!NOTE]
 > **Cluster Deployment**
@@ -155,10 +155,10 @@ The database is the sole source of truth for dashboard session state. The TTL of
 | -------------------- | ----------- | ------- | ------- |
 | `UPDATE_TASK` | Enables polling for asynchronous task updates (MJ, Suno, etc.) | `true` | `UPDATE_TASK=false` |
 | `TASK_QUERY_LIMIT` | Maximum number of tasks queried per polling cycle | `1000` | `TASK_QUERY_LIMIT=500` |
-| `TASK_TIMEOUT_MINUTES` | Asynchronous task timeout (minutes). When a task times out, New API marks it as failed and issues a refund. Set to `0` to disable the timeout. | `4320` | `TASK_TIMEOUT_MINUTES=720` |
+| `TASK_TIMEOUT_MINUTES` | Asynchronous task timeout (minutes). When a task times out, TokenHub marks it as failed and issues a refund. Set to `0` to disable the timeout. | `4320` | `TASK_TIMEOUT_MINUTES=720` |
 | `TASK_PRICE_PATCH` | Task pricing override. Listed models are billed per request only. Separate model names with commas. | - | `TASK_PRICE_PATCH=sora-2,sora-2-pro` |
 | `TASK_PLUGIN_ENABLED` | Initial value of the global “Enable Plugins” toggle. Once the toggle is saved in the UI, the saved value takes precedence. | `true` | `TASK_PLUGIN_ENABLED=false` |
-| `TASK_POLL_MAX_FAILURES` | Number of consecutive unrecognized or transient polling failures before New API marks a task as failed and issues a refund | `20` | `TASK_POLL_MAX_FAILURES=10` |
+| `TASK_POLL_MAX_FAILURES` | Number of consecutive unrecognized or transient polling failures before TokenHub marks a task as failed and issues a refund | `20` | `TASK_POLL_MAX_FAILURES=10` |
 
 ## Model-Specific Configuration
 

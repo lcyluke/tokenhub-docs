@@ -1,11 +1,11 @@
 # 流畅阅读 (FluentRead) - 开源翻译插件
 
-> FluentRead 教程 — 开源浏览器翻译插件，支持 20+ 翻译引擎与 AI 大模型翻译。对接 New API 实现沉浸式双语阅读体验。
+> FluentRead 教程 — 开源浏览器翻译插件，支持 20+ 翻译引擎与 AI 大模型翻译。对接 TokenHub 实现沉浸式双语阅读体验。
 
 > [!NOTE]
 > **聊天设置选项**
 >
-> 在 New API
+> 在 TokenHub
 > 控制台的系统设置->聊天设置中，可添加如下快捷选项，便于在令牌管理页一键填充到
 > FluentRead：
 
@@ -51,9 +51,9 @@
 
 ## 🚀 配置方法
 
-### 从 New API 控制台导入配置（推荐）
+### 从 TokenHub 控制台导入配置（推荐）
 
-当浏览器安装了流畅阅读插件后，打开 New API 控制台->令牌管理页面会弹出添加流畅阅读的提示
+当浏览器安装了流畅阅读插件后，打开 TokenHub 控制台->令牌管理页面会弹出添加流畅阅读的提示
 
 ![添加提示](../../assets/fluentread/hint.png)
 
@@ -61,7 +61,7 @@
 
 ![确认](../../assets/fluentread/confirm.png)
 
-确认导入后在流畅阅读中的New API配置便会启用
+确认导入后在流畅阅读中的TokenHub配置便会启用
 
 ![配置结果](../../assets/fluentread/fluentread.png)
 
@@ -71,8 +71,8 @@
 
 | 配置项     | 内容                       |
 | ---------- | -------------------------- |
-| 翻译服务   | NewAPI                     |
-| 访问令牌   | NewAPI 密钥                |
-| NewAPI接口 | NewAPI部署地址（不带/v1）  |
+| 翻译服务   | TokenHub                     |
+| 访问令牌   | TokenHub 密钥                |
+| TokenHub接口 | TokenHub部署地址（不带/v1）  |
 | 模型       | 列表中选择，或者自定义模型 |
 | 自定义模型 | 模型名称                   |

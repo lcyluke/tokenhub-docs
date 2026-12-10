@@ -216,7 +216,7 @@ The “Update API Key” dialog has the same options as the creation dialog and 
 | Enable / Disable | Power icon in the “Actions” column | Toggles the key’s enabled status immediately without a confirmation dialog. You cannot directly enable keys marked “Expired” or “Exhausted”. See [API Key Status](#api-key-status). |
 | Edit | Edit icon in the “Actions” column | Opens the “Update API Key” dialog. See [Edit, Disable, or Delete a Key](#edit-disable-or-delete-a-key). |
 | Copy Key | ⋯ menu in the “Actions” column | Copies the full key in that row. |
-| Copy Connection Info | ⋯ menu in the “Actions” column | Copies the full key and this site’s address so administrators can fill in the “Create Channel” dialog in New API in one click. Model calls do not require this action. |
+| Copy Connection Info | ⋯ menu in the “Actions” column | Copies the full key and this site’s address so administrators can fill in the “Create Channel” dialog in TokenHub in one click. Model calls do not require this action. |
 | CC Switch | ⋯ menu in the “Actions” column | Opens the “Import into CC Switch” dialog. See [Import into CC Switch or a Chat App](#import-into-cc-switch-or-a-chat-app). |
 | Chat | ⋯ menu in the “Actions” column | Expands the list of configured chat apps. This option appears only if an administrator has configured chat apps. See [Import into CC Switch or a Chat App](#import-into-cc-switch-or-a-chat-app). |
 | Delete | ⋯ menu in the “Actions” column | Permanently deletes the key after confirmation. |

@@ -341,7 +341,7 @@
 
 1. 定期测试只在 Master 实例运行，`NODE_TYPE=slave` 的节点不运行。测试按间隔排队，上一轮未结束时不会重复启动。
 2. 环境变量会覆盖页面值：设置 `CHANNEL_TEST_FREQUENCY`（正整数，单位分钟）时，强制开启定期测试，间隔取该值，模式固定为「主动检查全部渠道」；设置 `CHANNEL_TEST_ENABLED`（布尔值）时，强制设定「定期渠道测试」开关。后者在前者之后应用，设为 `false` 时仍会关闭定期测试。
-3. 设置上述变量后，页面上的定期测试三项仍可修改和保存，但实际按环境变量运行。两个变量都只在启动时读取，修改后需重启 New API。
+3. 设置上述变量后，页面上的定期测试三项仍可修改和保存，但实际按环境变量运行。两个变量都只在启动时读取，修改后需重启 TokenHub。
 
 ## 请求决策记录
 
@@ -350,12 +350,12 @@
 - 位置：<a href="../user/log.md#请求策略决策" target="_blank" rel="noopener noreferrer">使用日志</a>中某条记录的「详情」→「请求策略决策」。只有 Admin 和 Root 能看到，且仅在页面右上角选择「全部」时显示。
 - 内容：按步骤列出选择的渠道、命中的会话规则、失败原因、重试或停止的判断及其依据来源，以及耗时、分组、状态码和对渠道健康的处理。
 - 成功请求的记录随消费日志写入，需要开启<a href="settings-operations.md#日志维护" target="_blank" rel="noopener noreferrer">运维配置</a>中的「记录配额使用量」（默认开启）。
-- 失败尝试的记录随错误日志写入，只有设置环境变量 `ERROR_LOG_ENABLED=true` 时才会写入（默认 `false`，本页没有对应设置，修改后需重启 New API）。请求最终失败时，不会再单独写一条汇总记录。
+- 失败尝试的记录随错误日志写入，只有设置环境变量 `ERROR_LOG_ENABLED=true` 时才会写入（默认 `false`，本页没有对应设置，修改后需重启 TokenHub）。请求最终失败时，不会再单独写一条汇总记录。
 - 以下请求不会留下决策记录：命中「必须使用原渠道」但绑定渠道不可用、直接返回 HTTP 503 的请求。
 
 ## 保存与生效
 
-保存方式见<a href="system-setting.md#保存方式" target="_blank" rel="noopener noreferrer">系统设置概览</a>，生效与多实例同步规则见<a href="system-setting.md#生效范围与多实例同步" target="_blank" rel="noopener noreferrer">生效范围与多实例同步</a>。未特别说明时，保存后处理该请求的节点立即使用新值，其他节点约 3 秒内随系统设置同步（最迟一个同步周期，默认 60 秒）。同步周期由环境变量 `SYNC_FREQUENCY` 调整，单位为秒。本页提到的环境变量都只在启动时读取，修改后需重启 New API。各配置项读取新值的时机如下：
+保存方式见<a href="system-setting.md#保存方式" target="_blank" rel="noopener noreferrer">系统设置概览</a>，生效与多实例同步规则见<a href="system-setting.md#生效范围与多实例同步" target="_blank" rel="noopener noreferrer">生效范围与多实例同步</a>。未特别说明时，保存后处理该请求的节点立即使用新值，其他节点约 3 秒内随系统设置同步（最迟一个同步周期，默认 60 秒）。同步周期由环境变量 `SYNC_FREQUENCY` 调整，单位为秒。本页提到的环境变量都只在启动时读取，修改后需重启 TokenHub。各配置项读取新值的时机如下：
 
 **重试与会话保持：**
 

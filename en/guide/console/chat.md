@@ -1,6 +1,6 @@
 # Chat
 
-New API provides quick access to several AI chat applications, making them convenient for testing or use.
+TokenHub provides quick access to several AI chat applications, making them convenient for testing or use.
 
 ## Import Configuration
 
@@ -28,7 +28,7 @@ Deployment is currently paused.
 
 > [!WARNING]
 > Lobe Chat currently does not support one-click import of configurations from
-> New API; manual entry is required.
+> TokenHub; manual entry is required.
 
 Configuration Entry
 ![lobechat-1](../../../assets/guide/lobechat-1.png)
@@ -45,12 +45,12 @@ Configuration Entry
 > overall work efficiency and experience.
 
 > [!NOTE]
-> Supports one-click configuration import from New API
+> Supports one-click configuration import from TokenHub
 
 ## AMA 问天
 
 > [!NOTE]
-> AMA 问天 is an intelligent Q&A assistant provided by NewAPI, supporting
+> AMA 问天 is an intelligent Q&A assistant provided by TokenHub, supporting
 > multi-turn conversations and complex problem-solving. Users can interact with
 > AMA 问天 using natural language to obtain knowledge, technical support, or
 > business consultations, enhancing communication efficiency and experience.

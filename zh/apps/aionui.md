@@ -1,6 +1,6 @@
 # AionUi - 免费开源的桌面办公Agent
 
-> AionUi 教程 — 免费开源桌面办公 Agent，支持 Gemini CLI、Claude Code、Codex 等多种 AI 代理。对接 New API 实现多模型工作流。
+> AionUi 教程 — 免费开源桌面办公 Agent，支持 Gemini CLI、Claude Code、Codex 等多种 AI 代理。对接 TokenHub 实现多模型工作流。
 
 > [!NOTE]
 > 🚀 AionUi 是一款免费、本地、开源的Cowork，支持 Gemini CLI、Claude Code、Codex、OpenCode、Qwen Code、Goose CLI、Auggie 等多种 AI 代理。它提供了完整的 GUI 界面和 WebUI 远程访问功能，是 Cowork 的开源替代方案。
@@ -47,19 +47,19 @@
 - **飞书集成** - 支持通过飞书进行访问和交互
 - **本地数据安全** - 所有数据存储在本地 SQLite 数据库中，适合服务器部署
 
-## NewAPI 接入方法
+## TokenHub 接入方法
 
 ### 参数填写
 
-提供商类型：NewAPI 支持的类型  
-API 密钥：于 NewAPI 获取  
-API 地址：NewAPI 站点地址（例如：`https://<your-newapi-domain>/v1`）
+提供商类型：TokenHub 支持的类型  
+API 密钥：于 TokenHub 获取  
+API 地址：TokenHub 站点地址（例如：`https://<your-newapi-domain>/v1`）
 
-请使用您自己部署的 New API，或确认服务方具备合法上游授权和合规义务的 New API 服务。不要将来源不明的 API 地址或密钥接入生产环境。
+请使用您自己部署的 TokenHub，或确认服务方具备合法上游授权和合规义务的 TokenHub 服务。不要将来源不明的 API 地址或密钥接入生产环境。
 
 ### 配置步骤
 
-1. **在 NewAPI 中复制 API key**
+1. **在 TokenHub 中复制 API key**
    ![复制 API 密钥](../../assets/aionui/copy_apikey.png)
 
 2. **打开 AionUi 设置**
@@ -70,21 +70,21 @@ API 地址：NewAPI 站点地址（例如：`https://<your-newapi-domain>/v1`）
 
 3. **添加新的提供商**
    - 点击"添加模型"
-   - 选择 NewAPI
-   ![添加 NewAPI 提供商](../../assets/aionui/newapi_provider.png)
+   - 选择 TokenHub
+   ![添加 TokenHub 提供商](../../assets/aionui/newapi_provider.png)
 
 4. **配置 API 信息**
-   - API 地址：填写您的 NewAPI 站点地址（格式：`https://<your-newapi-domain>/v1`）
-   - API 密钥：粘贴从 NewAPI 控制台复制的 API Key
+   - API 地址：填写您的 TokenHub 站点地址（格式：`https://<your-newapi-domain>/v1`）
+   - API 密钥：粘贴从 TokenHub 控制台复制的 API Key
 
 5. **添加模型**
    - 下拉选择需要添加的模型
-   - 模型名称应与 NewAPI 中配置的模型名称一致
+   - 模型名称应与 TokenHub 中配置的模型名称一致
    - 选择合适的请求协议
 
 6. **开始使用**
    - 返回聊天页面
-   - 选择已配置的 NewAPI 模型开始对话
+   - 选择已配置的 TokenHub 模型开始对话
 
 ## 相关链接
 

@@ -9,9 +9,9 @@
 > [!NOTE]
 > **Tip**
 >
-> - Plugins are JavaScript scripts that run in the sandbox built into New API.
+> - Plugins are JavaScript scripts that run in the sandbox built into TokenHub.
 > - A plugin can include up to three components. The task component connects platforms for asynchronous tasks such as image, video, and audio processing to a unified task API. The channel component forwards standard API requests like an advanced custom channel. The request processing component inspects or modifies requests before they go upstream. A single plugin can include multiple components.
-> - Task and channel components must be bound to a channel of type “Task Plugin”. Plugins can also be bound to New API channels as extensions. See [Create a Plugin Channel](#create-a-plugin-channel).
+> - Task and channel components must be bound to a channel of type “Task Plugin”. Plugins can also be bound to TokenHub channels as extensions. See [Create a Plugin Channel](#create-a-plugin-channel).
 > - To use a request processing component, add an instance on the <a href="request-processing.md" target="_blank" rel="noopener noreferrer">Request Processing</a> page in the sidebar. You can also add the instance to a specific channel.
 > - “Enable Plugins” in the upper-right corner is a global switch. Turning it off takes plugin tasks and plugin channels out of service. Request processing continues to run. See [Enable or Disable Plugins](#enable-or-disable-plugins).
 
@@ -444,7 +444,7 @@ Runs a hook from the active version without sending an upstream request.
 | --- | --- | --- |
 | “Enable plugin?” | When you turn on an individual plugin’s toggle | The dialog asks “Are you sure you want to enable plugin … (…)?”<br/>Buttons are “Cancel” and “Enable.” If any task models cannot be billed after enabling, the system displays “Plugin enabled” and lists the models that need pricing configuration. |
 | “Disable plugin?” | When you turn off an individual plugin’s toggle | The dialog asks “Disable plugin … (…)? Requests using this plugin may be affected.”<br/>Buttons are “Cancel” and “Disable.” |
-| “Plugin is still in use” | When disabling a plugin that an enabled Channel or in-flight task still uses. The same check applies when deleting a plugin with no built-in plugin of the same name. | The dialog shows “This plugin is still used by … enabled Channels and … in-flight tasks.” The IDs and names of those Channels appear below the message.<br/>“Cascade Disable Channels” appears only when disabling a plugin with enabled Channels. It marks the enabled Channels that use the plugin as manually disabled, records `task plugin disabled` as the reason, and then disables the plugin. New API Channels stay enabled and are unbound from the plugin. If tasks are still in flight, click “Force Action” to finish disabling the plugin.<br/>“Force Action” applies the same cascading Channel changes when disabling the plugin and disables it immediately without waiting for in-flight tasks. When deleting the plugin, it deletes it immediately. |
+| “Plugin is still in use” | When disabling a plugin that an enabled Channel or in-flight task still uses. The same check applies when deleting a plugin with no built-in plugin of the same name. | The dialog shows “This plugin is still used by … enabled Channels and … in-flight tasks.” The IDs and names of those Channels appear below the message.<br/>“Cascade Disable Channels” appears only when disabling a plugin with enabled Channels. It marks the enabled Channels that use the plugin as manually disabled, records `task plugin disabled` as the reason, and then disables the plugin. TokenHub Channels stay enabled and are unbound from the plugin. If tasks are still in flight, click “Force Action” to finish disabling the plugin.<br/>“Force Action” applies the same cascading Channel changes when disabling the plugin and disables it immediately without waiting for in-flight tasks. When deleting the plugin, it deletes it immediately. |
 | “Turn off plugin tasks and Channels?” | When you turn off “Enable Plugins” | The dialog shows “Plugin tasks and Channels stop immediately. Unfinished tasks end when they time out. Request processing continues as usual.” Each third-party plugin is listed below as “… (…): … Channels, … in-flight tasks.”<br/>Buttons are “Cancel” and “Disable.” |
 
 </div>
@@ -532,7 +532,7 @@ A plugin declares the models it supports, the Channel types it can bind to, its 
 
 | Source | Description |
 | --- | --- |
-| Built-in Plugin | Ships with New API. Its source is embedded using `//go:embed` (`plugins/tasks/<key>/plugin.js`), and it registers automatically at startup. You can disable it individually, but you cannot delete it. |
+| Built-in Plugin | Ships with TokenHub. Its source is embedded using `//go:embed` (`plugins/tasks/<key>/plugin.js`), and it registers automatically at startup. You can disable it individually, but you cannot delete it. |
 | Custom Plugin | A version uploaded or installed from the Plugin Marketplace that shares a Key with a built-in plugin and replaces it. |
 | Third-Party Plugin | A plugin uploaded or installed from the Plugin Marketplace whose Key does not match any built-in plugin. This classification applies regardless of the marketplace source. |
 
@@ -540,7 +540,7 @@ A plugin declares the models it supports, the Channel types it can bind to, its 
 
 **Built-in Task Plugins**
 
-The following task plugins are currently built into New API. The list may change between releases, so check the plugin list in your installation. New API also includes six built-in request processing plugins. See <a href="request-processing.md#built-in-request-processing-plugins" target="_blank" rel="noopener noreferrer">Request Processing</a>.
+The following task plugins are currently built into TokenHub. The list may change between releases, so check the plugin list in your installation. TokenHub also includes six built-in request processing plugins. See <a href="request-processing.md#built-in-request-processing-plugins" target="_blank" rel="noopener noreferrer">Request Processing</a>.
 
 <div className="[&_table]:min-w-[36rem] [&_th]:whitespace-nowrap">
 
@@ -577,7 +577,7 @@ The following task plugins are currently built into New API. The list may change
 - `key` can contain only lowercase letters, digits, `-`, and `_`, and can be at most 30 characters long. It cannot match an existing gateway path segment such as `api`. If it does, the system displays `plugin meta key … is a reserved path segment` (English only).
 - `version` must follow Semantic Versioning.
 - `models` must be nonempty and contain no case-insensitive duplicates.
-- `channelTypes` must contain unique positive integers and cannot include `60` (New API) or `61` (task plugins).
+- `channelTypes` must contain unique positive integers and cannot include `60` (TokenHub) or `61` (task plugins).
 - `allowedHosts` must contain hostnames, optionally with ports. Schemes, paths, and credentials are prohibited.
 - `fetchMode` must be `per_task` or `batch`.
 - Uploads containing legacy fields such as `channelType`, `submitPaths`, or `actions` are rejected. Use `channelTypes` and `routes` instead.
@@ -631,7 +631,7 @@ The **Plugin Marketplace** has two groups, “Official Plugins” and “Communi
 | Address | The two default addresses, Official and GitHub | The default Community address | Other addresses added by an administrator |
 | Group | “Official Plugins” | “Community Plugins” | “Community Plugins” |
 | Badge in the “Marketplace Sources” dialog | “Official” | “Community” | “Third-Party — Use at Your Own Risk.” The bottom of the dialog always displays the “Third-Party Source Risks” notice: “Third-party sources are maintained by others. Review the plugin code before installing.” |
-| List header | The source name, such as “New API Official Plugins” | “New API Community,” with the note “Community plugins are published and maintained by their authors. We recommend reviewing the source code before installing.” | The source name and “Third-Party — Use at Your Own Risk,” followed by the same note as for the Community source |
+| List header | The source name, such as “TokenHub Official Plugins” | “TokenHub Community,” with the note “Community plugins are published and maintained by their authors. We recommend reviewing the source code before installing.” | The source name and “Third-Party — Use at Your Own Risk,” followed by the same note as for the Community source |
 | Recommended sections | If some but not all plugins are recommended, the list is divided into “Recommended” and “More Plugins.” | Same as for official sources | No separate sections |
 | Author line on the card | Appears when the index provides an author, repository, or install count | “@author,” a “Repository” link, and “… installs in the last 30 days” | Same as for official sources |
 
@@ -662,7 +662,7 @@ The **Plugin Marketplace** has two groups, “Official Plugins” and “Communi
 
 ![Plugin Management – Official Plugins – Request Processing page](../../../../assets/guide/feature-guide/plugins-plugin-marketplace-request-processing.png)
 
-“Official Plugins” lists plugins officially published by New API. The “Request Processing” type includes six request processing plugins built into the gateway. For instructions, see the <a href="request-processing.md#built-in-request-processing-plugins" target="_blank" rel="noopener noreferrer">Request Processing</a> page in the sidebar.
+“Official Plugins” lists plugins officially published by TokenHub. The “Request Processing” type includes six request processing plugins built into the gateway. For instructions, see the <a href="request-processing.md#built-in-request-processing-plugins" target="_blank" rel="noopener noreferrer">Request Processing</a> page in the sidebar.
 
 **Community Plugins**
 
@@ -678,7 +678,7 @@ The **Plugin Marketplace** has two groups, “Official Plugins” and “Communi
 
 ![Plugin Management – Community Plugins – Request Processing page](../../../../assets/guide/feature-guide/plugins-plugin-marketplace-community-plugins-request-processing.png)
 
-“Community Plugins” lists plugins that their authors publish and maintain on the official New API website (`www.newapi.ai`).
+“Community Plugins” lists plugins that their authors publish and maintain on the official TokenHub website (`www.newapi.ai`).
 
 - Plugin Management → Community Plugins → Install Plugin → Plugin Details
 
@@ -696,7 +696,7 @@ The **Plugin Marketplace** has two groups, “Official Plugins” and “Communi
 
 ![Plugin Management – newapi.ai Plugin Marketplace page](../../../../assets/guide/feature-guide/newapi-plugin-marketplace.png)
 
-The “Plugins” page on the official New API website (`www.newapi.ai`) lists both official and community plugins. Use the filters on the left to narrow the list by “Source” (Recommended, All, Official Plugins, Community Plugins) and “Type” (Tasks, Channels, Request Processing). In the upper-right corner, use “Search by name, model, author, or plugin code.”
+The “Plugins” page on the official TokenHub website (`www.newapi.ai`) lists both official and community plugins. Use the filters on the left to narrow the list by “Source” (Recommended, All, Official Plugins, Community Plugins) and “Type” (Tasks, Channels, Request Processing). In the upper-right corner, use “Search by name, model, author, or plugin code.”
 
 > [!NOTE]
 > **Note**
@@ -709,7 +709,7 @@ The “Plugins” page on the official New API website (`www.newapi.ai`) lists b
 
 ![Plugin Management – newapi.ai Community Account page](../../../../assets/guide/feature-guide/newapi-publish-plugin.png)
 
-On the “Plugins” page of the official New API website, click “Publish Plugin” and link your GitHub account. The “Community Account” page opens, where you can publish a plugin from a release tag in your public GitHub repository. Under “Submit Plugin,” enter the “Repository Path” and click “Submit.”
+On the “Plugins” page of the official TokenHub website, click “Publish Plugin” and link your GitHub account. The “Community Account” page opens, where you can publish a plugin from a release tag in your public GitHub repository. Under “Submit Plugin,” enter the “Repository Path” and click “Submit.”
 
 **Publishing rules**
 
@@ -1221,7 +1221,7 @@ Plugins installed from community or other third-party sources must use an identi
 
 ## Related Documentation
 
-- Create “Task Plugin” channels, bind plugin extensions to New API channels, sign in to plugin channels, manage plugin settings, and configure Groups and route mappings. See <a href="channel.md" target="_blank" rel="noopener noreferrer">Channel Management</a>.
+- Create “Task Plugin” channels, bind plugin extensions to TokenHub channels, sign in to plugin channels, manage plugin settings, and configure Groups and route mappings. See <a href="channel.md" target="_blank" rel="noopener noreferrer">Channel Management</a>.
 - Add request processing instances and set their scope and execution order. See <a href="request-processing.md" target="_blank" rel="noopener noreferrer">Request Processing</a>.
 - Develop and debug plugins, and review the publishing requirements for the official plugin repository. See <a href="../../../plugins/README.md" target="_blank" rel="noopener noreferrer">Plugin Documentation</a>.
 - View task status and background processing. See <a href="../user/task-log.md" target="_blank" rel="noopener noreferrer">Task Logs</a>.

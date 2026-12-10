@@ -1,10 +1,10 @@
 # API Reference
 
-> New API Complete API Documentation
+> TokenHub Complete API Documentation
 
 ## Overview
 
-New API provides a complete set of RESTful API interfaces, categorized into **AI Model APIs** and **Management APIs**. You can use these interfaces to invoke AI capabilities and perform system management functions.
+TokenHub provides a complete set of RESTful API interfaces, categorized into **AI Model APIs** and **Management APIs**. You can use these interfaces to invoke AI capabilities and perform system management functions.
 
 > [!NOTE]
 > **Online Debugging**

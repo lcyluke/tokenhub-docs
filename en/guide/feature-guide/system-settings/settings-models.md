@@ -214,9 +214,9 @@ The current model deployment integration supports io.net and appears under “io
 > **Caution**
 >
 > - Existing io.net deployments stay active when you turn off the integration, and third-party charges may continue.
-> - With the integration off, New API rejects attempts to view, extend, or terminate existing deployments.
+> - With the integration off, TokenHub rejects attempts to view, extend, or terminate existing deployments.
 > - Creating, extending, and terminating deployments affect third-party resources and charges. Check your io.net account, resource configuration, and billing before performing these operations.
-> - New API does not guarantee third-party capacity, billing, or deployment success rates.
+> - TokenHub does not guarantee third-party capacity, billing, or deployment success rates.
 
 **Connection Test**
 
@@ -238,7 +238,7 @@ The current model deployment integration supports io.net and appears under “io
 
 ## Saving and Applying Changes
 
-For the save procedure, see the <a href="system-setting.md#save-methods" target="_blank" rel="noopener noreferrer">System Settings Overview</a>. For rules on when changes take effect and how they sync across instances, see <a href="system-setting.md#scope-and-multi-instance-synchronization" target="_blank" rel="noopener noreferrer">Effective Scope and Multi-Instance Synchronization</a>. Unless otherwise specified, the node that processes the save request uses the new values immediately. Other nodes pick up the changes through system settings synchronization within about 3 seconds, or within one sync interval at the latest. The default sync interval is 60 seconds. Set the interval in seconds with the `SYNC_FREQUENCY` environment variable and restart New API after changing it. The table shows when each setting reads the new value.
+For the save procedure, see the <a href="system-setting.md#save-methods" target="_blank" rel="noopener noreferrer">System Settings Overview</a>. For rules on when changes take effect and how they sync across instances, see <a href="system-setting.md#scope-and-multi-instance-synchronization" target="_blank" rel="noopener noreferrer">Effective Scope and Multi-Instance Synchronization</a>. Unless otherwise specified, the node that processes the save request uses the new values immediately. Other nodes pick up the changes through system settings synchronization within about 3 seconds, or within one sync interval at the latest. The default sync interval is 60 seconds. Set the interval in seconds with the `SYNC_FREQUENCY` environment variable and restart TokenHub after changing it. The table shows when each setting reads the new value.
 
 <div className="[&_table]:min-w-[36rem] [&_th]:whitespace-nowrap">
 

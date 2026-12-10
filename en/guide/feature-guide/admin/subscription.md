@@ -164,8 +164,8 @@ EPay has no plan-level product ID. Once EPay is enabled globally, at least one p
 > [!WARNING]
 > **Caution**
 >
-> - When an order is placed, Stripe uses the plan’s external Price ID and Creem uses its external Product ID. The third-party product determines the amount and currency charged. New API uses the local “Plan Price” in its lists and order records. Before publishing, verify that the external product and local price match exactly. Changes on either side require a manual update on the other side.
-> - Stripe plans use `subscription` mode to create recurring subscriptions. Stripe automatically renews the subscription at the interval specified by the selected Price until the subscription is canceled. Subsequent Stripe renewal charges have no effect on subscription creation or expiration in New API. The local subscription still expires according to the plan’s validity period. Before going live, verify how cancellation works in the Stripe Dashboard and tell users how renewals are handled.
+> - When an order is placed, Stripe uses the plan’s external Price ID and Creem uses its external Product ID. The third-party product determines the amount and currency charged. TokenHub uses the local “Plan Price” in its lists and order records. Before publishing, verify that the external product and local price match exactly. Changes on either side require a manual update on the other side.
+> - Stripe plans use `subscription` mode to create recurring subscriptions. Stripe automatically renews the subscription at the interval specified by the selected Price until the subscription is canceled. Subsequent Stripe renewal charges have no effect on subscription creation or expiration in TokenHub. The local subscription still expires according to the plan’s validity period. Before going live, verify how cancellation works in the Stripe Dashboard and tell users how renewals are handled.
 
 **Create a Waffo Pancake product**
 

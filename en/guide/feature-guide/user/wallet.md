@@ -201,7 +201,7 @@ The **Subscription Plans** card lists the plans published by the administrator. 
 > **Caution**
 >
 > - Subscriptions do not renew automatically when they expire. Purchase the plan again to continue using it.
-> - For plans purchased through Stripe, Stripe continues to charge you at each billing interval until the subscription is canceled. These charges do not create or extend a subscription in New API. The subscription expires at the end of the plan's validity period. Contact the administrator to stop future charges.
+> - For plans purchased through Stripe, Stripe continues to charge you at each billing interval until the subscription is canceled. These charges do not create or extend a subscription in TokenHub. The subscription expires at the end of the plan's validity period. Contact the administrator to stop future charges.
 
 > [!NOTE]
 > **Tip**
@@ -587,7 +587,7 @@ When your billing preference is set to “Subscription Only” and you have no a
 
 **Explanation**
 
-Stripe automatically charges you at each renewal until the subscription is canceled. Renewal charges do not create or extend a subscription in New API.
+Stripe automatically charges you at each renewal until the subscription is canceled. Renewal charges do not create or extend a subscription in TokenHub.
 
 **What to do**
 

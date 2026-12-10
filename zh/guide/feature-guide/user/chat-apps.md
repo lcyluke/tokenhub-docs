@@ -1,19 +1,19 @@
 # 聊天
 
-> 快速将 New API 配置导入到各类 AI 聊天应用中
+> 快速将 TokenHub 配置导入到各类 AI 聊天应用中
 
-- New API 支持快速导入配置到多种 AI 聊天应用，方便测试和日常使用。
+- TokenHub 支持快速导入配置到多种 AI 聊天应用，方便测试和日常使用。
 
 ## 聊天集成方式
 
-- New API 的聊天集成有三种方式：
+- TokenHub 的聊天集成有三种方式：
 1. **聊天预设一键导入配置**
 2. **API 密钥一键导入配置**
 3. **手动配置聊天应用**
 
 ### 使用前准备
 
-1. 登录 New API，并在「API 密钥」页面创建一个密钥。
+1. 登录 TokenHub，并在「API 密钥」页面创建一个密钥。
 2. 确认密钥处于启用状态，额度充足，密钥状态未过期，并且当前 IP、分组和模型限制允许本次调用。
 
 > [!NOTE]
@@ -64,7 +64,7 @@
 
 对于不支持一键导入的应用，可以手动配置：
 
-- 从 New API 获取以下配置信息：<br/>
+- 从 TokenHub 获取以下配置信息：<br/>
 
 <div className="[&_table]:min-w-[36rem] [&_td:first-child]:whitespace-nowrap [&_th]:whitespace-nowrap">
 | 配置项 | 说明 | 获取位置 |
@@ -83,7 +83,7 @@
 > [!NOTE]
 > **提示**
 >
-> 1. 大多数支持 OpenAI API 兼容接口的应用都可以通过填写自定义 API 地址的方式接入 New API。
+> 1. 大多数支持 OpenAI API 兼容接口的应用都可以通过填写自定义 API 地址的方式接入 TokenHub。
 > 2. 如果应用要求完整端点，则使用 `https://api.example.com/v1/chat/completions`，看应用具体配置说明补充路径。
 > 3. **目前已验证支持的 AI 应用列表及配置指南请参阅 <a href="../../../apps/README.md" target="_blank" rel="noopener noreferrer">AI 应用</a>页面。**
 

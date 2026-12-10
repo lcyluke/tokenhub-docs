@@ -4,7 +4,7 @@
 
 ## Overview
 
-New API supports multiple deployment methods. You can choose the most suitable solution based on your technical background and usage scenario.
+TokenHub supports multiple deployment methods. You can choose the most suitable solution based on your technical background and usage scenario.
 
 ## Deployment Methods
 
@@ -19,4 +19,4 @@ New API supports multiple deployment methods. You can choose the most suitable s
 
   - [**docker-compose.yml Configuration**](config-maintenance/docker-compose-yml.md) — Detailed explanation of Docker Compose configuration file parameters.
   - [**Environment Variables Configuration**](config-maintenance/environment-variables.md) — Complete environment variables configuration guide and best practices.
-  - [**System Update**](config-maintenance/system-update.md) — Learn how to safely update New API to the latest version.
+  - [**System Update**](config-maintenance/system-update.md) — Learn how to safely update TokenHub to the latest version.

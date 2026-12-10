@@ -4,7 +4,7 @@
 
 ## Plugins Report Usage, Host Determines Price
 
-Task plugins report seconds, counts, tokens, credits, or enum conditions via usage hooks. Actual pricing, pre-deduction, post-deduction, settlement, and refunds are handled by the New API host.
+Task plugins report seconds, counts, tokens, credits, or enum conditions via usage hooks. Actual pricing, pre-deduction, post-deduction, settlement, and refunds are handled by the TokenHub host.
 
 **Usage examples in the marketplace are not official price lists.** After installing a plugin, you still need to configure appropriate prices in your instance's model price settings and confirm channel and grouping rules.
 

@@ -1,6 +1,6 @@
 # Docker Deployment
 
-This document provides detailed steps for deploying New API using Docker.
+This document provides detailed steps for deploying TokenHub using Docker.
 
 > [!WARNING]
 > **Highly Recommended**
@@ -34,7 +34,7 @@ docker run --name new-api -d --restart always \
 > [!NOTE]
 > **Choosing a database**
 >
-> PostgreSQL is preferred for production. New API remains compatible with
+> PostgreSQL is preferred for production. TokenHub remains compatible with
 > MySQL, while SQLite is intended for local evaluation and temporary tests.
 
 ### Using MySQL (Compatible)

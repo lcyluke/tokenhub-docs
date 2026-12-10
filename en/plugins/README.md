@@ -1,18 +1,18 @@
 # Plugins
 
-> Extend New API's image, video, music, and other task capabilities through task plugins. Learn about installation, configuration, and development processes.
+> Extend TokenHub's image, video, music, and other task capabilities through task plugins. Learn about installation, configuration, and development processes.
 
 ## What are Task Plugins
 
-Task plugins are single-file JavaScript modules running within the New API gateway, used to interface with upstream task submission, result parsing, polling, and artifact downloading. Administrators can extend generative capabilities for images, videos, music, etc., through plugins, without recompiling the gateway for each upstream.
+Task plugins are single-file JavaScript modules running within the TokenHub gateway, used to interface with upstream task submission, result parsing, polling, and artifact downloading. Administrators can extend generative capabilities for images, videos, music, etc., through plugins, without recompiling the gateway for each upstream.
 
-Plugins are responsible for converting requests and responses into a unified data structure. The New API host is responsible for authentication, channel selection, HTTP requests, task persistence, retries, polling, and billing settlement. Plugins only report usage facts and do not independently determine the price users should pay.
+Plugins are responsible for converting requests and responses into a unified data structure. The TokenHub host is responsible for authentication, channel selection, HTTP requests, task persistence, retries, polling, and billing settlement. Plugins only report usage facts and do not independently determine the price users should pay.
 
 > [!NOTE]
 > **Version Status**
 >
 > The current plugin repository still marks Task Plugin API v1
-> as a contract not yet officially released. This document is written based on the current plugin repository and New API
+> as a contract not yet officially released. This document is written based on the current plugin repository and TokenHub
 > implementation; before installation, please confirm that your gateway version supports the fields and capabilities declared by the plugin. Compatibility cannot be judged solely by
 > `apiVersion: 1`.
 
@@ -27,7 +27,7 @@ Plugins are responsible for converting requests and responses into a unified dat
 
 | Type                 | Source                    | Management Method                                             |
 | -------------------- | ----------------------- | ---------------------------------------------------- |
-| Built-in Plugin (Factory)  | Provided with New API program     | Cannot be deleted or disabled individually; can be overridden by a custom version with the same key      |
+| Built-in Plugin (Factory)  | Provided with TokenHub program     | Cannot be deleted or disabled individually; can be overridden by a custom version with the same key      |
 | Override Version | Installed or uploaded plugin with the same key | Overrides the built-in version when enabled; built-in plugin is restored after disabling or deleting the override version |
 | Third-party Plugin           | Installed or uploaded plugin with a new key | After disabling or deleting, the corresponding plugin capabilities become unavailable                     |
 

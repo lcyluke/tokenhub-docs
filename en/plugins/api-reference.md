@@ -43,7 +43,7 @@
 
 In `meta.scope`, `models` accepts up to 100 distinct names of 1 to 128 characters and `channelTypes` up to 64 distinct positive new-api channel type numbers. Supply at least one model or channel type. An empty or omitted list leaves that dimension unrestricted.
 
-A hook on another host may receive `ctx.client` (the recognized application) and `ctx.session` (an object with `id` and `turn`). New API leaves both fields unset.
+A hook on another host may receive `ctx.client` (the recognized application) and `ctx.session` (an object with `id` and `turn`). TokenHub leaves both fields unset.
 
 ### Provider routes
 
@@ -101,7 +101,7 @@ During polling, upstream HTTP status also participates in host determination: 40
 | Field                     | Meaning                                     |
 | ------------------------- | ------------------------------------------- |
 | `taskId`                  | Upstream task ID                            |
-| `publicTaskId`            | New API public task ID                      |
+| `publicTaskId`            | TokenHub public task ID                      |
 | `model` / `upstreamModel` | User model name and upstream model name after channel mapping |
 | `action`                  | Persisted standardized operation            |
 | `data`                    | Current `Task.Data` snapshot                |

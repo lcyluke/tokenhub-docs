@@ -1,6 +1,6 @@
 # AstrBot - Agent Chatbot
 
-> AstrBot Configuration Tutorial — Integrating the open-source Agent chatbot platform with New API to inject AI capabilities into instant messaging platforms like QQ, Feishu, DingTalk, and WeChat Work.
+> AstrBot Configuration Tutorial — Integrating the open-source Agent chatbot platform with TokenHub to inject AI capabilities into instant messaging platforms like QQ, Feishu, DingTalk, and WeChat Work.
 
 > [!NOTE]
 > AstrBot is an open-source, all-in-one Agent chatbot platform that seamlessly integrates large language model capabilities into mainstream instant messaging software such as QQ, Feishu, DingTalk, and WeChat Work, creating a reliable and scalable conversational AI infrastructure for individuals, developers, and teams. Whether it's a personal AI companion, intelligent customer service, automation assistant, or enterprise knowledge base, AstrBot can quickly build production-ready AI applications within your instant messaging platform's workflow.
@@ -9,15 +9,15 @@
 - Official Documentation: [https://docs.astrbot.app](https://docs.astrbot.app)
 - Project Homepage: [https://github.com/astrbotdevs/astrbot](https://github.com/astrbotdevs/astrbot)
 
-## NewAPI Integration Method
+## TokenHub Integration Method
 
-AstrBot supports integrating NewAPI as a model provider, allowing users to access and utilize various AI model services through NewAPI.
+AstrBot supports integrating TokenHub as a model provider, allowing users to access and utilize various AI model services through TokenHub.
 
 ### Configuration Steps
 
-#### Obtain NewAPI API Key
+#### Obtain TokenHub API Key
 
-After registering and logging into NewAPI, click 'Console' in the top navigation bar, then click 'Token Management', and then click the 'Add Token' button to create a new API Key. Select the appropriate permissions and click 'Create'.
+After registering and logging into TokenHub, click 'Console' in the top navigation bar, then click 'Token Management', and then click the 'Add Token' button to create a new API Key. Select the appropriate permissions and click 'Create'.
 
 ![create-api-key](../../assets/astrbot/image.png)
 
@@ -25,24 +25,24 @@ After successful creation, click the 'Copy Key' button to copy the generated API
 
 ![copy-api-key](../../assets/astrbot/image-1.png)
 
-#### Configure NewAPI Service Provider in AstrBot
+#### Configure TokenHub Service Provider in AstrBot
 
 Open the AstrBot administration panel, go to the 'Model Providers' page, then click the 'Add Model Provider' button.
 
-NewAPI perfectly supports OpenAI Chat Completion and Responses interfaces. Click 'OpenAI' to enter the OpenAI provider configuration page.
+TokenHub perfectly supports OpenAI Chat Completion and Responses interfaces. Click 'OpenAI' to enter the OpenAI provider configuration page.
 
-In the pop-up dialog, set the API Base URL to the NewAPI interface address. Please use your own deployed New API, or ensure that the service provider has legitimate upstream authorization and compliance obligations for the New API service. If you have deployed NewAPI locally, fill in the local address, for example, `http://localhost:3000/v1`. Do not connect API addresses or keys from unknown sources to a production environment.
+In the pop-up dialog, set the API Base URL to the TokenHub interface address. Please use your own deployed TokenHub, or ensure that the service provider has legitimate upstream authorization and compliance obligations for the TokenHub service. If you have deployed TokenHub locally, fill in the local address, for example, `http://localhost:3000/v1`. Do not connect API addresses or keys from unknown sources to a production environment.
 
 Then, enter the API Key into the 'API Key' field and click the 'Save' button.
 
 ![astrbot-provider-config](../../assets/astrbot/image-2.png)
 
-Then click 'Save' to complete the NewAPI provider configuration.
+Then click 'Save' to complete the TokenHub provider configuration.
 
 #### Apply Service Provider
 
-Go to the 'Configuration File' page, find the 'Model' section, change the 'Default Chat Model' to the NewAPI provider you just created, and click the 'Save' button.
+Go to the 'Configuration File' page, find the 'Model' section, change the 'Default Chat Model' to the TokenHub provider you just created, and click the 'Save' button.
 
 ![apply](../../assets/astrbot/image-3.png)
 
-At this point, you have successfully configured NewAPI as AstrBot's model provider. Now, you can access and use various AI model services provided by NewAPI through AstrBot.
+At this point, you have successfully configured TokenHub as AstrBot's model provider. Now, you can access and use various AI model services provided by TokenHub through AstrBot.

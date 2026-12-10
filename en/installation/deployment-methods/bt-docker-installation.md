@@ -1,6 +1,6 @@
 # Deploying with Baota Panel
 
-This document provides a graphical tutorial for deploying New API using the Baota Panel Docker feature.
+This document provides a graphical tutorial for deploying TokenHub using the Baota Panel Docker feature.
 
 ## Prerequisites
 
@@ -22,7 +22,7 @@ This document provides a graphical tutorial for deploying New API using the Baot
 2. The first time you enter, you will be prompted to install the Docker service. Click **Install Now**
 3. Follow the prompts to complete the Docker service installation
 
-## Step 3: Install New API
+## Step 3: Install TokenHub
 
 ### Method One: Using Baota App Store (Recommended)
 

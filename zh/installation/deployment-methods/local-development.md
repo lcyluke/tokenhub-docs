@@ -1,6 +1,6 @@
 # 本地开发部署
 
-本文档提供了在本地环境中设置和开发 New API 项目的详细步骤，适合希望参与项目开发或进行功能定制的开发者。
+本文档提供了在本地环境中设置和开发 TokenHub 项目的详细步骤，适合希望参与项目开发或进行功能定制的开发者。
 
 ## 开发环境要求
 
@@ -22,7 +22,7 @@
 
 ## 克隆项目
 
-首先，从 GitHub 克隆 New API 仓库到本地：
+首先，从 GitHub 克隆 TokenHub 仓库到本地：
 
 ```bash
 git clone https://github.com/Calcium-Ion/new-api.git
@@ -39,7 +39,7 @@ go mod download
 
 ### 配置开发环境
 
-New API 支持通过 `.env` 文件配置环境变量。创建 `.env` 文件（可从 `.env.example` 复制）：
+TokenHub 支持通过 `.env` 文件配置环境变量。创建 `.env` 文件（可从 `.env.example` 复制）：
 
 ```bash
 cp .env.example .env
@@ -74,7 +74,7 @@ go build -o new-api
 
 ## 前端开发设置
 
-New API 的前端代码位于 `web` 目录中，使用 React 和 [semi design 组件库](https://semi.design/zh-CN) 开发。
+TokenHub 的前端代码位于 `web` 目录中，使用 React 和 [semi design 组件库](https://semi.design/zh-CN) 开发。
 
 ### 安装 Bun（推荐）
 
@@ -158,7 +158,7 @@ bun run build   # 使用 bun 构建前端资源
 
 ## 项目结构
 
-New API 项目的目录结构：
+TokenHub 项目的目录结构：
 
 ```
 new-api/                                 # 项目根目录

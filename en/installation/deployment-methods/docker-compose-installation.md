@@ -1,6 +1,6 @@
 # Docker Compose Deployment
 
-This document provides detailed steps for deploying New API using Docker Compose.
+This document provides detailed steps for deploying TokenHub using Docker Compose.
 
 ## Prerequisites
 
@@ -38,7 +38,7 @@ nano docker-compose.yml
 
 If you cannot access GitHub or clone the repository, you can manually create the configuration file:
 
-1. Create a directory for New API deployment:
+1. Create a directory for TokenHub deployment:
 
 ```shell
 mkdir new-api

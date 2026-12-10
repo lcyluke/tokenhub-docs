@@ -511,7 +511,7 @@ These two sections appear after “Resource Configuration”. The table lists th
 > **Tip**
 >
 > - Hardware availability, locations, and prices are determined by io.net. The defaults on this page may vary by instance.
-> - Channel creation and linking are separate from deployment creation. To call a deployed model through New API, add a Channel and set its Base URL to the deployment’s public address. See <a href="channel.md" target="_blank" rel="noopener noreferrer">Channel Management</a>.
+> - Channel creation and linking are separate from deployment creation. To call a deployed model through TokenHub, add a Channel and set its Base URL to the deployment’s public address. See <a href="channel.md" target="_blank" rel="noopener noreferrer">Channel Management</a>.
 
 ### View and Manage Deployments
 
@@ -526,14 +526,14 @@ These two sections appear after “Resource Configuration”. The table lists th
 | Update Configuration | Update the image, port, entrypoint, arguments, command, environment variables, secret environment variables, and registry credentials. The request includes only fields you fill in. |
 | Extend Deployment | Enter the “Duration (Hours)”. Once the “Estimated Cost” appears, click “Extend”. |
 | Rename Deployment | Enter a new name. The dialog checks availability as you type. |
-| Delete | After confirmation, New API asks io.net to terminate the deployment. The status changes to “Termination Requested” and then to “Destroyed”. This action is irreversible. |
+| Delete | After confirmation, TokenHub asks io.net to terminate the deployment. The status changes to “Termination Requested” and then to “Destroyed”. This action is irreversible. |
 
 </div>
 
 > [!WARNING]
 > **Caution**
 >
-> If a Channel Base URL or an advanced custom route points to a deployment, switch to another available Channel before terminating or modifying the deployment. Deployments are external resources. Changes in deployment status leave the Channel configuration unchanged in New API.
+> If a Channel Base URL or an advanced custom route points to a deployment, switch to another available Channel before terminating or modifying the deployment. Deployments are external resources. Changes in deployment status leave the Channel configuration unchanged in TokenHub.
 
 ## Rules and Behavior
 
@@ -800,14 +800,14 @@ The “Planned Action” column in step 1 of the metadata sync wizard shows the 
 
 **Deployment Service**
 
-When you open the “Deployments” tab, New API first checks the configuration and connection.
+When you open the “Deployments” tab, TokenHub first checks the configuration and connection.
 
 <div className="[&_table]:min-w-[36rem] [&_th]:whitespace-nowrap">
 
 | Status | Meaning | Notes |
 | --- | --- | --- |
 | Model Deployment Service Disabled | The model deployment service is disabled in System Settings. | “Go to Settings” opens the model deployment configuration in System Settings. Only Root users can access it. |
-| Connection Failed | New API could not connect to the deployment service. | An error message appears. Click “Retry” to try again. “Go to Settings” opens the same configuration described above. |
+| Connection Failed | TokenHub could not connect to the deployment service. | An error message appears. Click “Retry” to try again. “Go to Settings” opens the same configuration described above. |
 
 </div>
 
@@ -856,7 +856,7 @@ Model pricing is stored in System Settings. Changes take effect immediately on t
 | --- | --- | --- |
 | Select “Also Remove from All Channels” When Deleting | Channel removal is performed as part of the same deletion. | The operation updates the Channels’ model lists and capabilities. For when each node starts routing with the new configuration, see <a href="channel.md#saving-and-applying-changes" target="_blank" rel="noopener noreferrer">Channel Management</a>. |
 | Manage Prefill Groups | Click “Create” when adding a Group or “Save Changes” when editing one. | The Channel edit drawer loads the updated values the next time it opens. Existing saved Channels are unaffected. |
-| Manage io.net Deployments | New API sends create, update configuration, extend, rename, and delete requests directly to io.net for persistence. | The result returned by io.net determines the outcome. Channel creation and updates are handled separately. |
+| Manage io.net Deployments | TokenHub sends create, update configuration, extend, rename, and delete requests directly to io.net for persistence. | The result returned by io.net determines the outcome. Channel creation and updates are handled separately. |
 
 </div>
 

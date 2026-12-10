@@ -1,6 +1,6 @@
 # Docker 部署
 
-本文档提供了使用Docker部署New API的详细步骤。
+本文档提供了使用Docker部署TokenHub的详细步骤。
 
 > [!WARNING]
 > **强烈推荐**
@@ -33,7 +33,7 @@ docker run --name new-api -d --restart always \
 > [!NOTE]
 > **数据库选择**
 >
-> PostgreSQL 是生产部署的优先推荐。New API 仍兼容 MySQL；SQLite
+> PostgreSQL 是生产部署的优先推荐。TokenHub 仍兼容 MySQL；SQLite
 > 更适合本地体验和临时测试，不建议用于生产环境。
 
 ### 使用 MySQL 数据库（兼容）

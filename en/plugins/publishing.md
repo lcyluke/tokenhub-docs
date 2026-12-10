@@ -118,7 +118,7 @@ The generator extracts names, models, channel types, and display fields from com
 
 ## Submission Checklist
 
-- Execute plugin lint and fixtures in the target New API version, covering affected hooks and compatible scenarios.
+- Execute plugin lint and fixtures in the target TokenHub version, covering affected hooks and compatible scenarios.
 - Prepare source code, complete English changelog, and declared translation files for the new version.
 - Regenerate and verify the index, then submit these files together.
 - In the PR, describe actual changes, compatibility, billing implications, and validations performed.

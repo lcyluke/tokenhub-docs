@@ -759,7 +759,7 @@ Connect Stripe to accept international credit card payments and receive payment 
 
 | Setting | Description | Requirements and limits | Default |
 | --- | --- | --- | --- |
-| API Key | Authorizes New API to call the Stripe API. | During initial setup, enter a server-side key with the required permissions. Accepted prefixes are `sk_` and `rk_`. After setup, leave blank unless you are updating the key. | Empty |
+| API Key | Authorizes TokenHub to call the Stripe API. | During initial setup, enter a server-side key with the required permissions. Accepted prefixes are `sk_` and `rk_`. After setup, leave blank unless you are updating the key. | Empty |
 | Webhook Secret | Verifies signatures on Stripe payment notifications. | Obtain the signing secret from the corresponding webhook configuration. Its format is `whsec_...`. Leave blank unless you are updating it. | Empty |
 | Price ID | Selects the Stripe price to use for the product. | Enter the Stripe product’s price ID in the format `price_...`. | Empty |
 | Unit Price (local currency per USD) | Calculates the estimated amount due shown in the wallet. | Set the preview unit price to match the actual Stripe price. | `8` |
@@ -868,7 +868,7 @@ Link a Pancake merchant, store, and top-up product to create checkout sessions f
 | --- | --- | --- | --- |
 | Merchant ID | Identifies the current Pancake merchant. | During setup, enter the merchant ID supplied by the platform. Its format is `MER_...`. | — |
 | API Private Key | Authorizes access to the Pancake merchant API. | During initial setup, enter the private key for the target environment. Leave blank to keep an existing key. | — |
-| Link Pancake Store | Selects the store New API uses. | Select a store after the catalog loads with valid credentials. Switching stores clears the current product selection. | — |
+| Link Pancake Store | Selects the store TokenHub uses. | Select a store after the catalog loads with valid credentials. Switching stores clears the current product selection. | — |
 | Link Pancake Product | Selects the product used for wallet top-ups. | Select an active product in the store. The same product supports checkout for different top-up amounts, so one product is sufficient. | — |
 | Payment Return URL | Sets the redirect destination after a successful payment when creating a product. | Enter the URL before creating the product, for example, `https://api.example.com/wallet`. If you leave it blank, the browser asks for confirmation. | — |
 
@@ -1004,7 +1004,7 @@ Enable or disable daily check-ins and set the minimum and maximum Quota rewards.
 
 For instructions on saving, see <a href="system-setting.md#save-methods" target="_blank" rel="noopener noreferrer">System Settings Overview</a>. For details on when changes take effect across instances, see <a href="system-setting.md#scope-and-multi-instance-synchronization" target="_blank" rel="noopener noreferrer">Scope and Multi-instance Synchronization</a>. For when browsers display updated values, see <a href="system-setting.md#frontend-display-and-caching" target="_blank" rel="noopener noreferrer">Frontend Display and Caching</a>.
 
-Unless otherwise noted, the node that handles the save request applies the new values immediately. Other nodes pick them up through system settings synchronization, typically within about 3 seconds and no later than one sync interval, which defaults to 60 seconds. The `SYNC_FREQUENCY` environment variable sets the sync interval in seconds. Restart New API after changing it. The tables below show when each setting takes effect.
+Unless otherwise noted, the node that handles the save request applies the new values immediately. Other nodes pick them up through system settings synchronization, typically within about 3 seconds and no later than one sync interval, which defaults to 60 seconds. The `SYNC_FREQUENCY` environment variable sets the sync interval in seconds. Restart TokenHub after changing it. The tables below show when each setting takes effect.
 
 **Quota, Currency, and Display**
 

@@ -1,6 +1,6 @@
 # Memoh - Containerized AI Agent Platform
 
-> Memoh integration guide — Connect the self-hosted containerized AI agent platform to New API, creating AI bots with long-term memory for Telegram, Discord, Lark, QQ, WeChat, and more.
+> Memoh integration guide — Connect the self-hosted containerized AI agent platform to TokenHub, creating AI bots with long-term memory for Telegram, Discord, Lark, QQ, WeChat, and more.
 
 > [!NOTE]
 > Memoh is an open-source, self-hosted AI agent platform where each bot runs in
@@ -42,15 +42,15 @@ sudo docker compose up -d
 
 After startup, visit `http://localhost:8082`. Default credentials: `admin` / `admin123`.
 
-## NewAPI Integration
+## TokenHub Integration
 
-Memoh supports any OpenAI-compatible model provider, allowing you to use NewAPI to centrally manage and access various AI model services.
+Memoh supports any OpenAI-compatible model provider, allowing you to use TokenHub to centrally manage and access various AI model services.
 
 ### Configuration Steps
 
-#### Obtain a NewAPI API Key
+#### Obtain a TokenHub API Key
 
-After registering and logging in to NewAPI, click "Console" in the top navigation bar, then click "Token Management", and click the "Add Token" button to create a new API Key. Select the appropriate permissions and click "Create".
+After registering and logging in to TokenHub, click "Console" in the top navigation bar, then click "Token Management", and click the "Add Token" button to create a new API Key. Select the appropriate permissions and click "Create".
 
 Once created, click the copy button to copy the generated API Key.
 
@@ -58,14 +58,14 @@ Once created, click the copy button to copy the generated API Key.
 
 #### Add a Model Provider in Memoh
 
-Log in to the Memoh Web dashboard, go to the provider management page, and click NewAPI.
+Log in to the Memoh Web dashboard, go to the provider management page, and click TokenHub.
 
 ![switch-to-newapi-provider](../../assets/memoh/switch_to_newapi_provider.png)
 
 Fill in the following information on the configuration page:
 
-- **API Base URL**: Enter the NewAPI endpoint URL, e.g. `https://api.example.com/v1` (use `http://localhost:3000/v1` for local deployments)
-- **API Key**: Paste the API Key copied from NewAPI
+- **API Base URL**: Enter the TokenHub endpoint URL, e.g. `https://api.example.com/v1` (use `http://localhost:3000/v1` for local deployments)
+- **API Key**: Paste the API Key copied from TokenHub
 
 Click Save to complete the provider configuration.
 
@@ -75,8 +75,8 @@ After configuring the provider, go to the model management page and click auto-i
 
 #### Configure a Model for Your Bot
 
-Go to the bot settings page, find the model configuration section, switch the default chat model to the one added via the NewAPI provider, and click Save.
+Go to the bot settings page, find the model configuration section, switch the default chat model to the one added via the TokenHub provider, and click Save.
 
 ![set_chat_model](../../assets/memoh/set_chat_model.png)
 
-You have now successfully configured NewAPI as the model provider for Memoh. You can chat with AI bots through any of Memoh's channels (Telegram, Discord, Lark, etc.), and all requests will be routed through NewAPI.
+You have now successfully configured TokenHub as the model provider for Memoh. You can chat with AI bots through any of Memoh's channels (Telegram, Discord, Lark, etc.), and all requests will be routed through TokenHub.

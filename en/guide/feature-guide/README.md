@@ -1,8 +1,8 @@
 # Feature Guide Overview
 
-> The New API Feature Guide is organized into three sections covering user features, administration, and system settings.
+> The TokenHub Feature Guide is organized into three sections covering user features, administration, and system settings.
 
-New API is a unified system for managing and distributing access to AI model APIs. It lets you call different large models through a common interface and supports formats such as OpenAI and Claude. Individuals and organizations can use it to manage channels and distribute access internally. Features include a playground, an OpenAI-compatible API, model and channel routing, usage logs, billing, subscriptions, and system operations.
+TokenHub is a unified system for managing and distributing access to AI model APIs. It lets you call different large models through a common interface and supports formats such as OpenAI and Claude. Individuals and organizations can use it to manage channels and distribute access internally. Features include a playground, an OpenAI-compatible API, model and channel routing, usage logs, billing, subscriptions, and system operations.
 
 - This guide is organized by role and function into three sections: the User Guide, the Administrator Guide, and the System Settings Guide.
 
@@ -75,7 +75,7 @@ Select a group and model in your browser, adjust request parameters, and chat wi
 
 ### Chat
 
-Import your New API configuration into AI chat applications for testing and everyday use.
+Import your TokenHub configuration into AI chat applications for testing and everyday use.
 
 - Import settings from a chat preset with one click
 - Import settings from an API key with one click

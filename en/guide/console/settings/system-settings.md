@@ -1,6 +1,6 @@
 # System Settings
 
-Here you can configure NewAPI worker, mail server, and login and registration related settings.
+Here you can configure TokenHub worker, mail server, and login and registration related settings.
 
 ![System Settings 1](../../../../assets/guide/system-setting-1.png)
 

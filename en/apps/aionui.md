@@ -1,6 +1,6 @@
 # AionUi - Free Open-Source Desktop Office Agent
 
-> AionUi Tutorial — A free open-source desktop office agent supporting various AI agents like Gemini CLI, Claude Code, Codex, and more. Integrates with New API to enable multi-model workflows.
+> AionUi Tutorial — A free open-source desktop office agent supporting various AI agents like Gemini CLI, Claude Code, Codex, and more. Integrates with TokenHub to enable multi-model workflows.
 
 > [!NOTE]
 > 🚀 AionUi is a free, local, open-source Cowork, supporting various AI agents such as Gemini CLI, Claude Code, Codex, OpenCode, Qwen Code, Goose CLI, Auggie. It provides a complete GUI interface and WebUI remote access functionality, serving as an open-source alternative to Cowork.
@@ -47,19 +47,19 @@
 - **Feishu Integration** - Supports access and interaction via Feishu.
 - **Local Data Security** - All data is stored in a local SQLite database, suitable for server deployment.
 
-## NewAPI Integration Method
+## TokenHub Integration Method
 
 ### Parameter Entry
 
-Provider Type: Types supported by NewAPI
-API Key: Obtained from NewAPI
-API Address: NewAPI site address (e.g., `https://<your-newapi-domain>/v1`)
+Provider Type: Types supported by TokenHub
+API Key: Obtained from TokenHub
+API Address: TokenHub site address (e.g., `https://<your-newapi-domain>/v1`)
 
-Please use your self-deployed New API, or ensure that the service provider offers New API services with legitimate upstream authorization and compliance obligations. Do not connect API addresses or keys from unknown sources to a production environment.
+Please use your self-deployed TokenHub, or ensure that the service provider offers TokenHub services with legitimate upstream authorization and compliance obligations. Do not connect API addresses or keys from unknown sources to a production environment.
 
 ### Configuration Steps
 
-1.  **Copy API key in NewAPI**
+1.  **Copy API key in TokenHub**
     ![Copy API Key](../../assets/aionui/copy_apikey.png)
 
 2.  **Open AionUi Settings**
@@ -70,21 +70,21 @@ Please use your self-deployed New API, or ensure that the service provider offer
 
 3.  **Add New Provider**
     - Click "Add Model"
-    - Select NewAPI
-    ![Add NewAPI Provider](../../assets/aionui/newapi_provider.png)
+    - Select TokenHub
+    ![Add TokenHub Provider](../../assets/aionui/newapi_provider.png)
 
 4.  **Configure API Information**
-    - API Address: Enter your NewAPI site address (format: `https://<your-newapi-domain>/v1`)
-    - API Key: Paste the API Key copied from the NewAPI console
+    - API Address: Enter your TokenHub site address (format: `https://<your-newapi-domain>/v1`)
+    - API Key: Paste the API Key copied from the TokenHub console
 
 5.  **Add Model**
     - Select the model to add from the dropdown
-    - The model name should match the model name configured in NewAPI
+    - The model name should match the model name configured in TokenHub
     - Select the appropriate request protocol
 
 6.  **Start Using**
     - Return to the chat page
-    - Select the configured NewAPI model to start a conversation
+    - Select the configured TokenHub model to start a conversation
 
 ## Related Links
 

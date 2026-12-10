@@ -128,7 +128,7 @@
 
 **全局限流环境变量：**
 
-「启用速率限制」说明中提到的站点与管理接口限流由以下环境变量配置。页面上没有对应设置，与本页的速率限制相互独立。它们只在启动时读取，修改后需重启 New API；启用 Redis 时各节点共用计数，未启用时各节点各自计数。
+「启用速率限制」说明中提到的站点与管理接口限流由以下环境变量配置。页面上没有对应设置，与本页的速率限制相互独立。它们只在启动时读取，修改后需重启 TokenHub；启用 Redis 时各节点共用计数，未启用时各节点各自计数。
 
 **API、站点页面与前端构建文件限流变量：**
 
@@ -244,7 +244,7 @@ SSRF 保护限制服务端出站 HTTP 请求可以访问的域名、IP 和端口
 
 ## 保存与生效
 
-保存方式见<a href="system-setting.md#保存方式" target="_blank" rel="noopener noreferrer">系统设置概览</a>，生效与多实例同步规则见<a href="system-setting.md#生效范围与多实例同步" target="_blank" rel="noopener noreferrer">生效范围与多实例同步</a>。未特别说明时，保存后处理该请求的节点立即使用新值，其他节点约 3 秒内随系统设置同步（最迟一个同步周期，默认 60 秒）。同步周期由环境变量 `SYNC_FREQUENCY` 调整，单位为秒，默认 60 秒。本页提到的环境变量都只在启动时读取，修改后需重启 New API。各配置项读取新值的时机如下：
+保存方式见<a href="system-setting.md#保存方式" target="_blank" rel="noopener noreferrer">系统设置概览</a>，生效与多实例同步规则见<a href="system-setting.md#生效范围与多实例同步" target="_blank" rel="noopener noreferrer">生效范围与多实例同步</a>。未特别说明时，保存后处理该请求的节点立即使用新值，其他节点约 3 秒内随系统设置同步（最迟一个同步周期，默认 60 秒）。同步周期由环境变量 `SYNC_FREQUENCY` 调整，单位为秒，默认 60 秒。本页提到的环境变量都只在启动时读取，修改后需重启 TokenHub。各配置项读取新值的时机如下：
 
 <div className="[&_table]:min-w-[36rem] [&_td:first-child]:whitespace-nowrap [&_th]:whitespace-nowrap">
 

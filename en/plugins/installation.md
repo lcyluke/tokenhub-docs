@@ -4,7 +4,7 @@
 
 ## Preparation
 
-Log in to your New API instance as **Root (Super Administrator)**, open "Task Plugins" (`/task-plugins`). Confirm that your deployment version includes the task plugin feature, and enable the main task plugin switch at the top of the page.
+Log in to your TokenHub instance as **Root (Super Administrator)**, open "Task Plugins" (`/task-plugins`). Confirm that your deployment version includes the task plugin feature, and enable the main task plugin switch at the top of the page.
 
 Regular API keys are used for model calls and cannot be used to install plugins. If the page is not visible or returns 403, please check your account role and deployment version first.
 
@@ -27,7 +27,7 @@ The gateway checks the source hash against the marketplace index, recompiles the
 
 1. Open the [documentation site plugin marketplace](README.md).
 2. Click "Copy Installation URL" on the plugin card or details page.
-3. Return to your New API instance, select "Upload Plugin", paste the URL in "Import from URL" and read the source code.
+3. Return to your TokenHub instance, select "Upload Plugin", paste the URL in "Import from URL" and read the source code.
 4. After checking the plugin information and source code, save it and confirm that the plugin is enabled.
 
 What is copied is the `plugin.js` URL hosted by the official website. `docs.newapi.pro` uses `www.newapi.pro`, `docs.newapi.ai` uses `www.newapi.ai`; language does not affect domain selection.

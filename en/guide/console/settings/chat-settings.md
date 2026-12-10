@@ -1,6 +1,6 @@
 # Chat Settings
 
-Here you can configure NewAPI's chat integration, using the following variables:
+Here you can configure TokenHub's chat integration, using the following variables:
 
 - `{key}`: Replaced with the key
 - `{address}`: Replaced with the server address (without / and /v1 at the end)

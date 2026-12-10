@@ -3,7 +3,7 @@
 - [Quick Start](quick-start.md) — Follow the shortest path from signing up and logging in to adding quota, creating an API key, sending your first request, and checking the charge in Usage Logs. This guide also introduces the console's top bar and sidebar.
 - [Registration and Login](auth.md) — Create an account, log in with a username and password, a third-party account, or a Passkey, complete login verification, and reset a forgotten password by email.
 - [Playground](playground.md) — Select a group and model, adjust request parameters, and chat with the model in your browser to evaluate its responses. Find the API base URL, authentication details, SDK examples, and supported endpoints.
-- [Chat](chat-apps.md) — Quickly import your New API configuration into a variety of AI chat apps
+- [Chat](chat-apps.md) — Quickly import your TokenHub configuration into a variety of AI chat apps
 - [Overview](overview.md) — Check your account quota, usage, and request count. Follow the setup guide and run the example command to make your first API call. View announcements, API information, FAQs, and uptime status configured by your administrator.
 - [Data Dashboard](dashboard.md) — View model call counts, Token usage, and Quota consumption by time range, see how calls are routed across API keys, Groups, and models, and set the default chart views.
 - [API Keys](token.md) — Create, copy, and manage API keys for calling models. Set quota and expiration limits, restrict models and IP addresses, and import keys into clients such as CC Switch in one click.

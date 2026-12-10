@@ -743,7 +743,7 @@
 
 | 配置项 | 定义 | 填写要求和限制 | 默认值 |
 | --- | --- | --- | --- |
-| API 秘钥 | 授权 New API 调用 Stripe。 | 首次接入时填写具有所需权限的服务端密钥，接受 `sk_` 或 `rk_` 前缀；除非更新，否则留空。 | 空 |
+| API 秘钥 | 授权 TokenHub 调用 Stripe。 | 首次接入时填写具有所需权限的服务端密钥，接受 `sk_` 或 `rk_` 前缀；除非更新，否则留空。 | 空 |
 | Webhook 密钥 | 校验 Stripe 支付通知的签名。 | 从对应 Webhook 配置取得，格式如 `whsec_...`；除非更新，否则留空。 | 空 |
 | 价格 ID | 指定使用的 Stripe 产品价格。 | Stripe 产品价格 ID，格式如 `price_...`。 | 空 |
 | 单价（本地货币 / USD） | 计算钱包中显示的应付金额预览。 | 按 Stripe 实际价格设置预览单价。 | `8` |
@@ -850,7 +850,7 @@
 | --- | --- | --- | --- |
 | 商户 ID | 标识当前 Pancake 商户。 | 接入时填写平台提供的商户 ID，格式如 `MER_...`。 | — |
 | API 私钥 | 授权访问 Pancake 商户接口。 | 首次接入时填写目标环境对应的私钥；已有私钥留空保留。 | — |
-| 绑定 Pancake 店铺 | 指定 New API 使用的店铺。 | 有效凭证加载目录后选择；切换店铺会清除当前产品选择。 | — |
+| 绑定 Pancake 店铺 | 指定 TokenHub 使用的店铺。 | 有效凭证加载目录后选择；切换店铺会清除当前产品选择。 | — |
 | 绑定 Pancake 产品 | 指定钱包充值使用的产品。 | 选择店铺下已激活的产品；同一产品可按本次充值金额结账，无需每种金额各建一个产品。 | — |
 | 支付返回地址 | 新建产品时设置的支付成功跳转地址。 | 建议在新建前填写，如 `https://api.example.com/wallet`；留空新建时会要求确认。 | — |
 
@@ -982,7 +982,7 @@
 
 ## 保存与生效
 
-保存方式见<a href="system-setting.md#保存方式" target="_blank" rel="noopener noreferrer">系统设置概览</a>，生效与多实例同步规则见<a href="system-setting.md#生效范围与多实例同步" target="_blank" rel="noopener noreferrer">生效范围与多实例同步</a>，浏览器何时显示新值见<a href="system-setting.md#前端显示与缓存" target="_blank" rel="noopener noreferrer">前端显示与缓存</a>。未特别说明时，保存后处理该请求的节点立即使用新值，其他节点约 3 秒内随系统设置同步（最迟一个同步周期，默认 60 秒）。同步周期由环境变量 `SYNC_FREQUENCY` 调整，单位为秒，修改后需重启 New API。各配置项读取新值的时机如下：
+保存方式见<a href="system-setting.md#保存方式" target="_blank" rel="noopener noreferrer">系统设置概览</a>，生效与多实例同步规则见<a href="system-setting.md#生效范围与多实例同步" target="_blank" rel="noopener noreferrer">生效范围与多实例同步</a>，浏览器何时显示新值见<a href="system-setting.md#前端显示与缓存" target="_blank" rel="noopener noreferrer">前端显示与缓存</a>。未特别说明时，保存后处理该请求的节点立即使用新值，其他节点约 3 秒内随系统设置同步（最迟一个同步周期，默认 60 秒）。同步周期由环境变量 `SYNC_FREQUENCY` 调整，单位为秒，修改后需重启 TokenHub。各配置项读取新值的时机如下：
 
 **额度、货币与展示：**
 

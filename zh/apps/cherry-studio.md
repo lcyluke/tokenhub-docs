@@ -1,11 +1,11 @@
 # Cherry Studio - 桌面 AI 客户端
 
-> Cherry Studio 教程 — 将桌面 AI 客户端对接 New API，一键填入 API Key。内置 30+ 专业 AI 助手，覆盖多种工作场景。
+> Cherry Studio 教程 — 将桌面 AI 客户端对接 TokenHub，一键填入 API Key。内置 30+ 专业 AI 助手，覆盖多种工作场景。
 
 > [!NOTE]
 > **聊天设置选项**
 >
-> 在 New API
+> 在 TokenHub
 > 控制台的系统设置->聊天设置中，可添加如下快捷选项，便于在令牌管理页一键填充到
 > Cherry Studio：
 
@@ -21,19 +21,19 @@
 - 下载地址：[https://cherry-ai.com/download](https://cherry-ai.com/download)
 - 官方文档：[https://docs.cherry-ai.com](https://docs.cherry-ai.com)
 
-## NewAPI 接入方法
+## TokenHub 接入方法
 
 ### 参数填写
 
-提供商类型：NewAPI 支持的类型  
-API 密钥：于 NewAPI 获取  
-API 地址：NewAPI 站点地址
+提供商类型：TokenHub 支持的类型  
+API 密钥：于 TokenHub 获取  
+API 地址：TokenHub 站点地址
 
-请使用您自己部署的 New API，或确认服务方具备合法上游授权和合规义务的 New API 服务。不要将来源不明的 API 地址或密钥接入生产环境。
+请使用您自己部署的 TokenHub，或确认服务方具备合法上游授权和合规义务的 TokenHub 服务。不要将来源不明的 API 地址或密钥接入生产环境。
 
 ### 图文指引
 
-1. 在 NewAPI 中复制 API key
+1. 在 TokenHub 中复制 API key
    ![复制 API 密钥](../../assets/cherry_studio/copy_api_key.png)
 
 2. 添加提供商
@@ -45,7 +45,7 @@ API 地址：NewAPI 站点地址
 4. 返回聊天页面
    ![切换聊天页面](../../assets/cherry_studio/back_to_chat.png)
 
-5. 切换 NewAPI 模型
+5. 切换 TokenHub 模型
    ![切换模型](../../assets/cherry_studio/switch_model.png)
 
 ## 在 Cherry Studio 中画图

@@ -375,7 +375,7 @@ This section contains only six toggles that control how the Midjourney proxy han
 
 ## Saving and Applying Changes
 
-For saving methods, see <a href="system-setting.md#save-methods" target="_blank" rel="noopener noreferrer">System Settings Overview</a>. For when changes take effect across instances, see <a href="system-setting.md#scope-and-multi-instance-synchronization" target="_blank" rel="noopener noreferrer">Scope and Multi-Instance Synchronization</a>. For when the browser displays new values, see <a href="system-setting.md#frontend-display-and-caching" target="_blank" rel="noopener noreferrer">Frontend Display and Caching</a>. Unless otherwise specified, the node that handles the save request uses the new values immediately. Other nodes pick them up through system settings synchronization within about 3 seconds, or within one synchronization cycle at the latest. The `SYNC_FREQUENCY` environment variable sets the cycle length in seconds and defaults to 60. Restart New API after changing it. The table below shows when each setting takes effect.
+For saving methods, see <a href="system-setting.md#save-methods" target="_blank" rel="noopener noreferrer">System Settings Overview</a>. For when changes take effect across instances, see <a href="system-setting.md#scope-and-multi-instance-synchronization" target="_blank" rel="noopener noreferrer">Scope and Multi-Instance Synchronization</a>. For when the browser displays new values, see <a href="system-setting.md#frontend-display-and-caching" target="_blank" rel="noopener noreferrer">Frontend Display and Caching</a>. Unless otherwise specified, the node that handles the save request uses the new values immediately. Other nodes pick them up through system settings synchronization within about 3 seconds, or within one synchronization cycle at the latest. The `SYNC_FREQUENCY` environment variable sets the cycle length in seconds and defaults to 60. Restart TokenHub after changing it. The table below shows when each setting takes effect.
 
 <div className="[&_table]:min-w-[36rem] [&_td:first-child]:whitespace-nowrap [&_th]:whitespace-nowrap">
 
@@ -461,7 +461,7 @@ The UI provides no sorting controls. FAQs appear in list order.
 **Possible causes**
 
 - The section is disabled.
-- The New API server cannot reach the Uptime Kuma URL.
+- The TokenHub server cannot reach the Uptime Kuma URL.
 - There are more than 20 groups.
 
 </details>

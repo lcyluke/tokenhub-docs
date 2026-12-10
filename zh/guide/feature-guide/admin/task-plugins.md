@@ -9,9 +9,9 @@
 > [!NOTE]
 > **提示**
 >
-> - 插件是 JavaScript 脚本，在 New API 内置的沙盒中运行。
+> - 插件是 JavaScript 脚本，在 TokenHub 内置的沙盒中运行。
 > - 插件可以包含三部分：任务部分把图像、视频、音频等异步任务平台接入统一任务接口；渠道部分像高级自定义渠道一样转发普通 API 请求；请求处理部分在请求发往上游前检查或修改请求。一个插件可以同时包含多个部分。
-> - 任务部分和渠道部分需绑定到「任务插件」类型的渠道，见[创建插件渠道](#创建插件渠道)。插件也可以作为扩展绑定到 New API 渠道。
+> - 任务部分和渠道部分需绑定到「任务插件」类型的渠道，见[创建插件渠道](#创建插件渠道)。插件也可以作为扩展绑定到 TokenHub 渠道。
 > - 请求处理部分需在侧边栏<a href="request-processing.md" target="_blank" rel="noopener noreferrer">请求处理</a>页中添加实例，实例也可以添加到指定渠道。
 > - 页面右上角的「启用插件」是全局开关，关闭后插件任务和插件渠道停止服务，请求处理照常运行，见[启用或禁用插件](#启用或禁用插件)。
 
@@ -427,7 +427,7 @@
 | --- | --- | --- |
 | 「启用插件？」 | 打开单个插件的开关 | 正文：「确定要启用插件 …（…）吗？」<br/>按钮：「取消」「启用」。启用后有任务模型无法计费时，提示「插件已启用」并列出需要处理价格的模型。 |
 | 「禁用插件？」 | 关闭单个插件的开关 | 正文：「禁用插件 …（…）？使用此插件的请求可能受到影响。」<br/>按钮：「取消」「禁用」。 |
-| 「插件仍在使用中」 | 禁用时插件仍被启用渠道或在途任务使用；删除没有同名内置插件的插件时同样检查 | 正文：「仍有 … 个启用渠道和 … 个在途任务使用此插件。」，下方列出这些渠道的编号和名称。<br/>「级联禁用渠道」：仅禁用且有启用渠道时显示。把使用该插件的启用渠道改为手动禁用，禁用原因记录为 `task plugin disabled`，再禁用插件。New API 渠道不禁用，只解除对该插件的绑定。仍有在途任务时无法完成禁用，请点击「强制操作」。<br/>「强制操作」：禁用时同样级联处理渠道，不等待在途任务，直接禁用；删除时直接删除。 |
+| 「插件仍在使用中」 | 禁用时插件仍被启用渠道或在途任务使用；删除没有同名内置插件的插件时同样检查 | 正文：「仍有 … 个启用渠道和 … 个在途任务使用此插件。」，下方列出这些渠道的编号和名称。<br/>「级联禁用渠道」：仅禁用且有启用渠道时显示。把使用该插件的启用渠道改为手动禁用，禁用原因记录为 `task plugin disabled`，再禁用插件。TokenHub 渠道不禁用，只解除对该插件的绑定。仍有在途任务时无法完成禁用，请点击「强制操作」。<br/>「强制操作」：禁用时同样级联处理渠道，不等待在途任务，直接禁用；删除时直接删除。 |
 | 「关闭插件任务和渠道？」 | 关闭「启用插件」 | 正文：「插件任务和渠道立即停止。未完成的任务会在超时后结束。请求处理照常进行。」，下方列出每个第三方插件「… (…): … 个渠道，… 个在途任务」。<br/>按钮：「取消」「禁用」。 |
 
 </div>
@@ -513,7 +513,7 @@
 
 | 来源 | 说明 |
 | --- | --- |
-| 内置插件 | 随 New API 提供，源码以 `//go:embed` 方式嵌入（`plugins/tasks/<key>/plugin.js`），启动时自动注册。不可删除，可以单独禁用。 |
+| 内置插件 | 随 TokenHub 提供，源码以 `//go:embed` 方式嵌入（`plugins/tasks/<key>/plugin.js`），启动时自动注册。不可删除，可以单独禁用。 |
 | 自定义插件 | 通过上传或插件市场安装、与内置插件 Key 相同的版本，替换该内置插件。 |
 | 第三方插件 | 通过上传或插件市场安装、与内置插件 Key 不同的插件，与来自哪个市场源无关。 |
 
@@ -521,7 +521,7 @@
 
 **内置任务插件：**
 
-New API 当前内置以下任务插件，随版本更新，以实际列表为准；另内置 6 个请求处理插件，见<a href="request-processing.md#内置请求处理插件" target="_blank" rel="noopener noreferrer">请求处理</a>。
+TokenHub 当前内置以下任务插件，随版本更新，以实际列表为准；另内置 6 个请求处理插件，见<a href="request-processing.md#内置请求处理插件" target="_blank" rel="noopener noreferrer">请求处理</a>。
 
 <div className="[&_table]:min-w-[36rem] [&_th]:whitespace-nowrap">
 
@@ -557,7 +557,7 @@ New API 当前内置以下任务插件，随版本更新，以实际列表为准
 - `key` 只能为小写字母、数字、`-`、`_` 且不超过 30，且不能与网关已有的路径段同名（如 `api`），否则提示 `plugin meta key … is a reserved path segment`（仅英文）。
 - `version` 需为语义化版本。
 - `models` 非空且大小写不敏感唯一。
-- `channelTypes` 为正整数、不重复，且不能为 `60`（New API）或 `61`（任务插件）。
+- `channelTypes` 为正整数、不重复，且不能为 `60`（TokenHub）或 `61`（任务插件）。
 - `allowedHosts` 为主机名（可带端口），不含 scheme、路径或凭据。
 - `fetchMode` 只能为 `per_task` 或 `batch`。
 - 旧字段（如 `channelType`、`submitPaths`、`actions`）已不再支持，出现时拒绝上传，需改用 `channelTypes`、`routes`。
@@ -611,7 +611,7 @@ New API 当前内置以下任务插件，随版本更新，以实际列表为准
 | 地址 | 默认的 Official、GitHub 两个地址 | 默认的 Community 地址 | 管理员添加的其他地址 |
 | 所在分组 | 「官方插件」 | 「社区插件」 | 「社区插件」 |
 | 「市场源」窗口中的标记 | 「官方」 | 「社区」 | 「第三方 — 风险自担」；窗口底部始终显示「第三方源风险」提示「第三方源由他人维护，安装前请先查看插件代码。」 |
-| 列表头 | 来源名称，如「New API Official Plugins」 | 「New API Community」，下方提示「社区插件由作者发布和维护，安装前建议先查看源码。」 | 来源名称和「第三方 — 风险自担」，下方提示同 Community |
+| 列表头 | 来源名称，如「TokenHub Official Plugins」 | 「TokenHub Community」，下方提示「社区插件由作者发布和维护，安装前建议先查看源码。」 | 来源名称和「第三方 — 风险自担」，下方提示同 Community |
 | 推荐分段 | 推荐插件多于 0 个且少于全部时，分为「推荐」「更多插件」两段 | 同官方来源 | 不分段 |
 | 卡片作者行 | 索引提供作者、仓库或安装数时显示 | 「@作者」、「仓库」链接和「近 30 天 … 次安装」 | 同官方来源 |
 
@@ -641,7 +641,7 @@ New API 当前内置以下任务插件，随版本更新，以实际列表为准
 
 ![插件管理-官方插件-请求处理页面](../../../../assets/guide/feature-guide/plugins-plugin-marketplace-request-processing.png)
 
-「官方插件」列出 New API 官方发布的插件。「请求处理」类型包括网关内置的 6 个请求处理插件，用法见侧边栏<a href="request-processing.md#内置请求处理插件" target="_blank" rel="noopener noreferrer">请求处理</a>页。
+「官方插件」列出 TokenHub 官方发布的插件。「请求处理」类型包括网关内置的 6 个请求处理插件，用法见侧边栏<a href="request-processing.md#内置请求处理插件" target="_blank" rel="noopener noreferrer">请求处理</a>页。
 
 **社区插件：**
 - 插件管理-社区插件-任务
@@ -656,7 +656,7 @@ New API 当前内置以下任务插件，随版本更新，以实际列表为准
 
 ![插件管理-社区插件-请求处理页面](../../../../assets/guide/feature-guide/plugins-plugin-marketplace-community-plugins-request-processing.png)
 
-「社区插件」列出由插件作者在 New API 官网（`www.newapi.ai`）发布和维护的插件。
+「社区插件」列出由插件作者在 TokenHub 官网（`www.newapi.ai`）发布和维护的插件。
 
 - 插件管理-社区插件-安装插件-插件详情
 
@@ -674,7 +674,7 @@ New API 当前内置以下任务插件，随版本更新，以实际列表为准
 
 ![插件管理-newapi.ai 插件市场页面](../../../../assets/guide/feature-guide/newapi-plugin-marketplace.png)
 
-New API 官网（`www.newapi.ai`）的「插件」页同时列出官方插件和社区插件。左侧按「来源」（推荐、全部、官方插件、社区插件）和「类型」（任务、渠道、请求处理）筛选，右上角可「搜索名称、模型、作者或插件码」。
+TokenHub 官网（`www.newapi.ai`）的「插件」页同时列出官方插件和社区插件。左侧按「来源」（推荐、全部、官方插件、社区插件）和「类型」（任务、渠道、请求处理）筛选，右上角可「搜索名称、模型、作者或插件码」。
 
 > [!NOTE]
 > **提示**
@@ -686,7 +686,7 @@ New API 官网（`www.newapi.ai`）的「插件」页同时列出官方插件和
 
 ![插件管理-newapi.ai 社区账号页面](../../../../assets/guide/feature-guide/newapi-publish-plugin.png)
 
-插件作者在 New API 官网「插件」页点击「发布插件」，关联 GitHub 后进入「社区账号」页，从自己的公开 GitHub 仓库的发布标签中发布插件。「提交插件」中填写「仓库路径」并点击「提交」。
+插件作者在 TokenHub 官网「插件」页点击「发布插件」，关联 GitHub 后进入「社区账号」页，从自己的公开 GitHub 仓库的发布标签中发布插件。「提交插件」中填写「仓库路径」并点击「提交」。
 
 **发布规则：**
 1. plugin.js 位于仓库根目录时填写 `owner/repo`；位于子目录时填写 `owner/repo/path`。
@@ -1140,7 +1140,7 @@ div]:border-t [&_[role=region]>div]:pt-3 [&_[role=region]>div]:pb-3 [&_[role=reg
 
 ## 相关文档
 
-- <a href="channel.md" target="_blank" rel="noopener noreferrer">渠道管理</a>：创建「任务插件」类型渠道、为 New API 渠道绑定插件扩展、插件渠道的登录与插件设置、配置分组与路由映射。
+- <a href="channel.md" target="_blank" rel="noopener noreferrer">渠道管理</a>：创建「任务插件」类型渠道、为 TokenHub 渠道绑定插件扩展、插件渠道的登录与插件设置、配置分组与路由映射。
 - <a href="request-processing.md" target="_blank" rel="noopener noreferrer">请求处理</a>：添加请求处理实例，设置适用范围与运行顺序。
 - <a href="../../../plugins/README.md" target="_blank" rel="noopener noreferrer">插件文档</a>：插件的开发、调试与官方插件仓库的发布规范。
 - <a href="../user/task-log.md" target="_blank" rel="noopener noreferrer">任务日志</a>：查看任务状态与后台处理。

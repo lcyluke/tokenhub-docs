@@ -325,7 +325,7 @@
 
 ### 内置请求处理插件
 
-New API 内置以下六个请求处理插件（随版本更新，以实际列表为准）。也可以在<a href="task-plugins.md" target="_blank" rel="noopener noreferrer">插件管理</a>中上传或从插件市场安装其他请求处理插件。
+TokenHub 内置以下六个请求处理插件（随版本更新，以实际列表为准）。也可以在<a href="task-plugins.md" target="_blank" rel="noopener noreferrer">插件管理</a>中上传或从插件市场安装其他请求处理插件。
 
 **插件说明：**
 

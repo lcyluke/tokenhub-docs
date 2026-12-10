@@ -252,7 +252,7 @@ curl "https://your-platform.com/v1beta/models/gemini-1.5-pro:generateContent?key
 | Codex 网页搜索 | `POST /v1/alpha/search` | Codex 独立网页搜索格式接口，目前仅允许支持该能力的 Sub2API、New API、Codex 和高级自定义渠道处理。 |
 | DeepSeek 搜索 | `POST /v1/tools/search` | DeepSeek 搜索接口，请求体原样转发、响应原样返回；固定按模型 `deepseek-search` 选择渠道并按次计费，不计 Token；目前仅允许 DeepSeek、New API、Sub2API 和高级自定义渠道处理。 |
 | DeepSeek 网页抓取 | `POST /v1/tools/fetch` | DeepSeek 网页抓取接口，固定按模型 `deepseek-fetch` 选择渠道并按次计费；转发方式和可用渠道同 DeepSeek 搜索。 |
-| Claude Messages | `POST /v1/messages` | Anthropic Claude Messages 兼容接口，要求提供 `model` 和消息内容，必要时由 New API 转换为上游协议；`/v1/messages/count_tokens` 当前未启用。 |
+| Claude Messages | `POST /v1/messages` | Anthropic Claude Messages 兼容接口，要求提供 `model` 和消息内容，必要时由 TokenHub 转换为上游协议；`/v1/messages/count_tokens` 当前未启用。 |
 | 实时对话 | `GET /v1/realtime`（WebSocket） | OpenAI Realtime 风格的双向实时通信接口，模型通常通过查询参数传入，API 密钥可通过 Bearer Token 或 WebSocket 子协议传递。 |
 | Gemini 原生模型调用 | `POST /v1beta/models/{model}:{action}` | Gemini 原生格式接口，支持模型操作路径，例如 `generateContent`、`streamGenerateContent` 和嵌入相关操作；`:countTokens` 当前不支持，返回 404。 |
 | Gemini 兼容模型调用 | `POST /v1/models/{model}:{action}` | 以 `/v1` 前缀承接 Gemini 风格的模型操作请求，由 Gemini Relay 负责解析和转换。 |

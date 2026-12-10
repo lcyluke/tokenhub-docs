@@ -1,11 +1,11 @@
 # DeepChat - Commercial-Friendly Full-Featured AI Agent Client
 
-> DeepChat guide — connect this open-source, commercial-friendly full-featured AI Agent client to New API and import DeepChat configuration with DeepLink in one click.
+> DeepChat guide — connect this open-source, commercial-friendly full-featured AI Agent client to TokenHub and import DeepChat configuration with DeepLink in one click.
 
 > [!NOTE]
 > **Chat Settings Options**
 >
-> In the New API console, go to System Settings -> Chat Settings and add the
+> In the TokenHub console, go to System Settings -> Chat Settings and add the
 > following shortcut option. It lets users fill DeepChat from the token
 > management page with one click:
 
@@ -23,11 +23,11 @@
 - GitHub Repository: [https://github.com/ThinkInAIXYZ/deepchat](https://github.com/ThinkInAIXYZ/deepchat)
 - Download Address: [https://deepchat.thinkinai.xyz/#/download](https://deepchat.thinkinai.xyz/#/download)
 
-## NewAPI Integration Method
+## TokenHub Integration Method
 
 ### Method 1: One-Click Import
 
-1. In the New API console sidebar, open **Token Management** and find the token you want to use
+1. In the TokenHub console sidebar, open **Token Management** and find the token you want to use
    <img src="../../assets/deepchat/1-Enter-API-key.png" alt="Open Token Management" width="240" />
 
 2. Select **DeepChat** from the token actions
@@ -39,18 +39,18 @@
 4. Confirm the configuration in DeepChat's Provider import preview
    ![Confirm DeepChat Configuration](../../assets/deepchat/4-deepchat-ok.png)
 
-5. Open the model list and select a New API model to start using it
+5. Open the model list and select a TokenHub model to start using it
    ![Open Model List](../../assets/deepchat/5-open-models.png)
 
 ### Method 2: Manual Import
 
-1. Copy the API Key and site address from the New API console
-   ![New API Manual Configuration Guide](../../assets/deepchat/7-new-api-manual-guidance.png)
+1. Copy the API Key and site address from the TokenHub console
+   ![TokenHub Manual Configuration Guide](../../assets/deepchat/7-new-api-manual-guidance.png)
 
-2. In DeepChat settings, add or edit the New API Provider, then fill in the API address and API Key
+2. In DeepChat settings, add or edit the TokenHub Provider, then fill in the API address and API Key
    ![DeepChat Manual Configuration Guide](../../assets/deepchat/6-deepchat-manual-guidance.png)
 
-3. Open the model list and select a New API model to start using it
+3. Open the model list and select a TokenHub model to start using it
    ![Open Model List](../../assets/deepchat/5-open-models.png)
 
 ## Related Links

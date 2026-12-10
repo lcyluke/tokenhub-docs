@@ -9,7 +9,7 @@
 > [!NOTE]
 > **Note**
 >
-> - Each instance is a New API process identified by `NODE_NAME`.
+> - Each instance is a TokenHub process identified by `NODE_NAME`.
 > - Only Master instances run scheduled background tasks. Worker instances continue to report instance information and leave system tasks for Master instances to claim.
 > - A system task represents a batch of background maintenance, checks, or polling. User-submitted image, music, and video tasks are tracked separately. For example, `Async Task Polling` represents one background pass that checks the status of application tasks.
 
@@ -52,9 +52,9 @@ The page has two panels, “Instances” and “System Tasks.”
 | Role | `master` or `worker`. | Set by `NODE_TYPE`. A value of `NODE_TYPE=slave` assigns the `worker` role. An unset value or any other value assigns the `master` role. | Hover to see “The master instance runs scheduled background tasks.” or “Worker instances do not run master-only background tasks.” |
 | Sync | Whether the node has loaded the latest settings and data. | Reported by each node. | Shows “Synced,” “Updating,” or “Update Failed.” Hover to see the status and errors for each sync item on the node. This column only indicates whether the node’s in-memory data is current. Request health is tracked separately. See [Sync Status](#sync-status). |
 | CPU | The instance’s CPU usage percentage. | The most recent CPU sample from the performance monitor. | Samples can lag behind current usage. With performance monitoring disabled, the column displays 0% regardless of actual usage. |
-| Memory | The instance’s memory usage percentage. | The most recent memory sample from the performance monitor. | In a container, the monitor uses the container’s memory limit when available and falls back to host memory usage otherwise. Both measurements cover more than the memory used by the individual New API process. |
+| Memory | The instance’s memory usage percentage. | The most recent memory sample from the performance monitor. | In a container, the monitor uses the container’s memory limit when available and falls back to host memory usage otherwise. Both measurements cover more than the memory used by the individual TokenHub process. |
 | Storage | Usage of the file system that contains the disk cache path. | If no disk cache path is configured, the monitor uses the file system that contains the system temporary directory. | Hover to see “Used,” “Available,” and “Total.” The figures cover only that file system. |
-| Version | The New API version running on this instance. | The build or runtime version of the instance process. | Use this field to identify version mismatches during multi-instance upgrades. |
+| Version | The TokenHub version running on this instance. | The build or runtime version of the instance process. | Use this field to identify version mismatches during multi-instance upgrades. |
 | Runtime Environment | A platform such as `linux/amd64`. | The Go runtime’s `GOOS/GOARCH` values. | Identifies the operating system and CPU architecture only. |
 | Start Time | When the current run of the instance began. | The instance process’s start time. | Updates when the instance restarts. |
 | Last Report | The time of the last successful write of the instance heartbeat. | Recorded automatically by the system. | The page shows a relative time. Hover to see the full timestamp. |
@@ -94,7 +94,7 @@ This section covers checking instances and sync status, removing offline instanc
 
 ![System Information page showing instance monitoring](../../../../assets/guide/feature-guide/system-information-instance-monitoring.png)
 
-Each New API process attempts to report its instance information immediately after startup and then reports every 30 seconds.
+Each TokenHub process attempts to report its instance information immediately after startup and then reports every 30 seconds.
 
 **Steps**
 
