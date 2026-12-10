@@ -9,6 +9,7 @@ TokenHub 基于开源项目 [New API](https://github.com/QuantumNous/new-api) �
 TokenHub is built on the open-source [New API](https://github.com/QuantumNous/new-api) project; this documentation applies to TokenHub as well.
 
 - 平台 / Platform: https://github.com/lcyluke/tokenhub
+- 在线文档 / Docs site: https://lcyluke.github.io/tokenhub-docs/
 - [中文文档](zh/) · [English](en/)
 
 ## 中文
