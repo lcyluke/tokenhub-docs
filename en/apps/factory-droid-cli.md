@@ -54,13 +54,24 @@ Official one-click installation command:
 
 Droid CLI requires modifying the configuration file to use third-party APIs.
 
-![windows-configure.webp](../../assets/factory_droid_cli/factory_cli_setup_windows.png)
-
 > [!NOTE]
-> **Modify Environment Variables**
+> **Edit the configuration file**
 >
-> ```powershell
-> iex (irm 'https://raw.githubusercontent.com/QuantumNous/new-api-docs/refs/heads/main/helper/factory-cli-setup.ps1')
+> Create or edit `config.json` in `%USERPROFILE%\.factory` with your own TokenHub address and API token; add more models to `custom_models` in the same format:
+>
+> ```json
+> {
+>   "custom_models": [
+>     {
+>       "model_display_name": "GPT-5 [TokenHub]",
+>       "model": "gpt-5",
+>       "base_url": "https://<your-tokenhub-domain>/v1",
+>       "api_key": "sk-xxx",
+>       "provider": "openai",
+>       "max_tokens": 128000
+>     }
+>   ]
+> }
 > ```
 
 #### 4. Start Using Droid CLI
@@ -143,13 +154,24 @@ For Linux, choose `~/.bashrc` or `~/.zshrc` as appropriate.
 Droid CLI requires modifying the configuration file to use third-party APIs.
 
 > [!NOTE]
-> **One-click Configuration File Modification**
+> **Edit the configuration file**
 >
-> ```bash
-> curl -fsSL https://raw.githubusercontent.com/QuantumNous/new-api-docs/refs/heads/main/helper/factory-cli-setup.sh | bash
+> Create or edit `config.json` in `~/.factory` with your own TokenHub address and API token; add more models to `custom_models` in the same format:
+>
+> ```json
+> {
+>   "custom_models": [
+>     {
+>       "model_display_name": "GPT-5 [TokenHub]",
+>       "model": "gpt-5",
+>       "base_url": "https://<your-tokenhub-domain>/v1",
+>       "api_key": "sk-xxx",
+>       "provider": "openai",
+>       "max_tokens": 128000
+>     }
+>   ]
+> }
 > ```
-
-![macos-img-03.webp](../../assets/factory_droid_cli/macos_configure.png)
 
 #### 3. Start Using Droid CLI
 

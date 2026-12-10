@@ -84,4 +84,4 @@ tier("standard", u("seconds") * 0.02)
 
 升级前阅读该版本更新日志的 Migration，重点核对字段更名、计费单位、分辨率档位、默认参数、模型 profile 和提供方覆盖。需要重新配置价格时，应先完成配置再开放流量。
 
-开发规范见 [API v1 参考](api-reference.md)，发布时的计费迁移说明要求见[发布规范](publishing.md)。
+开发规范见 [API v1 参考](api-reference.md)。

@@ -53,7 +53,7 @@
 
 提供商类型：TokenHub 支持的类型  
 API 密钥：于 TokenHub 获取  
-API 地址：TokenHub 站点地址（例如：`https://<your-newapi-domain>/v1`）
+API 地址：TokenHub 站点地址（例如：`https://<your-tokenhub-domain>/v1`）
 
 请使用您自己部署的 TokenHub，或确认服务方具备合法上游授权和合规义务的 TokenHub 服务。不要将来源不明的 API 地址或密钥接入生产环境。
 
@@ -71,10 +71,10 @@ API 地址：TokenHub 站点地址（例如：`https://<your-newapi-domain>/v1`�
 3. **添加新的提供商**
    - 点击"添加模型"
    - 选择 TokenHub
-   ![添加 TokenHub 提供商](../../assets/aionui/newapi_provider.png)
+   ![添加 TokenHub 提供商](../../assets/aionui/tokenhub_provider.png)
 
 4. **配置 API 信息**
-   - API 地址：填写您的 TokenHub 站点地址（格式：`https://<your-newapi-domain>/v1`）
+   - API 地址：填写您的 TokenHub 站点地址（格式：`https://<your-tokenhub-domain>/v1`）
    - API 密钥：粘贴从 TokenHub 控制台复制的 API Key
 
 5. **添加模型**

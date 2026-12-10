@@ -119,13 +119,29 @@ For optimal performance on Windows, please install and use Windows Subsystem for
 #### 4. Modify Configuration File
 
 > [!NOTE]
-> **One-Click Modification of Codex CLI Configuration File**
+> **Edit the Codex CLI configuration**
 >
-> ```powershell
-> iex (irm 'https://raw.githubusercontent.com/QuantumNous/new-api-docs/refs/heads/main/helper/codex-cli-setup.ps1')
+> Create or edit `config.toml` in `%USERPROFILE%\.codex` with your own TokenHub address:
+>
+> ```toml
+> model = "gpt-5-codex"
+> model_provider = "tokenhub"
+> model_reasoning_effort = "medium"
+> disable_response_storage = true
+>
+> [model_providers.tokenhub]
+> name = "TokenHub"
+> base_url = "https://<your-tokenhub-domain>/v1"
+> wire_api = "responses"
 > ```
-
-![windows-configure](../../assets/codex/windows_configure.png)
+>
+> Then create `auth.json` in the same directory with your API token:
+>
+> ```json
+> {
+>   "OPENAI_API_KEY": "sk-xxx"
+> }
+> ```
 
 #### 5. Start Using Codex CLI
 
@@ -275,13 +291,29 @@ Official Website: https://brew.sh
 #### 4. Modify Configuration File
 
 > [!NOTE]
-> **One-Click Modification of Codex CLI Configuration File**
+> **Edit the Codex CLI configuration**
 >
-> ```bash
-> curl -fsSL https://raw.githubusercontent.com/QuantumNous/new-api-docs/refs/heads/main/helper/codex-cli-setup.sh | bash
+> Create or edit `config.toml` in `~/.codex` with your own TokenHub address:
+>
+> ```toml
+> model = "gpt-5-codex"
+> model_provider = "tokenhub"
+> model_reasoning_effort = "medium"
+> disable_response_storage = true
+>
+> [model_providers.tokenhub]
+> name = "TokenHub"
+> base_url = "https://<your-tokenhub-domain>/v1"
+> wire_api = "responses"
 > ```
-
-![macos-configure](../../assets/codex/macos_configure.png)
+>
+> Then create `auth.json` in the same directory with your API token:
+>
+> ```json
+> {
+>   "OPENAI_API_KEY": "sk-xxx"
+> }
+> ```
 
 #### 5. Start Using Codex CLI
 
@@ -418,13 +450,29 @@ Codex CLI requires a Node.js environment to run.
 #### 3. Modify Configuration File
 
 > [!NOTE]
-> **One-Click Modification of Codex CLI Configuration File**
+> **Edit the Codex CLI configuration**
 >
-> ```bash
-> curl -fsSL https://raw.githubusercontent.com/QuantumNous/new-api-docs/refs/heads/main/helper/codex-cli-setup.sh | bash
+> Create or edit `config.toml` in `~/.codex` with your own TokenHub address:
+>
+> ```toml
+> model = "gpt-5-codex"
+> model_provider = "tokenhub"
+> model_reasoning_effort = "medium"
+> disable_response_storage = true
+>
+> [model_providers.tokenhub]
+> name = "TokenHub"
+> base_url = "https://<your-tokenhub-domain>/v1"
+> wire_api = "responses"
 > ```
-
-![macos-configure](../../assets/codex/macos_configure.png)
+>
+> Then create `auth.json` in the same directory with your API token:
+>
+> ```json
+> {
+>   "OPENAI_API_KEY": "sk-xxx"
+> }
+> ```
 
 #### 4. Start Using Codex CLI
 

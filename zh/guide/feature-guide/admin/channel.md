@@ -28,7 +28,7 @@
 
 - [创建与编辑渠道](#创建与编辑渠道)
 - [独立插件渠道](#独立插件渠道)
-- [网关渠道：New API 与 Sub2API](#网关渠道new-api-与-sub2api)
+- [网关渠道：TokenHub 与 Sub2API](#网关渠道tokenhub-与-sub2api)
 - [高级自定义渠道](#高级自定义渠道)
 - [测试连接](#测试连接)
 - [查询余额与运行状态](#查询余额与运行状态)
@@ -113,7 +113,7 @@
 | --- | --- | --- |
 | 内置渠道 | 由类型选择固定适配器，例如 OpenAI、Anthropic、Vertex、AWS、Gemini、Codex、vLLM 和 SGLang；卡片上显示类型编号（如「#1」）。 | 凭证格式、地址、额外字段和可用操作由类型决定；不能把所有内置类型都按普通 API Key 处理，见[类型专属配置](#类型专属配置)。 |
 | 插件渠道 | 选择已安装且允许绑定的插件；卡片显示插件标识和「… 个模型」。 | 插件可能预填模型和 Base URL；只有任务部分的插件是任务转发渠道，包含渠道部分的插件（提供商插件）可以像高级自定义渠道一样转发普通 API 请求；只有请求处理部分的插件不在列表中；需要「绑定任务插件」权限，见[独立插件渠道](#独立插件渠道)。 |
-| 网关渠道 | New API（#60）与 Sub2API（#59）。 | 填写网关 Base URL 和凭证，从网关获取模型；New API 仍可绑定支持 New API 上游的插件扩展，但不会变成插件渠道，见[网关渠道：New API 与 Sub2API](#网关渠道new-api-与-sub2api)。 |
+| 网关渠道 | TokenHub（#60）与 Sub2API（#59）。 | 填写网关 Base URL 和凭证，从网关获取模型；TokenHub 仍可绑定支持 TokenHub 上游的插件扩展，但不会变成插件渠道，见[网关渠道：TokenHub 与 Sub2API](#网关渠道tokenhub-与-sub2api)。 |
 | 自定义渠道 | 自定义（#8，显示「已弃用」）与高级自定义（#58，显示「灵活接入」）。 | 自定义是旧版完整 URL 接入；新配置优先使用高级自定义，按入口路径配置上游、鉴权和转换器，见[高级自定义渠道](#高级自定义渠道)。 |
 
 </div>
@@ -128,7 +128,7 @@
 **四种创建方式的选择建议：**
 - **标准供应商或协议**：选择内置渠道，使用该类型专属凭证和默认地址提示。
 - **已安装插件**：选择「插件」，确认插件的模型、上游类型和默认地址，再配置插件所需凭证。
-- **New API/Sub2API 上游网关**：选择「网关」；不要用自定义（#8）代替网关适配器。
+- **TokenHub/Sub2API 上游网关**：选择「网关」；不要用自定义（#8）代替网关适配器。
 - **多入口、多协议或多供应商**：选择高级自定义；必须先设计入口路径、上游路径、鉴权和转换器。
 
 **快捷选项：**
@@ -334,15 +334,15 @@
 > - 登录窗口标题为「登录 …」或「重新登录 …」，步骤由插件决定：跳转登录页、粘贴回调地址、输入设备码或填写表单。
 > - 登录成功显示「已登录」；失败显示「登录失败」和「重试」，设备码过期显示「验证码已过期」和「重新开始」。
 
-### 网关渠道：New API 与 Sub2API
+### 网关渠道：TokenHub 与 Sub2API
 
-- 渠道管理-New API 网关渠道
+- 渠道管理-TokenHub 网关渠道
 
-![渠道管理-New API 网关渠道页面](../../../../assets/guide/feature-guide/create-channel-newapi-gateway-channel.png)
+![渠道管理-TokenHub 网关渠道页面](../../../../assets/guide/feature-guide/create-channel-tokenhub-gateway-channel.png)
 
-New API 和 Sub2API 都通过网关 Base URL 拼接请求路径，普通配置不会自动补 `/v1`，因此 Base URL 不应以 `/v1` 结尾。两者可提供 OpenAI、Responses、Claude、Gemini 等网关能力；具体支持范围以网关实际部署为准。
+TokenHub 和 Sub2API 都通过网关 Base URL 拼接请求路径，普通配置不会自动补 `/v1`，因此 Base URL 不应以 `/v1` 结尾。两者可提供 OpenAI、Responses、Claude、Gemini 等网关能力；具体支持范围以网关实际部署为准。
 
-New API 还可以在「上游任务插件」中绑定支持 New API 上游的任务插件扩展，说明为「此渠道将提供所选每个插件的模型。上游 New API 网关必须安装相同的插件。」扩展仍属于 New API 网关渠道（#60），不可把它和[独立插件渠道](#独立插件渠道)混淆。
+TokenHub 还可以在「上游任务插件」中绑定支持 TokenHub 上游的任务插件扩展，说明为「此渠道将提供所选每个插件的模型。上游 TokenHub 网关必须安装相同的插件。」扩展仍属于 TokenHub 网关渠道（#60），不可把它和[独立插件渠道](#独立插件渠道)混淆。
 
 > [!NOTE]
 > **提示**
@@ -950,7 +950,7 @@ div]:border-t [&_[role=region]>div]:pt-3 [&_[role=region]>div]:pb-3 [&_[role=reg
 | 「无权进行此操作，权限不足」（英文 Unauthorized, insufficient privileges） | 修改了凭证、类型、Base URL、代理、请求头覆盖或参数覆盖等敏感项，账户没有「编辑敏感渠道设置」权限。 | 请 Root 授予权限或代为修改。 |
 | 「部署地区不能为空」「部署地区必须包含 default 字段」 | Vertex AI 的「部署区域」为空，或 JSON 中缺少 `default`。 | 填写区域；使用 JSON 时加入 `default`。 |
 | 「渠道额外设置格式错误：…」 | 渠道额外设置不是合法的 JSON。 | 修正后重新保存。 |
-| `Codex key must be a valid JSON object`、`New API channel base URL cannot be empty` 等（仅英文） | 类型专属凭证或 Base URL 不符合要求，如 Codex 凭证不是含 `access_token`、`account_id` 的 JSON，TokenHub、vLLM、SGLang 渠道未填写 Base URL。 | 按提示修正对应字段。 |
+| `Codex key must be a valid JSON object`、`TokenHub channel base URL cannot be empty` 等（仅英文） | 类型专属凭证或 Base URL 不符合要求，如 Codex 凭证不是含 `access_token`、`account_id` 的 JSON，TokenHub、vLLM、SGLang 渠道未填写 Base URL。 | 按提示修正对应字段。 |
 
 </details>
 

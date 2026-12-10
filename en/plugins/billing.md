@@ -84,4 +84,4 @@ Count actual images, not entries containing only text, prompts, or empty payload
 
 Before upgrading, read the Migration section of the version's update log, focusing on checking field renaming, billing units, resolution tiers, default parameters, model profiles, and provider overrides. When reconfiguring prices is necessary, complete the configuration before opening traffic.
 
-For development specifications, see [API v1 Reference](api-reference.md); for billing migration requirements during publishing, see [Publishing Specifications](publishing.md).
+For development specifications, see [API v1 Reference](api-reference.md).

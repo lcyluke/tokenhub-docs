@@ -52,7 +52,7 @@ Edit the `.env` file and modify the configuration as needed. The following are c
 
 ```bash
 PORT=3000
-# SQL_DSN=postgresql://newapi:password@localhost:5432/tokenhub  # Recommended: PostgreSQL; uncomment and modify
+# SQL_DSN=postgresql://tokenhub:password@localhost:5432/tokenhub  # Recommended: PostgreSQL; uncomment and modify
 # REDIS_CONN_STRING=redis://localhost:6379         # If using Redis, uncomment and modify
 ```
 
@@ -749,5 +749,4 @@ tokenhub/                                 # Project root directory
 > If you encounter problems during development, you can:
 >
 > 1.  Check [GitHub Issues](https://github.com/lcyluke/tokenhub/issues)
-> 2.  Join the [QQ communication group](../../support/community-interaction.md)
 > 3.  Submit issues via the [Problem Feedback](../../support/feedback-issues.md) page

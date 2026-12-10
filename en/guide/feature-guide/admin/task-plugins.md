@@ -223,7 +223,7 @@ The following items appear inside a tab, below the tabs, or at the bottom of the
 | Source code download | After the dialog opens | The browser downloads the source code for the selected version from the marketplace source and displays “Fetching plugin source code…” during the download.<br/>Messages: “Unable to download the plugin code. Try again later.” “The plugin source code exceeds the 8 MiB limit.” “The plugin URL provided by this source is invalid.” |
 | Official source notice | The source is official | “Plugins can access channel credentials. Review the source code and diff before installation.” |
 | File verification | — | The browser computes the source code hash and compares it with the hash in the index. When a hash is available, expand “Integrity Hash” to view and copy it. See [File Verification Status](#file-verification-status). |
-| Installation statistics notice | The source is Community | “Installation sends the plugin identifier, version number, and a random identifier for this gateway to newapi.ai to count installations.” After successful installation, the server sends the data in the background. If newapi.ai does not respond, the server tries `www.newapi.pro`. A delivery failure does not affect installation. The server sends these statistics only for the Community source. |
+| Installation statistics notice | The source is Community | “Installation sends the plugin identifier, version number, and a random identifier for this gateway to the official plugin marketplace to count installations.” After successful installation, the server sends the data in the background. If the primary site does not respond, the server tries the backup site. A delivery failure does not affect installation. The server sends these statistics only for the Community source. |
 | The source does not list the installed version | The installed version is absent from the source | “Version v… is currently installed, but this source does not list it. Installation will replace it with v….” |
 | “Cancel” and “Install and Enable” | — | “Install and Enable” is disabled until the source code is available, while a download is in progress, after a download failure, or if the hashes differ. During installation, it shows “Installing…”. On success, the dialog shows “Installed … v…” and closes. If the plugin was already installed, the newly installed version becomes active automatically. The version notes are populated with the source name and version number, for example, “Official v1.4.2”. |
 
@@ -260,7 +260,7 @@ The following items appear inside a tab, below the tabs, or at the bottom of the
 
 **Configuration fields**
 
-The table covers the plugin-specific fields that appear after you select a plugin. For the remaining fields, see <a href="channel.md#standalone-plugin-channels" target="_blank" rel="noopener noreferrer">Channel Management</a>. You can also bind a plugin to a New API channel as an extension. See <a href="channel.md#gateway-channels-new-api-and-sub2api" target="_blank" rel="noopener noreferrer">Gateway Channels</a>.
+The table covers the plugin-specific fields that appear after you select a plugin. For the remaining fields, see <a href="channel.md#standalone-plugin-channels" target="_blank" rel="noopener noreferrer">Channel Management</a>. You can also bind a plugin to a TokenHub channel as an extension. See <a href="channel.md#gateway-channels-tokenhub-and-sub2api" target="_blank" rel="noopener noreferrer">Gateway Channels</a>.
 
 <div className="[&_table]:min-w-[36rem] [&_td:first-child]:whitespace-nowrap [&_th]:whitespace-nowrap">
 
@@ -514,7 +514,7 @@ Each source has its own card. The table lists the fields in the order they appea
 | Field | Definition | Requirements and Restrictions | Default |
 | --- | --- | --- | --- |
 | Source Name | The source’s display name. | Required. “Save” is unavailable if the field is empty. | The three default sources are Official, GitHub, and Community. |
-| Source URL | The URL of the source’s `index.json`. | Required. Must be an absolute HTTP(S) URL. Otherwise, saving displays `marketplace source index_url must be an absolute http(s) URL` (English only). The card’s upper-right corner shows “Official,” “Community,” or “Third-Party — Use at Your Own Risk,” depending on the URL. See [Official and Community Plugins](#official-and-community-plugins). | Official `https://www.newapi.ai/api/v1/plugins/index.json`<br/>GitHub `https://raw.githubusercontent.com/QuantumNous/new-api-plugins/main/index.json`<br/>Community `https://www.newapi.ai/api/v1/community/index.json` |
+| Source URL | The URL of the source’s `index.json`. | Required. Must be an absolute HTTP(S) URL. Otherwise, saving displays `marketplace source index_url must be an absolute http(s) URL` (English only). The card’s upper-right corner shows “Official,” “Community,” or “Third-Party — Use at Your Own Risk,” depending on the URL. See [Official and Community Plugins](#official-and-community-plugins). | Official: the official plugin marketplace<br/>GitHub: the official plugin index on GitHub<br/>Community: the marketplace's Community source |
 
 </div>
 
@@ -644,7 +644,7 @@ The **Plugin Marketplace** has two groups, “Official Plugins” and “Communi
 | Item | Official sources | Community source | Sources at other addresses (third-party) |
 | --- | --- | --- | --- |
 | Installation dialog | The bottom of the dialog displays “Plugins can access channel credentials. Review the source code and diffs before installing.” | Displays “What this plugin can access” and omits the notice shown for official sources | Same as for the Community source |
-| Installation statistics | Not sent | Sent to newapi.ai | Not sent |
+| Installation statistics | Not sent | Sent to the official plugin marketplace | Not sent |
 | Plugin identifier (Key) | No additional requirements. A plugin with the same Key as a built-in plugin replaces it as a custom version. | The Key must differ from any built-in plugin’s Key and start with the author’s GitHub username followed by an underscore, as in `alice_foo`. Otherwise, installation is rejected. See [FAQ](#frequently-asked-questions). | Same as for the Community source |
 | Delisting notice | — | When an installed version is delisted, the plugin using it displays “This version has been delisted from Community Plugins” under “Installed.” If a reason is available, it also displays “Reason: …”. This check runs only when the source list includes the Community address. | — |
 
@@ -654,7 +654,7 @@ The **Plugin Marketplace** has two groups, “Official Plugins” and “Communi
 > **Note**
 >
 > - If no official sources are configured and other sources are available, the “Plugin Marketplace” opens to “Community Plugins” by default.
-> - After the Community source is removed, plugin codes are looked up only in the official index. If there are no third-party sources, the “Community Plugins” group displays “No marketplace sources have been configured” and “Add this address in ‘Manage Sources’:” followed by `https://www.newapi.ai/api/v1/community/index.json`.
+> - After the Community source is removed, plugin codes are looked up only in the official index. If there are no third-party sources, the “Community Plugins” group displays “No marketplace sources have been configured” and “Add this address in ‘Manage Sources’:” followed by the Community source URL.
 
 **Official Plugins**
 
@@ -678,7 +678,7 @@ The **Plugin Marketplace** has two groups, “Official Plugins” and “Communi
 
 ![Plugin Management – Community Plugins – Request Processing page](../../../../assets/guide/feature-guide/plugins-plugin-marketplace-community-plugins-request-processing.png)
 
-“Community Plugins” lists plugins that their authors publish and maintain on the official TokenHub website (`www.newapi.ai`).
+“Community Plugins” lists plugins that their authors publish and maintain on the official plugin marketplace.
 
 - Plugin Management → Community Plugins → Install Plugin → Plugin Details
 
@@ -691,39 +691,6 @@ The **Plugin Marketplace** has two groups, “Official Plugins” and “Communi
 - Plugin Management → Community Plugins → Install Plugin → Changelog
 
 ![Plugin Management – Community Plugins – Install Plugin – Changelog page](../../../../assets/guide/feature-guide/plugins-plugin-marketplace-community-plugins-install-changelog.png)
-
-- Plugin Management → newapi.ai Plugin Marketplace
-
-![Plugin Management – newapi.ai Plugin Marketplace page](../../../../assets/guide/feature-guide/newapi-plugin-marketplace.png)
-
-The “Plugins” page on the official TokenHub website (`www.newapi.ai`) lists both official and community plugins. Use the filters on the left to narrow the list by “Source” (Recommended, All, Official Plugins, Community Plugins) and “Type” (Tasks, Channels, Request Processing). In the upper-right corner, use “Search by name, model, author, or plugin code.”
-
-> [!NOTE]
-> **Note**
->
-> Each plugin on the website has an eight-digit plugin code. Enter it in the “Plugin Code” field in the upper-right corner of this page’s “Plugin Marketplace” tab to find and install the plugin. See [Install from the Plugin Marketplace](#install-from-the-plugin-marketplace).
-
-**Publishing a Community Plugin**
-
-- Plugin Management → newapi.ai Community Account
-
-![Plugin Management – newapi.ai Community Account page](../../../../assets/guide/feature-guide/newapi-publish-plugin.png)
-
-On the “Plugins” page of the official TokenHub website, click “Publish Plugin” and link your GitHub account. The “Community Account” page opens, where you can publish a plugin from a release tag in your public GitHub repository. Under “Submit Plugin,” enter the “Repository Path” and click “Submit.”
-
-**Publishing rules**
-
-1. Enter `owner/repo` if plugin.js is at the root of the repository, or `owner/repo/path` if it is in a subdirectory.
-2. Create one tag per version using `v1.2.0` or `1.2.0`. For plugins in subdirectories, use `path/v1.2.0` or `path/1.2.0`. The version in the plugin metadata must match the tag version.
-3. The plugin’s `meta.key` must consist of the lowercase GitHub username, an underscore, and a name, as in `raymondxox_myplugin`.
-4. Each tagged version must include README.md and CHANGELOG.md alongside plugin.js. In README.md, explain how to configure the channel, which models and endpoints the plugin supports, and how billing works. Include a sample request. In CHANGELOG.md, describe what changed in that version using the required format. See the links on the page for instructions on writing both files.
-5. A tag cannot be published if either file is missing or incorrectly formatted. The plugin page lists what to fix.
-
-> [!NOTE]
-> **Note**
->
-> - The “Build with an AI Agent” section provides instructions. Click “Copy for Agent,” give the instructions to an agent such as Claude Code, Codex, or Cursor, and append a description of the plugin you want to build. The agent uses the `newapi-plugin-dev` skill to write plugin.js, README.md, and CHANGELOG.md according to the rules above. Confirm the result before publishing. Submitted plugins appear under “My Plugins.”
-> - Once the plugin is published, gateway administrators can browse for it under “Community Plugins” or use its plugin code to find and install it. Installation applies the same plugin identifier rule as rule 3. See [Official and Community Plugins](#official-and-community-plugins). For instructions on developing a plugin, see the <a href="../../../plugins/README.md" target="_blank" rel="noopener noreferrer">plugin documentation</a>.
 
 ### Version, Enablement, and Conflict Rules
 
@@ -818,7 +785,7 @@ When a plugin is disabled or the global toggle is turned off, in-flight tasks co
 | Tasks, Channels, Request Processing | To the right of the groups | Switches between plugin types. Each number shows how many plugins of that type are available from the current source. The selection is shared with “Installed.” |
 | Plugin Code, Find | Right side below the tab bar | Enter eight digits and click “Find” or press Enter. The search checks the official index first, then community plugins. If a match is found, “Search results for plugin code …” appears above the list with an “Official” or “Community” badge and an installable plugin card. If there is no match, the message reads “No plugin found for this code.” If the lookup is temporarily unavailable, the message reads “This plugin code cannot be looked up right now. Please try again later.” This control is hidden if neither an official source nor the Community source is configured. |
 | Clear | Search results area | Collapses the search results. |
-| Download Site | Upper-right corner of the source list | Lists the sources in the current group. For sources hosted on `www.newapi.ai`, choose “Primary Site (`www.newapi.ai`)” or “Backup Site (`www.newapi.pro`).” This changes only the download address. The saved source address and integrity checks stay the same. The site preference is saved in the current browser, while the source selection is not saved. |
+| Download Site | Upper-right corner of the source list | Lists the sources in the current group. For sources on the official plugin marketplace, choose “Primary Site” or “Backup Site.” This changes only the download address. The saved source address and integrity checks stay the same. The site preference is saved in the current browser, while the source selection is not saved. |
 | Manage Sources | Bottom of the Download Site menu | Opens the “Marketplace Sources” dialog. See [Manage Marketplace Sources](#manage-marketplace-sources). |
 | Refresh | To the right of Download Site | Downloads the current source’s index again. |
 
@@ -976,7 +943,7 @@ These changes are stored as system settings. They take effect immediately on the
 **Installation and sources**
 
 - **Uploading and installing plugins are administrator-level trust decisions.** Plugins can read channel credentials and construct upstream requests. Plugins from community and third-party sources are published by others. Review the source code before installing. See [Upload a Plugin](#upload-a-plugin) and [Official and Community Plugins](#official-and-community-plugins).
-- **The Community source reports installation statistics.** When you install from the Community source, the server sends the plugin identifier, version number, and a randomly generated ID for this gateway to newapi.ai. See [Official and Community Plugins](#official-and-community-plugins).
+- **The Community source reports installation statistics.** When you install from the Community source, the server sends the plugin identifier, version number, and a randomly generated ID for this gateway to the official plugin marketplace. See [Official and Community Plugins](#official-and-community-plugins).
 
 **Enabling, disabling, and deleting plugins**
 

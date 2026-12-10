@@ -7,8 +7,8 @@
 >
 > 当前仓库将 API v1 标记为尚未正式发布的契约。新增能力仍可能沿用 `apiVersion:
 > 1`，旧宿主会拒绝不认识的字段。以下为中文参考，完整签名与校验结构以
-> [v1.d.ts](https://github.com/QuantumNous/new-api-plugins/blob/main/docs/plugin-api/v1.d.ts)、[v1.schema.json](https://github.com/QuantumNous/new-api-plugins/blob/main/docs/plugin-api/v1.schema.json)
-> 和[原始规范](https://github.com/QuantumNous/new-api-plugins/blob/main/docs/plugin-api/v1.md)为准。
+> v1.d.ts、v1.schema.json
+> 和原始规范为准。
 
 ## Manifest：`meta`
 
@@ -27,7 +27,7 @@
 | `sortPriority`                  | integer              | 展示排序，值越大越靠前；不影响路由优先级                            |
 | `baseUrl`                       | string               | 类型 61 渠道可使用的默认上游地址                                    |
 | `allowedHosts`                  | string[]             | 渠道主机之外允许访问的额外主机，可带端口                            |
-| `upstreams` | `("vendor" \| "new_api")[]` | 可选上游类型；默认支持厂商，声明 `new_api` 才能绑定类型 60 New API 渠道 |
+| `upstreams` | `("vendor" \| "new_api")[]` | 可选上游类型；默认支持厂商，声明 `new_api` 才能绑定类型 60 TokenHub 渠道 |
 | `auth`                          | string / object      | `none`、`api_key`、`vertex_oauth` 或规范定义的认证对象              |
 | `channelTypes`                  | number[]             | 可适配的旧渠道类型；第三方插件通常使用类型 61 的 key 绑定           |
 | `scope` | 对象 | 请求处理插件申请处理的模型和渠道类型 |
@@ -123,7 +123,7 @@ description: {
 
 ### 上游类型与网关互联
 
-`meta.upstreams` 可填写 `vendor` 和 `new_api`，每个值只能出现一次。插件默认支持 `vendor`。声明 `new_api` 后，可使用安装了本插件的 New API 网关作为上游。类型 60 的渠道通过 `setting.task_plugin_key` 或 `setting.task_extend_plugin_keys` 绑定插件。60 和 61 是保留类型。多个插件可在 `channelTypes` 中声明同一旧渠道类型。
+`meta.upstreams` 可填写 `vendor` 和 `new_api`，每个值只能出现一次。插件默认支持 `vendor`。声明 `new_api` 后，可使用安装了本插件的 TokenHub 网关作为上游。类型 60 的渠道通过 `setting.task_plugin_key` 或 `setting.task_extend_plugin_keys` 绑定插件。60 和 61 是保留类型。多个插件可在 `channelTypes` 中声明同一旧渠道类型。
 
 宿主在 `DriverContext`、`TaskQueryContext`、`BatchQueryContext` 和 `buildContentRequest` 上下文中提供 `ctx.upstream`，值为 `{ kind: "vendor" }` 或 `{ kind: "new_api" }`；字段缺失时按 `vendor` 处理。对于 `new_api`，驱动使用插件自己的原生路由，例如 `/doubao/api/v3/...`、`/ali/api/v1/...`，不能直接照搬厂商路径。已有路径与原生路由相同或只使用宿主协议时，无需添加前缀。
 
@@ -190,7 +190,7 @@ routes: [
 
 内置插件和上传的插件都可使用声明的路径，网关还会在 `/{key}` 下提供同一路由。例如，key 为 `demo-task` 的插件声明 `POST /v1/systemone` 后，可通过 `/v1/systemone` 和 `/demo-task/v1/systemone` 调用。若路径首段已经是 key 或 key 的真前缀，例如 `alibaba` 的 `/ali/...`，则使用该地址，不再增加一份。
 
-同一 HTTP 方法的宿主路由及其尾斜线重定向优先响应。顶层路径的首段属于其他插件的 key 或内置插件的自有前缀时，网关也会跳过该顶层路径。带 `/{key}` 的地址仍可用，插件列表（`GET /api/plugin/task`）和详情通过 `skipped_routes` 列出被跳过的声明，例如 `GET /v1/models`。宿主 Video 查询和 Gemini `predictLongRunning` 路由会按特定规则先交给插件，详见[Manifest 说明](https://github.com/QuantumNous/new-api-plugins/blob/main/docs/plugin-api/v1.md#manifest)。
+同一 HTTP 方法的宿主路由及其尾斜线重定向优先响应。顶层路径的首段属于其他插件的 key 或内置插件的自有前缀时，网关也会跳过该顶层路径。带 `/{key}` 的地址仍可用，插件列表（`GET /api/plugin/task`）和详情通过 `skipped_routes` 列出被跳过的声明，例如 `GET /v1/models`。宿主 Video 查询和 Gemini `predictLongRunning` 路由会按特定规则先交给插件，详见Manifest 说明。
 
 与 `/v1/tasks`、`/assets` 或控制台保留路径相交的路由会编译失败。插件 key 也应避开 `api`、`v1`、`v1beta`、`mj`、`pg`、`dashboard` 等宿主路由前缀，以及内置插件的自有前缀。冲突的 key 会在编译或注册路由时被拒绝。
 
@@ -280,4 +280,4 @@ Root 管理接口位于 `/api/plugin/task`，包括上传、版本激活、状�
 
 运行时以完整 generation 原子发布。请求固定使用一个 generation，后台轮询可能使用更新后的插件。多节点排查应比较数据库 override revision，不能直接比较各节点自增的 generation 编号。
 
-调试步骤见[开发指南](development.md)，发布检查见[发布规范](publishing.md)。
+调试步骤见[开发指南](development.md)。

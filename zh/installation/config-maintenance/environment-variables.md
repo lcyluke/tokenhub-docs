@@ -54,7 +54,7 @@
 | --------------------------- | ---------------------------- | -------- | ------------------------------------------- |
 | `SESSION_SECRET`            | 会话密钥(多机部署必须)       | -        | `SESSION_SECRET=your_session_secret`        |
 | `CRYPTO_SECRET`             | 缓存键 HMAC 密钥；共享 Redis 的节点必须使用相同有效值 | 默认跟随 `SESSION_SECRET` | `CRYPTO_SECRET=your_crypto_secret` |
-| `FRONTEND_BASE_URL`         | 前端基础URL（从节点使用，将未匹配路由重定向到此地址） | -        | `FRONTEND_BASE_URL=https://<your-newapi-domain>` |
+| `FRONTEND_BASE_URL`         | 前端基础URL（从节点使用，将未匹配路由重定向到此地址） | -        | `FRONTEND_BASE_URL=https://<your-tokenhub-domain>` |
 | `NODE_TYPE`                 | 节点类型                     | `master` | `NODE_TYPE=slave`                           |
 | `TLS_INSECURE_SKIP_VERIFY`  | 全局跳过TLS证书验证         | `false`  | `TLS_INSECURE_SKIP_VERIFY=true`             |
 | `TRUSTED_REDIRECT_DOMAINS`  | 受信任的重定向域名列表(逗号分隔) | -    | `TRUSTED_REDIRECT_DOMAINS=example.com,api.example.com` |
@@ -260,7 +260,7 @@
 
 ```bash
 # 数据库配置 - 使用远程数据库
-SQL_DSN=postgresql://newapi:password@db-server:5432/oneapi
+SQL_DSN=postgresql://tokenhub:password@db-server:5432/tokenhub
 
 # 安全配置
 SESSION_SECRET=your_unique_session_secret
@@ -274,7 +274,7 @@ REDIS_CONN_STRING=redis://default:password@redis-server:6379
 
 ```bash
 # 数据库配置 - 使用相同的远程数据库
-SQL_DSN=postgresql://newapi:password@db-server:5432/oneapi
+SQL_DSN=postgresql://tokenhub:password@db-server:5432/tokenhub
 
 # 安全配置 - SESSION_SECRET 与主节点相同；共享 Redis 时 CRYPTO_SECRET 也相同
 SESSION_SECRET=your_unique_session_secret
@@ -287,7 +287,7 @@ REDIS_CONN_STRING=redis://default:password@redis-slave-node:6379
 NODE_TYPE=slave
 
 # 可选：前端基础URL
-# FRONTEND_BASE_URL=https://<your-newapi-domain>
+# FRONTEND_BASE_URL=https://<your-tokenhub-domain>
 
 # 可选：同步频率
 SYNC_FREQUENCY=60
@@ -308,7 +308,7 @@ services:
     image: ghcr.io/lcyluke/tokenhub:latest
     environment:
       - TZ=Asia/Shanghai
-      - SQL_DSN=postgresql://newapi:123456@postgres:5432/oneapi
+      - SQL_DSN=postgresql://tokenhub:123456@postgres:5432/tokenhub
       - REDIS_CONN_STRING=redis://default:redispw@redis:6379
       - SESSION_SECRET=your_unique_session_secret
       - CRYPTO_SECRET=your_unique_crypto_secret

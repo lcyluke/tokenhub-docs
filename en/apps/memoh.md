@@ -60,7 +60,7 @@ Once created, click the copy button to copy the generated API Key.
 
 Log in to the Memoh Web dashboard, go to the provider management page, and click TokenHub.
 
-![switch-to-newapi-provider](../../assets/memoh/switch_to_newapi_provider.png)
+![switch-to-tokenhub-provider](../../assets/memoh/switch_to_tokenhub_provider.png)
 
 Fill in the following information on the configuration page:
 

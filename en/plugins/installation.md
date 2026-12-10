@@ -23,37 +23,11 @@ Regular API keys are used for model calls and cannot be used to install plugins.
 
 The gateway checks the source hash against the marketplace index, recompiles the plugin and validates its metadata. When enabling a version, it checks for conflicts with active plugins and names the other plugin in the error.
 
-## Copy Official Installation URL from Documentation Site
-
-1. Open the [documentation site plugin marketplace](README.md).
-2. Click "Copy Installation URL" on the plugin card or details page.
-3. Return to your TokenHub instance, select "Upload Plugin", paste the URL in "Import from URL" and read the source code.
-4. After checking the plugin information and source code, save it and confirm that the plugin is enabled.
-
-What is copied is the `plugin.js` URL hosted by the official website. `docs.newapi.pro` uses `www.newapi.pro`, `docs.newapi.ai` uses `www.newapi.ai`; language does not affect domain selection.
-
-The installation URL format is:
-
-```text
-https://www.newapi.pro/api/v1/plugins/<plugin-key>/plugin.js
-https://www.newapi.ai/api/v1/plugins/<plugin-key>/plugin.js
-```
-
-These unfixed-version URLs retrieve the current latest version from the official website upon import, and **will not automatically update already installed plugins**. When a specific version is required, prioritize selecting the version within the instance's marketplace; viewing historical update logs will not change the latest version URL provided by the documentation site's copy button.
-
-You can also select a local `.js` file or paste the source code directly. Manual URL import is not equivalent to integrity verification based on the market index; when verification based on the index hash is required, use the marketplace installation process.
+Besides the marketplace, “Upload Plugin” also accepts a local `.js` file, pasted source code or a URL. A manual import is not checked against the marketplace index; to verify against the index hash, install from the marketplace.
 
 ## Manage Market Sources
 
-The instance defaults to providing two sources: official website and GitHub. A market source must point to an `index.json` file conforming to the index v1 format, not an official website HTML page.
-
-[Interactive content — open it on the original site](https://docs.newapi.ai/en/docs/plugins/installation)
-
-The above official market source addresses will be selected based on the current documentation site domain. The general GitHub source is:
-
-```text
-https://raw.githubusercontent.com/QuantumNous/new-api-plugins/main/index.json
-```
+The instance provides an official source and a GitHub source by default. A market source must point to an `index.json` in the index v1 format, not to a website HTML page.
 
 When adding a third-party source, ensure that the index and its referenced plugin files are accessible. Browser import also requires the source site to allow cross-origin reading; if unable to download, check network, CORS, and file size. The current plugin source code limit is **1 MiB**.
 

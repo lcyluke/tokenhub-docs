@@ -9,5 +9,4 @@
 ## 获取帮助
 
   - [**常见问题**](faq.md) — 查看常见问题的解答，快速解决常见问题。
-  - [**Discord 社区**](community-interaction.md) — 完成社区问卷，获取 Discord 邀请，与其他开发者交流。
   - [**问题反馈**](feedback-issues.md) — 遇到 Bug 或有功能建议？告诉我们！

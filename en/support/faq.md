@@ -18,7 +18,7 @@
 
     **Notes:**
     - In non-streaming mode, the official API returns the total tokens consumed, but the consumption ratios for prompt and completion are different.
-    - The default ratio of New API is consistent with the official ratio and has been adjusted.
+    - The default ratio of TokenHub is consistent with the official ratio and has been adjusted.
   
 
 </details>
@@ -156,4 +156,3 @@ If your question is not answered here, you are welcome to:
 
 1. Check the [Installation and Deployment Documentation](../installation/README.md)
 2. [Submit an issue on GitHub](feedback-issues.md)
-3. Join the [Discord community to discuss questions and ask for help](community-interaction.md)

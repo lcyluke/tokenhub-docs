@@ -249,8 +249,8 @@ curl "https://your-platform.com/v1beta/models/gemini-1.5-pro:generateContent?key
 | Responses API | `POST /v1/responses` | OpenAI Responses 格式接口，支持输入、工具和响应事件等能力。 |
 | Responses WebSocket | `GET /v1/responses`（WebSocket） | 以 WebSocket 连接 Responses 接口，连接后发送 `response.create` 事件创建响应；收到第一个 `response.create` 事件后选择渠道，API 密钥的传递方式与实时对话相同。 |
 | Responses 压缩 | `POST /v1/responses/compact` | 对 Responses 请求上下文执行压缩处理。 |
-| Codex 网页搜索 | `POST /v1/alpha/search` | Codex 独立网页搜索格式接口，目前仅允许支持该能力的 Sub2API、New API、Codex 和高级自定义渠道处理。 |
-| DeepSeek 搜索 | `POST /v1/tools/search` | DeepSeek 搜索接口，请求体原样转发、响应原样返回；固定按模型 `deepseek-search` 选择渠道并按次计费，不计 Token；目前仅允许 DeepSeek、New API、Sub2API 和高级自定义渠道处理。 |
+| Codex 网页搜索 | `POST /v1/alpha/search` | Codex 独立网页搜索格式接口，目前仅允许支持该能力的 Sub2API、TokenHub、Codex 和高级自定义渠道处理。 |
+| DeepSeek 搜索 | `POST /v1/tools/search` | DeepSeek 搜索接口，请求体原样转发、响应原样返回；固定按模型 `deepseek-search` 选择渠道并按次计费，不计 Token；目前仅允许 DeepSeek、TokenHub、Sub2API 和高级自定义渠道处理。 |
 | DeepSeek 网页抓取 | `POST /v1/tools/fetch` | DeepSeek 网页抓取接口，固定按模型 `deepseek-fetch` 选择渠道并按次计费；转发方式和可用渠道同 DeepSeek 搜索。 |
 | Claude Messages | `POST /v1/messages` | Anthropic Claude Messages 兼容接口，要求提供 `model` 和消息内容，必要时由 TokenHub 转换为上游协议；`/v1/messages/count_tokens` 当前未启用。 |
 | 实时对话 | `GET /v1/realtime`（WebSocket） | OpenAI Realtime 风格的双向实时通信接口，模型通常通过查询参数传入，API 密钥可通过 Bearer Token 或 WebSocket 子协议传递。 |

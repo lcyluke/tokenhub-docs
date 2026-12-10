@@ -6,7 +6,7 @@
 
 Plugins are single-file, synchronous ECMAScript modules. The host sends the requests described by driver hooks. Where the hook permits it, use `utils.fetch` for an additional synchronous request. The runtime provides no global `fetch`, module imports, file system or environment variables.
 
-The current Plugin API v1 is still evolving. The [type declarations](https://github.com/QuantumNous/new-api-plugins/blob/main/docs/plugin-api/v1.d.ts) and [JSON Schema](https://github.com/QuantumNous/new-api-plugins/blob/main/docs/plugin-api/v1.schema.json) serve as the contract basis and are validated against the target host version.
+The current Plugin API v1 is still evolving. The type declarations and JSON Schema serve as the contract basis and are validated against the target host version.
 
 ## Minimal Complete Example
 
@@ -207,6 +207,6 @@ Sandbox calls only run the selected synchronous function and do not execute the 
 - **Host Protocol**: Declare `meta.protocols` and implement protocol hooks for Image, Video, or Responses.
 - **Artifacts**: Implement `listArtifacts` and `buildContentRequest` in pairs.
 - **Submit-and-Complete or Upstream SSE**: Implement immediate final states, SSE snapshots, or incremental event hooks according to capability declarations.
-- **Gateway connections**: Implement vendor and New API paths, submission parsing, and querying before declaring `upstreams: ["new_api"]`; cover both `ctx.upstream.kind` values and the missing-field fallback.
+- **Gateway connections**: Implement vendor and TokenHub paths, submission parsing, and querying before declaring `upstreams: ["new_api"]`; cover both `ctx.upstream.kind` values and the missing-field fallback.
 
-For detailed constraints, see [API v1 Reference](api-reference.md). When preparing for release, add versions, logs, and generate an index according to the [Publishing Specification](publishing.md).
+For detailed constraints, see [API v1 Reference](api-reference.md).

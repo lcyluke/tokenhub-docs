@@ -4,7 +4,7 @@
 
 ## 📝 如何提交问题
 
-请访问我们的GitHub Issues页面：[New API Issues](https://github.com/lcyluke/tokenhub/issues)
+请访问我们的GitHub Issues页面：[TokenHub Issues](https://github.com/lcyluke/tokenhub/issues)
 
 > [!NOTE]
 > **提交问题前的检查**

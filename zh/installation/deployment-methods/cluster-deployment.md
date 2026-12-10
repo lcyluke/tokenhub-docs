@@ -80,14 +80,14 @@ services:
     ports:
       - '3000:3000'
     environment:
-      - SQL_DSN=postgresql://newapi:password@your-db-host:5432/tokenhub
+      - SQL_DSN=postgresql://tokenhub:password@your-db-host:5432/tokenhub
       - REDIS_CONN_STRING=redis://default:password@your-redis-host:6379 # 可改为本节点 Redis，或删除以禁用 Redis
       - SESSION_SECRET=your_unique_session_secret
       - CRYPTO_SECRET=your_unique_crypto_secret
       - TZ=Asia/Shanghai
       # 以下是可选配置
       - SYNC_FREQUENCY=60 # 同步频率，单位秒
-      # - FRONTEND_BASE_URL=https://<your-newapi-domain> # 主节点上会被忽略，仅从节点使用
+      # - FRONTEND_BASE_URL=https://<your-tokenhub-domain> # 主节点上会被忽略，仅从节点使用
     volumes:
       - ./data:/data
       - ./logs:/app/logs
@@ -117,7 +117,7 @@ services:
     ports:
       - '3000:3000' # 可以与主节点使用相同端口，因为它们在不同服务器上
     environment:
-      - SQL_DSN=postgresql://newapi:password@your-db-host:5432/tokenhub # 与主节点相同
+      - SQL_DSN=postgresql://tokenhub:password@your-db-host:5432/tokenhub # 与主节点相同
       - REDIS_CONN_STRING=redis://default:password@your-node-redis-host:6379 # 可与主节点相同、使用本节点 Redis，或删除以禁用 Redis
       - SESSION_SECRET=your_unique_session_secret # 必须与主节点相同
       - CRYPTO_SECRET=your_unique_crypto_secret # 共享 Redis 时必须与主节点相同
@@ -125,7 +125,7 @@ services:
       - SYNC_FREQUENCY=60 # 缓存同步频率，单位秒
       - TZ=Asia/Shanghai
       # 以下是可选配置
-      # - FRONTEND_BASE_URL=https://<your-newapi-domain> # 将未匹配路由重定向到此地址
+      # - FRONTEND_BASE_URL=https://<your-tokenhub-domain> # 将未匹配路由重定向到此地址
     volumes:
       - ./data:/data
       - ./logs:/app/logs
@@ -146,7 +146,7 @@ docker compose up -d
 为了实现流量的均衡分配，您需要设置负载均衡器。以下是使用 Nginx 作为负载均衡器的配置示例：
 
 ```nginx
-upstream new_api_cluster {
+upstream tokenhub_cluster {
     server master-node-ip:3000 weight=3;
     server slave-node1-ip:3000 weight=5;
     server slave-node2-ip:3000 weight=5;
@@ -155,10 +155,10 @@ upstream new_api_cluster {
 
 server {
     listen 80;
-    server_name <your-newapi-domain>;
+    server_name <your-tokenhub-domain>;
 
     location / {
-        proxy_pass http://new_api_cluster;
+        proxy_pass http://tokenhub_cluster;
         proxy_set_header Host $host;
         proxy_set_header X-Real-IP $remote_addr;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
@@ -225,7 +225,7 @@ healthcheck:
 
 ```yaml
 environment:
-  - LOG_SQL_DSN=postgresql://newapi:password@log-db-host:5432/new_api_logs # 独立的日志数据库
+  - LOG_SQL_DSN=postgresql://tokenhub:password@log-db-host:5432/tokenhub_logs # 独立的日志数据库
 ```
 
 ## 扩容指南

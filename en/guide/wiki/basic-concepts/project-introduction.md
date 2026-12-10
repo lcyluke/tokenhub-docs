@@ -1,29 +1,14 @@
 # Project Introduction
 
-> Learn about New API, an AI API gateway and usage management system for legally authorized scenarios.
-
-<div className="my-8 text-center">
-  
-  <h1 className="mt-4 mb-2 text-4xl font-bold">New API</h1>
-  <img
-    src="../../../../assets/trendshift.svg"
-    alt="NewAPI Trendshift Badge"
-    className="mx-auto mt-4"
-    style={{ width: '250px', height: '55px' }}
-    width="250"
-    height="55"
-  />
-</div>
+> Learn about TokenHub, an AI API gateway and usage management system for legally authorized scenarios.
 
 ## Overview
 
-New API is an AI API gateway and usage management system designed for legally authorized scenarios, providing unified infrastructure for your AI applications. It is primarily intended for personal use, internal team use, and enterprise private deployment.
+TokenHub is an AI API gateway and usage management system designed for legally authorized scenarios, providing unified infrastructure for your AI applications. It is primarily intended for personal use, internal team use, and enterprise private deployment.
 
 > [!NOTE]
-> New API seamlessly integrates with leading global AI service providers, including OpenAI, Anthropic, Google
+> TokenHub seamlessly integrates with leading global AI service providers, including OpenAI, Anthropic, Google
 > Gemini, DeepSeek, Midjourney, Suno, and 30+ other model services.
-
-For use cases, model routing, access controls and deployment requirements, read the [open-source AI gateway overview](https://www.newapi.ai/en/ai-gateway) ([China site](https://www.newapi.pro/en/ai-gateway)).
 
 ### Core Features
 
@@ -36,15 +21,15 @@ For use cases, model routing, access controls and deployment requirements, read 
 
 ## License
 
-New API adopts the **GNU AGPLv3** open-source license. It can be used for free as long as the open-source license is observed.
+TokenHub adopts the **GNU AGPLv3** open-source license. It can be used for free as long as the open-source license is observed.
 
 > [!WARNING]
-> Before using New API, please read the full license terms in the [project
+> Before using TokenHub, please read the full license terms in the [project
 > LICENSE](https://github.com/lcyluke/tokenhub/blob/main/LICENSE).
 
 ### Open-Source License (AGPLv3)
 
-Under AGPLv3, you are free to use, modify, and distribute New API.
+Under AGPLv3, you are free to use, modify, and distribute TokenHub.
 
 **Key Terms:**
 
@@ -52,13 +37,9 @@ Under AGPLv3, you are free to use, modify, and distribute New API.
 - Full license text: [GNU AGPLv3](https://www.gnu.org/licenses/agpl-3.0.html)
 - **Core Obligation**: If you modify and deploy it as a network service (SaaS), you must provide the complete source code under AGPLv3.
 
-### Commercial License
-
-If your organization's policy does not permit the use of AGPLv3 licensed software, or if you wish to circumvent the open-source obligations of AGPLv3, please send an email to: [support@quantumnous.com](mailto:support@quantumnous.com)
-
 ### Contributions
 
-All contributions to New API are licensed under AGPLv3.
+All contributions to TokenHub are licensed under AGPLv3.
 
 **By submitting contributions, you agree that:**
 
@@ -73,7 +54,7 @@ All contributions to New API are licensed under AGPLv3.
 ## Disclaimer
 
 > [!CAUTION]
-> Before using New API, please read and understand these important statements.
+> Before using TokenHub, please read and understand these important statements.
 
 **1. Legal Authorization and Compliant Use**
 
@@ -100,4 +81,4 @@ If users provide generative AI services to the general public, they shall indepe
 Users are responsible for ensuring compliance with all local, national, and international laws and regulations applicable to their jurisdiction and use case.
 
 > [!WARNING]
-> New API is provided "as is," without warranties of any kind. The developers and maintainers are not liable for any damages or legal issues arising from the use of this software.
+> TokenHub is provided "as is," without warranties of any kind. The developers and maintainers are not liable for any damages or legal issues arising from the use of this software.

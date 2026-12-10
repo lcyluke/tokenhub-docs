@@ -1,13 +1,13 @@
 # Compliance and Acceptable Use Policy
 
-> Compliance Statement and Acceptable Use Policy for the New API Project
+> Compliance Statement and Acceptable Use Policy for the TokenHub Project
 
 > [!CAUTION]
-> Before using New API, please read and understand this policy carefully.
+> Before using TokenHub, please read and understand this policy carefully.
 
 ## Project Positioning
 
-New API is an AI API gateway and usage management system designed for legally authorized scenarios, primarily intended for self-use, internal team use, and enterprise private deployment. Its core capabilities include:
+TokenHub is an AI API gateway and usage management system designed for legally authorized scenarios, primarily intended for self-use, internal team use, and enterprise private deployment. Its core capabilities include:
 
 - Unified authentication and multi-model routing within the enterprise
 - Usage statistics and access control within the organization
@@ -16,7 +16,7 @@ New API is an AI API gateway and usage management system designed for legally au
 
 ## Legal Authorization Requirements
 
-When using New API, users must meet the following requirements:
+When using TokenHub, users must meet the following requirements:
 
 - Legally obtain authorization for upstream API Keys, model services, payment services, and other third-party services
 - Comply with upstream terms of service and platform rules
@@ -69,4 +69,4 @@ Community discussions for this project should revolve around legal authorization
 ## Maintainer Stance
 
 > [!CAUTION]
-> New API is provided "as is" without warranties of any kind. Maintainers only provide technical discussions and community support for legally compliant use cases and may process issues, PRs, discussions, and tutorial links that do not meet project compliance requirements according to community rules. Developers and maintainers are not liable for any damages or legal issues arising from the use of this software.
+> TokenHub is provided "as is" without warranties of any kind. Maintainers only provide technical discussions and community support for legally compliant use cases and may process issues, PRs, discussions, and tutorial links that do not meet project compliance requirements according to community rules. Developers and maintainers are not liable for any damages or legal issues arising from the use of this software.

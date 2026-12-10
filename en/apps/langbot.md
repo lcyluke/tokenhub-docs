@@ -26,7 +26,7 @@ LangBot supports integrating with locally deployed TokenHub and third-party Toke
         If TokenHub is deployed locally, please configure the API address yourself (refer to [Container Network Connection](https://docs.langbot.app/en/workshop/network-details.html)). If using a third-party TokenHub service, you can copy the address from the page. Note that `/v1` needs to be appended to the address.
 
 2.  Add a model in LangBot, select TokenHub as the provider, and fill in the corresponding API key and API address
-    ![添加 TokenHub 模型](../../assets/langbot/add_newapi_model.png)
+    ![添加 TokenHub 模型](../../assets/langbot/add_tokenhub_model.png)
 
 3.  Select the model to use in the pipeline
 

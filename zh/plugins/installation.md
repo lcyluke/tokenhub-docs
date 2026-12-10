@@ -24,37 +24,11 @@
 
 网关用市场索引中的哈希校验源码，重新编译插件并验证元数据。启用版本时，网关会检查与运行中插件的冲突，并在报错中指出另一个插件。
 
-## 从文档站复制官网安装地址
-
-1. 打开[文档站插件市场](README.md)。
-2. 在插件卡片或详情中点击「复制安装地址」。
-3. 返回自己的 TokenHub 实例，选择「上传插件」，在「从 URL 导入」（Import from URL）中粘贴地址并读取源码。
-4. 检查插件信息与源码后保存，确认插件已启用。
-
-复制的是官网托管的 `plugin.js` 地址。`docs.newapi.pro` 使用 `www.newapi.pro`，`docs.newapi.ai` 使用 `www.newapi.ai`；语言不影响域名选择。
-
-安装地址的形式为：
-
-```text
-https://www.newapi.pro/api/v1/plugins/<plugin-key>/plugin.js
-https://www.newapi.ai/api/v1/plugins/<plugin-key>/plugin.js
-```
-
-这类未固定版本的地址在导入时获取官网当前最新版，**不会让已安装插件自动更新**。需要指定版本时，优先在实例内的市场选择版本；查看历史更新日志不会改变文档站复制按钮所提供的最新版地址。
-
-也可以选择本地 `.js` 文件或直接粘贴源码。手动 URL 导入不等同于根据市场索引进行完整性校验；需要依据索引哈希验证时，使用市场安装流程。
+除市场安装外，也可以在「上传插件」中选择本地 `.js` 文件、粘贴源码或从 URL 导入。手动导入不等同于根据市场索引进行完整性校验；需要依据索引哈希验证时，使用市场安装流程。
 
 ## 管理市场源
 
-实例默认提供官网和 GitHub 两个源。市场源必须指向符合索引 v1 格式的 `index.json`，而不是官网 HTML 页面。
-
-[交互内容，请在原文档站查看](https://docs.newapi.ai/zh/docs/plugins/installation)
-
-以上官方市场源地址会根据当前文档站域名选择。通用 GitHub 源为：
-
-```text
-https://raw.githubusercontent.com/QuantumNous/new-api-plugins/main/index.json
-```
+实例默认提供官方和 GitHub 两个源。市场源必须指向符合索引 v1 格式的 `index.json`，而不是网站 HTML 页面。
 
 新增第三方源时，确认索引及其引用的插件文件均能访问。浏览器导入还需要源站允许跨域读取；无法下载时检查网络、CORS 和文件大小。当前插件源码上限为 **1 MiB**。
 

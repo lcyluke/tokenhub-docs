@@ -4,8 +4,6 @@
 
 TokenHub is an open-source AI gateway and model API management system. Follow these steps to go from deployment to application integration.
 
-For use cases, model routing, access controls and deployment requirements, read the [open-source AI gateway overview](https://www.newapi.ai/en/ai-gateway) ([China site](https://www.newapi.pro/en/ai-gateway)).
-
 ## Start using TokenHub
 
   - [**1. Deploy your instance**](installation/README.md) — Start TokenHub with Docker, a management panel, or a cluster.
@@ -24,8 +22,5 @@ Need a management panel, cluster, or local development environment? See [all dep
   - [**User guide**](guide/home.md) — Manage your instance, channels, tokens, and models.
   - [**API reference**](api/README.md) — Find request parameters, response formats, and examples.
   - [**AI applications**](apps/README.md) — Connect AI clients and development tools.
-  - [**Skills**](skills/README.md) — Use and manage TokenHub with AI coding agents.
   - [**Help & support**](support/README.md) — Find answers, troubleshoot, and join the community.
-  - [**Business cooperation**](business/README.md) — Learn about collaboration and commercial services.
 
-Explore the project and ecosystem on the [TokenHub official website (newapi.ai)](https://www.newapi.ai/) or [TokenHub official website (newapi.pro)](https://www.newapi.pro/).

@@ -54,13 +54,24 @@
 
 Droid CLI 使用第三方 API 需要修改配置文件。
 
-![windows-configure.webp](../../assets/factory_droid_cli/factory_cli_setup_windows.png)
-
 > [!NOTE]
-> **修改环境变量**
+> **修改配置文件**
 >
-> ```powershell
-> iex (irm 'https://raw.githubusercontent.com/QuantumNous/new-api-docs/refs/heads/main/helper/factory-cli-setup.ps1')
+> 在 `%USERPROFILE%\.factory` 目录下创建或修改 `config.json`，把地址和令牌换成你自己的 TokenHub 站点地址和 API 令牌；`custom_models` 中可以按同样格式添加更多模型：
+>
+> ```json
+> {
+>   "custom_models": [
+>     {
+>       "model_display_name": "GPT-5 [TokenHub]",
+>       "model": "gpt-5",
+>       "base_url": "https://<your-tokenhub-domain>/v1",
+>       "api_key": "sk-xxx",
+>       "provider": "openai",
+>       "max_tokens": 128000
+>     }
+>   ]
+> }
 > ```
 
 #### 4.开始使用 Droid CLI
@@ -143,13 +154,24 @@ Linux 视情况选择 `~/.bashrc` 或 `~/.zshrc`
 Droid CLI 使用第三方 API 需要修改配置文件。
 
 > [!NOTE]
-> **一键修改配置文件**
+> **修改配置文件**
 >
-> ```bash
-> curl -fsSL https://raw.githubusercontent.com/QuantumNous/new-api-docs/refs/heads/main/helper/factory-cli-setup.sh | bash
+> 在 `~/.factory` 目录下创建或修改 `config.json`，把地址和令牌换成你自己的 TokenHub 站点地址和 API 令牌；`custom_models` 中可以按同样格式添加更多模型：
+>
+> ```json
+> {
+>   "custom_models": [
+>     {
+>       "model_display_name": "GPT-5 [TokenHub]",
+>       "model": "gpt-5",
+>       "base_url": "https://<your-tokenhub-domain>/v1",
+>       "api_key": "sk-xxx",
+>       "provider": "openai",
+>       "max_tokens": 128000
+>     }
+>   ]
+> }
 > ```
-
-![macos-img-03.webp](../../assets/factory_droid_cli/macos_configure.png)
 
 #### 3.开始使用 Droid CLI
 

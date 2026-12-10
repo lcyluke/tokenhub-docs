@@ -152,15 +152,14 @@ Claude Code requires a Node.js environment to run.
 #### 4. Set Environment Variables
 
 > [!NOTE]
-> **One-Click Setup Command (Windows System)**
+> **Set environment variables (Windows)**
 >
-> To allow Claude Code to connect to your relay service, you need to set multiple environment variables:
-
-```powershell
-iex (irm 'https://raw.githubusercontent.com/QuantumNous/new-api-docs/refs/heads/main/helper/claude-cli-setup.ps1')
-```
-
-![windows-configure](../../assets/claude_code/windows_configure.png)
+> Run these commands in PowerShell with your own TokenHub address and API token, then reopen the terminal:
+>
+> ```powershell
+> setx ANTHROPIC_BASE_URL "https://<your-tokenhub-domain>"
+> setx ANTHROPIC_AUTH_TOKEN "sk-xxx"
+> ```
 
 #### 5. Start Using Claude Code
 
@@ -242,15 +241,17 @@ Open Terminal
 To allow Claude Code to connect to a third-party relay service, you need to set environment variables:
 
 > [!NOTE]
-> **One-Click Setup for Claude Code Environment Variables**
+> **Set the Claude Code environment variables**
 >
-> Enter the command:
+> Run these commands with your own TokenHub address and API token:
 >
 > ```bash
-> curl -fsSL https://raw.githubusercontent.com/QuantumNous/new-api-docs/refs/heads/main/helper/claude-cli-setup.sh | bash
+> echo 'export ANTHROPIC_BASE_URL="https://<your-tokenhub-domain>"' >> ~/.zshrc
+> echo 'export ANTHROPIC_AUTH_TOKEN="sk-xxx"' >> ~/.zshrc
+> source ~/.zshrc
 > ```
-
-![macos-configure](../../assets/claude_code/macos_configure.png)
+>
+> If you use another shell, write to its profile instead (for example `~/.bashrc`).
 
 > [!NOTE]
 > **Verify Claude Code Installation**
@@ -365,15 +366,17 @@ You can now start using Claude Code!
 To allow Claude Code to connect to your relay service, you need to set two environment variables:
 
 > [!NOTE]
-> **One-Click Environment Variable Modification**
+> **Set the Claude Code environment variables**
 >
-> Enter the command:
+> Run these commands with your own TokenHub address and API token:
 >
 > ```bash
-> curl -fsSL https://raw.githubusercontent.com/QuantumNous/new-api-docs/refs/heads/main/helper/claude-cli-setup.sh | bash
+> echo 'export ANTHROPIC_BASE_URL="https://<your-tokenhub-domain>"' >> ~/.bashrc
+> echo 'export ANTHROPIC_AUTH_TOKEN="sk-xxx"' >> ~/.bashrc
+> source ~/.bashrc
 > ```
-
-![macos-configure](../../assets/claude_code/macos_configure.png)
+>
+> If you use another shell, write to its profile instead (for example `~/.zshrc`).
 
 #### 3. Start Using Claude Code
 

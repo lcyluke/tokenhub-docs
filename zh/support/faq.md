@@ -18,7 +18,7 @@
 
     **注意事项：**
     - 非流模式下，官方接口会返回消耗的总 token，但提示和补全的消耗倍率不同
-    - New API 的默认倍率与官方倍率一致，已经过调整
+    - TokenHub 的默认倍率与官方倍率一致，已经过调整
   
 
 </details>
@@ -156,4 +156,3 @@
 
 1. 查看 [安装部署文档](../installation/README.md)
 2. 在 [GitHub 上提交 issue](feedback-issues.md)
-3. 加入 [Discord 社区交流并寻求帮助](community-interaction.md)

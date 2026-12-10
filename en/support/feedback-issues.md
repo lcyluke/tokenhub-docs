@@ -4,7 +4,7 @@ Your feedback is highly valued and crucial for project improvement. If you encou
 
 ## 📝 How to Submit an Issue
 
-Please visit our GitHub Issues page: [New API Issues](https://github.com/lcyluke/tokenhub/issues)
+Please visit our GitHub Issues page: [TokenHub Issues](https://github.com/lcyluke/tokenhub/issues)
 
 > [!NOTE]
 > **Checks Before Submitting an Issue**

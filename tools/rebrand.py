@@ -36,27 +36,10 @@ NAME = re.compile(r"New ?API")
 # Paths relative to a language root (zh/ or en/) that describe the upstream
 # project rather than the product.
 SKIP = (
-    "business/",
-    "support/",
-    "legal/",
-    "skills/",
-    "guide/wiki/basic-concepts/project-introduction.md",
     "guide/wiki/changelog.md",
-    "guide/wiki/project-records/",
+    "guide/wiki/project-records/changelog.md",
 )
 
-# README lines that state what TokenHub is built on or describe a skipped
-# upstream section.
-KEEP_README = re.compile(r"基于开源项目|built on the open-source|\]\((?:zh|en)/skills/", re.I)
-
-# "New API" is also the name of a channel type (#60): a gateway channel whose
-# upstream is another New API deployment. Lines about it keep the name, as do
-# the heading anchors derived from it.
-KEEP_ANY = re.compile(
-    r"Sub2API|#60|类型 ?60|type[- ]60|new_api|网关渠道|gateway channel"
-    r"|上游任务插件|upstream task plugin|上游也是|upstream is also",
-    re.I,
-)
 
 PROTECTED = re.compile(
     r"`[^`\n]*`"                     # inline code
@@ -85,6 +68,23 @@ REFS = [
     (re.compile(r"(?<![A-Za-z0-9_.@-])(?<!QuantumNous/)(?<!Calcium-Ion/)new-api(?![A-Za-z0-9_-])" + MEDIA), "tokenhub"),
     (re.compile(r"your-newapi\.example"), "your-tokenhub.example"),
     (re.compile(r"\bNEW_API_KEY\b"), "TOKENHUB_API_KEY"),
+    (re.compile(r"\bNEWAPI_API_KEY\b"), "TOKENHUB_API_KEY"),
+    (re.compile(r"new-api-body-cache"), "tokenhub-body-cache"),
+    (re.compile(r"<your-newapi-domain>"), "<your-tokenhub-domain>"),
+    (re.compile(r"sk-your-newapi-key"), "sk-your-tokenhub-key"),
+    (re.compile(r"postgresql://newapi:"), "postgresql://tokenhub:"),
+    (re.compile(r"(postgresql://[^\s/]+/)oneapi\b"), r"\1tokenhub"),
+    (re.compile(r"\bnew_api_logs\b"), "tokenhub_logs"),
+    (re.compile(r"New-API Docker Compose"), "TokenHub Docker Compose"),
+    # Names quoted as code: UI labels, defaults and messages that now say TokenHub
+    (re.compile(r"`New ?API`"), "`TokenHub`"),
+    (re.compile(r"New API channel base URL cannot be empty"), "TokenHub channel base URL cannot be empty"),
+    (re.compile(r"`https://docs\.newapi\.pro`"), "`https://lcyluke.github.io/tokenhub-docs/`"),
+    # OpenClaw provider id
+    (re.compile(r"\bnewapi(?=/|: \{|`|\.(?:baseUrl|apiKey|api|models)\b)"), "tokenhub"),
+    # Heading anchors of "TokenHub and Sub2API" gateway channels
+    (re.compile(r"#网关渠道new-api-与-sub2api"), "#网关渠道tokenhub-与-sub2api"),
+    (re.compile(r"#gateway-channels-new-api-and-sub2api"), "#gateway-channels-tokenhub-and-sub2api"),
 ]
 
 
@@ -152,9 +152,6 @@ def rename_file(path: Path, readme: bool, prose: bool = True) -> bool:
             fence = m.group(1)
             lines.append(line)
             continue
-        if KEEP_ANY.search(line) or (readme and KEEP_README.search(line)):
-            lines.append(line)
-            continue
         lines.append(rename_text(line))
     new = rewrite_refs("".join(lines))
     if new != src:
@@ -182,7 +179,11 @@ def main(args):
                 if (p / rel).exists():
                     changed += add_note(p / rel, p.name)
     print(f"{changed} files changed")
+    if not args or set(args) >= {"zh", "en"}:
+        import localize
+        print(f"{localize.run()} TokenHub edits applied")
 
 
 if __name__ == "__main__":
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
     main(sys.argv[1:] or ["zh", "en", "README.md"])

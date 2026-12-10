@@ -6,7 +6,7 @@
 
 插件是单文件、同步执行的 ECMAScript 模块。宿主根据驱动钩子返回的描述符发送请求。需要额外发起同步请求时，可在允许的钩子中调用 `utils.fetch`。运行时不提供全局 `fetch`、模块导入、文件系统或环境变量。
 
-当前插件 API v1 仍在演进。以[类型声明](https://github.com/QuantumNous/new-api-plugins/blob/main/docs/plugin-api/v1.d.ts)和 [JSON Schema](https://github.com/QuantumNous/new-api-plugins/blob/main/docs/plugin-api/v1.schema.json)为契约依据，并在目标宿主版本中验证。
+当前插件 API v1 仍在演进。以类型声明和 JSON Schema为契约依据，并在目标宿主版本中验证。
 
 ## 最小完整示例
 
@@ -207,6 +207,6 @@ Root 可以在已安装插件详情的「沙盒」（Sandbox）中选择钩子�
 - **宿主协议**：声明 `meta.protocols`，为 Image、Video 或 Responses 实现协议钩子。
 - **产物**：成对实现 `listArtifacts` 和 `buildContentRequest`。
 - **提交即完成或上游 SSE**：按能力声明实现即时终态、SSE 快照或增量事件钩子。
-- **网关互联**：实现厂商与 New API 上游路径、提交解析和查询后，再声明 `upstreams: ["new_api"]`；覆盖 `ctx.upstream.kind` 的两种取值和缺失字段回退。
+- **网关互联**：实现厂商与 TokenHub 上游路径、提交解析和查询后，再声明 `upstreams: ["new_api"]`；覆盖 `ctx.upstream.kind` 的两种取值和缺失字段回退。
 
-详细约束见 [API v1 参考](api-reference.md)。准备发布时，按[发布规范](publishing.md)添加版本、日志并生成索引。
+详细约束见 [API v1 参考](api-reference.md)。

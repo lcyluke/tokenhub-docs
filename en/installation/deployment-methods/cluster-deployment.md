@@ -81,14 +81,14 @@ services:
     ports:
       - '3000:3000'
     environment:
-      - SQL_DSN=postgresql://newapi:password@your-db-host:5432/tokenhub
+      - SQL_DSN=postgresql://tokenhub:password@your-db-host:5432/tokenhub
       - REDIS_CONN_STRING=redis://default:password@your-redis-host:6379
       - SESSION_SECRET=your_unique_session_secret
       - CRYPTO_SECRET=your_unique_crypto_secret
       - TZ=Asia/Shanghai
       # Optional configuration
       - SYNC_FREQUENCY=60 # Cache synchronization frequency, in seconds
-      # - FRONTEND_BASE_URL=https://<your-newapi-domain> # Ignored on master nodes; only slave nodes use this
+      # - FRONTEND_BASE_URL=https://<your-tokenhub-domain> # Ignored on master nodes; only slave nodes use this
     volumes:
       - ./data:/data
       - ./logs:/app/logs
@@ -119,7 +119,7 @@ services:
     ports:
       - '3000:3000' # May use the same port as the master because the nodes are on different servers
     environment:
-      - SQL_DSN=postgresql://newapi:password@your-db-host:5432/tokenhub # Must match the master
+      - SQL_DSN=postgresql://tokenhub:password@your-db-host:5432/tokenhub # Must match the master
       - REDIS_CONN_STRING=redis://default:password@your-slave-redis-host:6379 # May match the master or point to this node's independent Redis
       - SESSION_SECRET=your_unique_session_secret # Must match the master
       - CRYPTO_SECRET=your_unique_crypto_secret # Must match the master when Redis is shared
@@ -127,7 +127,7 @@ services:
       - SYNC_FREQUENCY=60 # Cache synchronization frequency, in seconds
       - TZ=Asia/Shanghai
       # Optional configuration
-      # - FRONTEND_BASE_URL=https://<your-newapi-domain> # Redirects unmatched routes to this address
+      # - FRONTEND_BASE_URL=https://<your-tokenhub-domain> # Redirects unmatched routes to this address
     volumes:
       - ./data:/data
       - ./logs:/app/logs
@@ -148,7 +148,7 @@ The example above shows independent Redis instances. To share Redis, use the sam
 To achieve balanced traffic distribution, you need to set up a load balancer. Below is a configuration example using Nginx as a load balancer:
 
 ```nginx
-upstream new_api_cluster {
+upstream tokenhub_cluster {
     server master-node-ip:3000 weight=3;
     server slave-node1-ip:3000 weight=5;
     server slave-node2-ip:3000 weight=5;
@@ -157,10 +157,10 @@ upstream new_api_cluster {
 
 server {
     listen 80;
-    server_name <your-newapi-domain>;
+    server_name <your-tokenhub-domain>;
 
     location / {
-        proxy_pass http://new_api_cluster;
+        proxy_pass http://tokenhub_cluster;
         proxy_set_header Host $host;
         proxy_set_header X-Real-IP $remote_addr;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
@@ -227,7 +227,7 @@ For large-scale clusters, a centralized log management system is recommended:
 
 ```yaml
 environment:
-  - LOG_SQL_DSN=postgresql://newapi:password@log-db-host:5432/new_api_logs # Separate log database
+  - LOG_SQL_DSN=postgresql://tokenhub:password@log-db-host:5432/tokenhub_logs # Separate log database
 ```
 
 ## Scaling Guide

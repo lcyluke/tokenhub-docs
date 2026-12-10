@@ -368,7 +368,7 @@ When enabled, large request bodies or file data that exceed the size threshold a
 | Enable Disk Cache | Temporarily stores large request bodies on disk, which can significantly reduce memory usage. SSD storage is recommended. | Toggle. When disabled, the other three settings are grayed out. | Off |
 | Disk Cache Threshold (MB) | Request bodies larger than this value use the disk cache. | Minimum `1`. | `10` |
 | Maximum Total Disk Cache Size (MB) | The current process uses its own usage statistics to check whether existing usage plus the size of the new request would exceed this value. The operating system does not enforce it as a disk quota. | Minimum `100`. The page displays “Available space: … / Total space: …” below the field and shows a warning if available space is below this value. | `1024` |
-| Cache Directory | Leave blank to use `new-api-body-cache` under the system temporary directory. In container environments, manage this directory through mounts and container storage policies. | Placeholder text reads “Leave blank to use the system temporary directory.” This field is hidden in container environments. | Blank |
+| Cache Directory | Leave blank to use `tokenhub-body-cache` under the system temporary directory. In container environments, manage this directory through mounts and container storage policies. | Placeholder text reads “Leave blank to use the system temporary directory.” This field is hidden in container environments. | Blank |
 
 </div>
 

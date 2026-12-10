@@ -11,7 +11,7 @@ Docker Compose 配置文件 `docker-compose.yml` 定义了 TokenHub 及其依赖
 下面是标准的Docker Compose配置，适合大多数生产环境：
 
 ```yaml
-# New-API Docker Compose Configuration
+# TokenHub Docker Compose Configuration
 #
 # Quick Start:
 #   1. docker-compose up -d
@@ -174,7 +174,7 @@ services:
     ports:
       - '3000:3000'
     environment:
-      - SQL_DSN=postgresql://newapi:123456@your-db-host:5432/tokenhub
+      - SQL_DSN=postgresql://tokenhub:123456@your-db-host:5432/tokenhub
       - REDIS_CONN_STRING=redis://master-redis # 可改为共享 Redis，或删除以禁用 Redis
       - SESSION_SECRET=your_unique_session_secret
       - CRYPTO_SECRET=your_unique_crypto_secret
@@ -194,7 +194,7 @@ services:
     ports:
       - '3001:3000' # 注意端口映射不同
     environment:
-      - SQL_DSN=postgresql://newapi:123456@your-db-host:5432/tokenhub
+      - SQL_DSN=postgresql://tokenhub:123456@your-db-host:5432/tokenhub
       - REDIS_CONN_STRING=redis://slave-redis # 可与主节点相同、使用本节点 Redis，或删除
       - SESSION_SECRET=your_unique_session_secret # 必须与主节点相同
       - CRYPTO_SECRET=your_unique_crypto_secret # 共享 Redis 时必须与主节点相同

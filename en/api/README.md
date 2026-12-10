@@ -6,11 +6,6 @@
 
 TokenHub provides a complete set of RESTful API interfaces, categorized into **AI Model APIs** and **Management APIs**. You can use these interfaces to invoke AI capabilities and perform system management functions.
 
-> [!NOTE]
-> **Online Debugging**
->
-> You can visit the [Apifox Playground](https://apifox.newapi.ai/) to test and debug API interfaces online, or browse the API documentation below.
-
 ## AI Model APIs
 
 AI Model APIs provide access to various AI capabilities and are compatible with the OpenAI API format.

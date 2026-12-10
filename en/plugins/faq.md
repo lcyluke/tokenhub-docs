@@ -8,12 +8,6 @@ The plugin management page `/task-plugins` and the `/api/plugin/task` management
 
 Administrators selecting plugins in a channel use independent plugin binding permissions. See [Channel Configuration](configuration.md).
 
-## What if the documentation site marketplace fails to load?
-
-Click "Reload". Marketplace data is read from the corresponding official website based on the documentation domain: `.pro` uses `www.newapi.pro`, `.ai` uses `www.newapi.ai`, and local preview defaults to `.ai`. The Chinese language itself does not switch the data source.
-
-If the site is temporarily unable to read data, installation and development tutorials are still available. Administrators deploying the documentation site should check the network connectivity from the server to the corresponding official website, and whether the public `/api/v1/plugins` interface is reachable.
-
 ## Why does URL import fail?
 
 Confirm that you've pasted the complete `plugin.js` address, rather than an HTML marketplace page or a GitHub `blob` page. Check if your browser can read the address, if the origin server allows cross-origin requests, and if the source code exceeds 1 MiB.

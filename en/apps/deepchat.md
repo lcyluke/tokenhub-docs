@@ -45,7 +45,7 @@
 ### Method 2: Manual Import
 
 1. Copy the API Key and site address from the TokenHub console
-   ![TokenHub Manual Configuration Guide](../../assets/deepchat/7-new-api-manual-guidance.png)
+   ![TokenHub Manual Configuration Guide](../../assets/deepchat/7-tokenhub-manual-guidance.png)
 
 2. In DeepChat settings, add or edit the TokenHub Provider, then fill in the API address and API Key
    ![DeepChat Manual Configuration Guide](../../assets/deepchat/6-deepchat-manual-guidance.png)

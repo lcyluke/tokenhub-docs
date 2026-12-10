@@ -75,11 +75,11 @@ This section covers the four sections in the order they appear in the left navig
 
 | Setting | Description | Requirements and restrictions | Default |
 | --- | --- | --- | --- |
-| System Name | The name used throughout the application, including in the site title, browser tab, authentication pages, and branding components. | Required. If left blank, the interface displays “System name is required.” | `New API` |
+| System Name | The name used throughout the application, including in the site title, browser tab, authentication pages, and branding components. | Required. If left blank, the interface displays “System name is required.” | `TokenHub` |
 | Server Address | The server’s public URL, used for OAuth callbacks, webhooks, and other external integrations. | Optional. The trailing `/` is removed before submission. | Empty |
 | Public Address for Asynchronous Tasks | The base URL for public access to asynchronous task outputs such as videos and images. Generated URLs include access credentials. Supports a separate media domain, port, or Nginx path prefix. | Optional. If left blank, it falls back to the Server Address.<br/>Use an absolute URL beginning with `http://` or `https://`. The URL must be free of query parameters (`?`), fragments (`#`), user information (`@`), control characters, backslashes, and leading or trailing whitespace. The trailing `/` is removed before submission.<br/>The validation message reads “Enter an absolute HTTP(S) URL without credentials, query parameters, or fragments.” | Empty |
 | Logo URL | The URL of the site’s logo image. | Optional. If provided, it must be a valid URL. The interface displays “Your logo image URL (optional).” | Empty |
-| Documentation Link | The destination for the **Docs** item in the top navigation and the **Docs** button on the home page. | Optional. | `https://docs.newapi.pro` |
+| Documentation Link | The destination for the **Docs** item in the top navigation and the **Docs** button on the home page. | Optional. | `https://lcyluke.github.io/tokenhub-docs/` |
 
 </div>
 

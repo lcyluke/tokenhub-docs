@@ -2,4 +2,4 @@
 
 > 合规声明与可接受使用政策
 
-- [合规与可接受使用政策](acceptable-use.md) — New API 项目的合规声明与可接受使用政策
+- [合规与可接受使用政策](acceptable-use.md) — TokenHub 项目的合规声明与可接受使用政策

@@ -28,7 +28,7 @@ The list shows all channels on the site and defaults to card view.
 
 - [Create and Edit Channels](#create-and-edit-channels)
 - [Standalone Plugin Channels](#standalone-plugin-channels)
-- [New API and Sub2API Gateway Channels](#gateway-channels-new-api-and-sub2api)
+- [TokenHub and Sub2API Gateway Channels](#gateway-channels-tokenhub-and-sub2api)
 - [Advanced Custom Channels](#advanced-custom-channels)
 - [Test Connections](#test-connection)
 - [Check Balances and Service Status](#check-balance-and-runtime-status)
@@ -115,7 +115,7 @@ The picker has five categories: “All,” “Built-in,” “Plugin,” “Gate
 | --- | --- | --- |
 | Built-in Channel | Each type uses a fixed adapter, such as OpenAI, Anthropic, Vertex, AWS, Gemini, Codex, vLLM, or SGLang. Cards display the type ID, such as “#1.” | The type determines the credential format, URL, additional fields, and available operations. Some built-in types require credentials other than a standard API key. See [Type-Specific Configuration](#type-specific-settings). |
 | Plugin Channel | Select an installed plugin that can be bound to a channel. The card displays the plugin identifier and “… models.” | A plugin may prefill models and the Base URL. Plugins with only a task component act as task-forwarding channels. Plugins with a channel component (provider plugins) can forward regular API requests in the same way as advanced custom channels. Plugins with only a request processing component are omitted from the list. This category requires the “Bind Task Plugins” permission. See [Standalone Plugin Channels](#standalone-plugin-channels). |
-| Gateway Channel | New API (#60) and Sub2API (#59). | Enter the gateway Base URL and credentials, then fetch models from the gateway. A New API channel can also bind plugin extensions that support New API upstreams and retains its gateway channel type. See [New API and Sub2API Gateway Channels](#gateway-channels-new-api-and-sub2api). |
+| Gateway Channel | TokenHub (#60) and Sub2API (#59). | Enter the gateway Base URL and credentials, then fetch models from the gateway. A TokenHub channel can also bind plugin extensions that support TokenHub upstreams and retains its gateway channel type. See [TokenHub and Sub2API Gateway Channels](#gateway-channels-tokenhub-and-sub2api). |
 | Custom Channel | Custom (#8, labeled “Deprecated”) and Advanced Custom (#58, labeled “Flexible Integration”). | Custom uses the legacy full-URL integration. For new configurations, use Advanced Custom to configure the upstream, authentication, and transformers for each inbound path. See [Advanced Custom Channels](#advanced-custom-channels). |
 
 </div>
@@ -131,7 +131,7 @@ The picker has five categories: “All,” “Built-in,” “Plugin,” “Gate
 
 - **Standard provider or protocol**. Select a built-in channel and follow the guidance for its credentials and default URL.
 - **Installed plugin**. Select “Plugin,” verify the plugin's models, upstream type, and default URL, then configure the credentials it requires.
-- **New API or Sub2API upstream gateway**. Select “Gateway” to use the gateway adapter. The legacy Custom type (#8) cannot substitute for it.
+- **TokenHub or Sub2API upstream gateway**. Select “Gateway” to use the gateway adapter. The legacy Custom type (#8) cannot substitute for it.
 - **Multiple inbound paths, protocols, or providers**. Select Advanced Custom. Define the inbound paths, upstream paths, authentication, and transformers first.
 
 **Quick options**
@@ -344,15 +344,15 @@ For plugins that require signing in to an upstream account, “Connection and Mo
 > - The sign-in window is titled “Sign In to …” or “Sign In Again to …”. Depending on the plugin, you may be redirected to a sign-in page, asked to paste a callback URL, prompted to enter a device code, or shown a form.
 > - On success, the window displays “Signed In”. On failure, it shows “Sign-In Failed” and “Retry”. If the device code expires, it shows “Verification Code Expired” and “Start Over”.
 
-### Gateway Channels: New API and Sub2API
+### Gateway Channels: TokenHub and Sub2API
 
-- Channel Management - New API Gateway Channel
+- Channel Management - TokenHub Gateway Channel
 
-![Channel Management - New API Gateway Channel page](../../../../assets/guide/feature-guide/create-channel-newapi-gateway-channel.png)
+![Channel Management - TokenHub Gateway Channel page](../../../../assets/guide/feature-guide/create-channel-tokenhub-gateway-channel.png)
 
-New API and Sub2API both append the request path to the gateway Base URL. The standard configuration leaves `/v1` out of the Base URL, so enter a Base URL without a trailing `/v1`. Both gateways can support OpenAI, Responses, Claude, Gemini, and other APIs. The available capabilities depend on the gateway deployment.
+TokenHub and Sub2API both append the request path to the gateway Base URL. The standard configuration leaves `/v1` out of the Base URL, so enter a Base URL without a trailing `/v1`. Both gateways can support OpenAI, Responses, Claude, Gemini, and other APIs. The available capabilities depend on the gateway deployment.
 
-In New API, you can also use “Upstream Task Plugins” to bind task plugin extensions that support a New API upstream. The field description reads “This channel will provide the models from each selected plugin. The upstream New API gateway must have the same plugins installed.” These extensions run as part of the New API gateway channel (#60). [Standalone plugin channels](#standalone-plugin-channels) use a separate channel type.
+In TokenHub, you can also use “Upstream Task Plugins” to bind task plugin extensions that support a TokenHub upstream. The field description reads “This channel will provide the models from each selected plugin. The upstream TokenHub gateway must have the same plugins installed.” These extensions run as part of the TokenHub gateway channel (#60). [Standalone plugin channels](#standalone-plugin-channels) use a separate channel type.
 
 > [!NOTE]
 > **Tip**
@@ -640,7 +640,7 @@ All channel operations require the Admin or Root role. Each operation then check
 | Operate Channels | Test channels, check balances, enable or manually disable channels, repair channel consistency, fetch models for existing channels, check for upstream model updates, and enable or disable keys in multi-key channels. |
 | Edit Channel Routing | Edit models, Groups, mappings, status code mappings, test models, automatic bans, tags, notes, priorities (including drag-and-drop adjustments), and weights. Apply upstream model updates. |
 | Edit Sensitive Channel Settings | Create, delete, and duplicate channels. Modify credentials, types, Base URLs, proxies, request header overrides, parameter overrides, and other sensitive settings. Fetch models using a temporary configuration. Delete keys from multi-key channels. |
-| Bind Task Plugins | Create or modify task plugin bindings and bind plugin extensions to a New API gateway channel. Add request processing instances to a channel and view the instance list, with access limited to the list itself. |
+| Bind Task Plugins | Create or modify task plugin bindings and bind plugin extensions to a TokenHub gateway channel. Add request processing instances to a channel and view the instance list, with access limited to the list itself. |
 | Root and Security Verification | View full channel keys. This operation requires the Root role and successful security verification, and is rate-limited. The “View Channel Keys” permission does not grant access to this operation. |
 
 </div>
@@ -978,7 +978,7 @@ The page validates the settings first, followed by the server. Common messages a
 | “Unauthorized, insufficient privileges” | You changed sensitive settings such as credentials, channel type, Base URL, proxy, header overrides, or parameter overrides, but your account lacks the “Edit Sensitive Channel Settings” permission. | Ask a Root user to grant the permission or make the change for you. |
 | “Deployment region cannot be empty” or “Deployment region must include a default field” | The Vertex AI “Deployment Region” field is empty, or the JSON is missing `default`. | Enter a region. If you use JSON, include `default`. |
 | “Invalid channel extra settings format: …” | The channel’s extra settings are invalid JSON. | Correct the JSON and save again. |
-| `Codex key must be a valid JSON object`, `New API channel base URL cannot be empty`, or similar messages (English only) | The credentials or Base URL do not meet the requirements of the channel type. For example, Codex credentials must be a JSON object containing `access_token` and `account_id`, and TokenHub, vLLM, and SGLang channels require a Base URL. | Correct the corresponding field as indicated by the message. |
+| `Codex key must be a valid JSON object`, `TokenHub channel base URL cannot be empty`, or similar messages (English only) | The credentials or Base URL do not meet the requirements of the channel type. For example, Codex credentials must be a JSON object containing `access_token` and `account_id`, and TokenHub, vLLM, and SGLang channels require a Base URL. | Correct the corresponding field as indicated by the message. |
 
 </details>
 

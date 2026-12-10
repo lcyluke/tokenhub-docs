@@ -39,8 +39,6 @@
 - **具有插件绑定权限的管理员**：在渠道管理中选择可用插件并绑定渠道；这不等同于插件管理权限。
 - **API 用户**：使用自己实例的 API 密钥调用已开放的模型和接口，无需拥有插件管理权限。
 
-任务插件扩展的是网关本身。用于 AI 编码助手的扩展见 [Skills](../skills/README.md)。
-
 ## 推荐配置顺序
 
 1. 在[插件市场](README.md)查看插件的模型、接口、最新版本和迁移说明。
@@ -48,10 +46,3 @@
 3. 按插件报告的字段[配置用量与计费](billing.md)。
 4. 按[调用指南](usage.md)提交任务，检查状态和产物。
 
-## 规范与源码
-
-- [官方插件仓库](https://github.com/QuantumNous/new-api-plugins)
-- [Task Plugin API v1](https://github.com/QuantumNous/new-api-plugins/blob/main/docs/plugin-api/README.md)
-- [市场索引与发布说明规范](https://github.com/QuantumNous/new-api-plugins/blob/main/docs/marketplace.md)
-
-具体插件的版本、支持模型和更新记录以市场实时数据为准。

@@ -39,8 +39,6 @@ The master switch for task plugins controls the entire plugin system, including 
 - **Administrators with plugin binding permissions**: Select available plugins and bind channels in channel management; this is not equivalent to plugin management permissions.
 - **API Users**: Use their instance's API key to call open models and interfaces, without needing plugin management permissions.
 
-Task plugins extend the gateway itself. For extensions used by AI coding assistants, see [Skills](../skills/README.md).
-
 ## Recommended Configuration Order
 
 1. View plugin models, interfaces, latest versions, and migration instructions in the [Plugin Marketplace](README.md).
@@ -48,10 +46,3 @@ Task plugins extend the gateway itself. For extensions used by AI coding assista
 3. [Configure usage and billing](billing.md) according to the fields reported by the plugin.
 4. Submit tasks according to the [Calling Guide](usage.md), and check status and artifacts.
 
-## Specifications & Source Code
-
-- [Official Plugin Repository](https://github.com/QuantumNous/new-api-plugins)
-- [Task Plugin API v1](https://github.com/QuantumNous/new-api-plugins/blob/main/docs/plugin-api/README.md)
-- [Marketplace Index and Release Notes Specification](https://github.com/QuantumNous/new-api-plugins/blob/main/docs/marketplace.md)
-
-The specific plugin version, supported models, and update records are subject to real-time marketplace data.

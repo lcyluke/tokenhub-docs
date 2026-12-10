@@ -25,7 +25,7 @@ LangBot 支持接入本地部署的 TokenHub 和第三方使用 TokenHub 搭建�
         若是本地部署的 TokenHub 请自行配置 API 地址（可参考[容器网络连接](https://docs.langbot.app/zh/workshop/network-details.html)），若使用第三方 TokenHub 服务，可在页面上复制地址。注意，地址后需要添加`/v1`。
 
 2.  在 LangBot 中添加模型，选择使用 TokenHub 供应商，填写对应的 API key 和 API 地址
-    ![添加 TokenHub 模型](../../assets/langbot/add_newapi_model.png)
+    ![添加 TokenHub 模型](../../assets/langbot/add_tokenhub_model.png)
 
 3.  在流水线中选择使用模型
 

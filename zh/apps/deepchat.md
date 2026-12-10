@@ -44,7 +44,7 @@
 ### 方式二：手动导入
 
 1. 在 TokenHub 控制台复制 API Key 和站点地址
-   ![TokenHub 手动配置指引](../../assets/deepchat/7-new-api-manual-guidance.png)
+   ![TokenHub 手动配置指引](../../assets/deepchat/7-tokenhub-manual-guidance.png)
 
 2. 在 DeepChat 设置中添加或编辑 TokenHub Provider，填写 API 地址和 API Key
    ![DeepChat 手动配置指引](../../assets/deepchat/6-deepchat-manual-guidance.png)

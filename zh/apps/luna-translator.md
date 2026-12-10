@@ -56,7 +56,7 @@ LunaTranslator 支持接入本地部署的 TokenHub。请使用您自己部署�
 
    ![add_config](../../assets/luna_translator/add_config.png)
 
-2. 在 **`NewAPI`** -> `控制台` -> `令牌管理` 选项卡中选择要使用在 LunaTranslator 的令牌，点击聊天按钮旁的下拉选项，选择 `LunaTranslator`,将会跳转到 LunaTranslator 并自动配置 API 地址与 API Key
+2. 在 **`TokenHub`** -> `控制台` -> `令牌管理` 选项卡中选择要使用在 LunaTranslator 的令牌，点击聊天按钮旁的下拉选项，选择 `LunaTranslator`,将会跳转到 LunaTranslator 并自动配置 API 地址与 API Key
 
    ![跳转到 LunaTranslator](../../assets/luna_translator/jump_to_app.png)
 
@@ -74,7 +74,7 @@ LunaTranslator 支持接入本地部署的 TokenHub。请使用您自己部署�
 
 ### 手动配置
 
-1. 在 **`NewAPI`** -> `控制台` -> `令牌管理` 选项卡中获取 API Key
+1. 在 **`TokenHub`** -> `控制台` -> `令牌管理` 选项卡中获取 API Key
 
    ![获取 API Key](../../assets/luna_translator/copy_api_key.png)
 

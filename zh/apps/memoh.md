@@ -59,7 +59,7 @@ Memoh 支持接入任何 OpenAI 兼容的模型提供商，可以通过 TokenHub
 
 登录 Memoh Web 管理面板，进入提供商管理页面，点击TokenHub。
 
-![switch-to-newapi-provider](../../assets/memoh/switch_to_newapi_provider.png)
+![switch-to-tokenhub-provider](../../assets/memoh/switch_to_tokenhub_provider.png)
 
 在配置页面中填写以下信息：
 

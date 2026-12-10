@@ -101,13 +101,29 @@
 #### 4.修改配置文件
 
 > [!NOTE]
-> **一键修改 Codex CLI 配置文件**
+> **修改 Codex CLI 配置文件**
 >
-> ```powershell
-> iex (irm 'https://raw.githubusercontent.com/QuantumNous/new-api-docs/refs/heads/main/helper/codex-cli-setup.ps1')
+> 在 `%USERPROFILE%\.codex` 目录下创建或修改 `config.toml`，把地址换成你自己的 TokenHub 站点地址：
+>
+> ```toml
+> model = "gpt-5-codex"
+> model_provider = "tokenhub"
+> model_reasoning_effort = "medium"
+> disable_response_storage = true
+>
+> [model_providers.tokenhub]
+> name = "TokenHub"
+> base_url = "https://<your-tokenhub-domain>/v1"
+> wire_api = "responses"
 > ```
-
-![windows-configure](../../assets/codex/windows_configure.png)
+>
+> 再在同一目录创建 `auth.json`，填入你的 API 令牌：
+>
+> ```json
+> {
+>   "OPENAI_API_KEY": "sk-xxx"
+> }
+> ```
 
 #### 5.开始使用 Codex CLI
 
@@ -257,13 +273,29 @@ Homebrew 是 macOS 缺失的软件包的管理器。
 #### 4.修改配置文件
 
 > [!NOTE]
-> **一键修改 Codex CLI 配置文件**
+> **修改 Codex CLI 配置文件**
 >
-> ```bash
-> curl -fsSL https://raw.githubusercontent.com/QuantumNous/new-api-docs/refs/heads/main/helper/codex-cli-setup.sh | bash
+> 在 `~/.codex` 目录下创建或修改 `config.toml`，把地址换成你自己的 TokenHub 站点地址：
+>
+> ```toml
+> model = "gpt-5-codex"
+> model_provider = "tokenhub"
+> model_reasoning_effort = "medium"
+> disable_response_storage = true
+>
+> [model_providers.tokenhub]
+> name = "TokenHub"
+> base_url = "https://<your-tokenhub-domain>/v1"
+> wire_api = "responses"
 > ```
-
-![macos-configure](../../assets/codex/macos_configure.png)
+>
+> 再在同一目录创建 `auth.json`，填入你的 API 令牌：
+>
+> ```json
+> {
+>   "OPENAI_API_KEY": "sk-xxx"
+> }
+> ```
 
 #### 5.开始使用 Codex CLI
 
@@ -400,13 +432,29 @@ Codex CLI 需要 Node.js 环境才能运行。
 #### 3.修改配置文件
 
 > [!NOTE]
-> **一键修改 Codex CLI 配置文件**
+> **修改 Codex CLI 配置文件**
 >
-> ```bash
-> curl -fsSL https://raw.githubusercontent.com/QuantumNous/new-api-docs/refs/heads/main/helper/codex-cli-setup.sh | bash
+> 在 `~/.codex` 目录下创建或修改 `config.toml`，把地址换成你自己的 TokenHub 站点地址：
+>
+> ```toml
+> model = "gpt-5-codex"
+> model_provider = "tokenhub"
+> model_reasoning_effort = "medium"
+> disable_response_storage = true
+>
+> [model_providers.tokenhub]
+> name = "TokenHub"
+> base_url = "https://<your-tokenhub-domain>/v1"
+> wire_api = "responses"
 > ```
-
-![macos-configure](../../assets/codex/macos_configure.png)
+>
+> 再在同一目录创建 `auth.json`，填入你的 API 令牌：
+>
+> ```json
+> {
+>   "OPENAI_API_KEY": "sk-xxx"
+> }
+> ```
 
 #### 4.开始使用 Codex CLI
 

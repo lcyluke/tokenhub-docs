@@ -64,7 +64,7 @@ Please use your self-deployed TokenHub, or ensure that the service provider has 
 
 | Field | Value |
 | --- | --- |
-| Provider Name | For example `New API` |
+| Provider Name | For example `TokenHub` |
 | Provider Type | `OpenAI` (recommended) |
 | API Host | TokenHub site address, such as `https://your-tokenhub.example` |
 | API Key | Your TokenHub token |

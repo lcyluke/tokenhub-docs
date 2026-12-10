@@ -49,7 +49,7 @@ cp .env.example .env
 
 ```bash
 PORT=3000
-# SQL_DSN=postgresql://newapi:password@localhost:5432/tokenhub  # 推荐使用 PostgreSQL，取消注释并修改
+# SQL_DSN=postgresql://tokenhub:password@localhost:5432/tokenhub  # 推荐使用 PostgreSQL，取消注释并修改
 # REDIS_CONN_STRING=redis://localhost:6379         # 如使用Redis，取消注释并修改
 ```
 
@@ -745,5 +745,4 @@ tokenhub/                                 # 项目根目录
 > 如果您在开发过程中遇到问题，可以：
 >
 > 1. 查看 [GitHub Issues](https://github.com/lcyluke/tokenhub/issues)
-> 2. 加入 [QQ交流群](../../support/community-interaction.md)
 > 3. 通过 [问题反馈](../../support/feedback-issues.md) 页面提交问题

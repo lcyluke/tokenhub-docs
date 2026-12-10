@@ -56,7 +56,7 @@ LunaTranslator supports integration with locally deployed TokenHub. Please use y
 
     ![add_config](../../assets/luna_translator/add_config.png)
 
-2.  In the **`NewAPI`** -> `Console` -> `Token Management` tab, select the token you want to use in LunaTranslator, click the dropdown option next to the chat button, choose `LunaTranslator`, and you will be redirected to LunaTranslator with the API address and API Key automatically configured.
+2.  In the **`TokenHub`** -> `Console` -> `Token Management` tab, select the token you want to use in LunaTranslator, click the dropdown option next to the chat button, choose `LunaTranslator`, and you will be redirected to LunaTranslator with the API address and API Key automatically configured.
 
     ![跳转到 LunaTranslator](../../assets/luna_translator/jump_to_app.png)
 
@@ -74,7 +74,7 @@ LunaTranslator supports integration with locally deployed TokenHub. Please use y
 
 ### Manual Configuration
 
-1.  In the **`NewAPI`** -> `Console` -> `Token Management` tab, obtain the API Key.
+1.  In the **`TokenHub`** -> `Console` -> `Token Management` tab, obtain the API Key.
 
     ![获取 API Key](../../assets/luna_translator/copy_api_key.png)
 

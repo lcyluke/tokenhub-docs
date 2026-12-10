@@ -18,7 +18,7 @@
 
 ## 接入另一个 TokenHub 网关
 
-当上游也是 New API 时，选择 **New API（类型 60）**，填写上游网关地址及其 API 密钥，并绑定支持 `new_api` 上游的插件。两端都需要安装、启用同一插件，且版本支持所需契约；未声明 `meta.upstreams` 中的 `new_api` 的插件不能绑定此渠道。
+当上游也是 TokenHub 时，选择 **TokenHub（类型 60）**，填写上游网关地址及其 API 密钥，并绑定支持 `new_api` 上游的插件。两端都需要安装、启用同一插件，且版本支持所需契约；未声明 `meta.upstreams` 中的 `new_api` 的插件不能绑定此渠道。
 
 类型 60 可以绑定多个插件，使用 `setting.task_extend_plugin_keys`，并兼容 `setting.task_plugin_key`。多个已绑定插件支持同一模型时，按插件 key 升序选择首个可用候选。宿主以 Bearer 方式发送上游网关密钥，插件根据 `ctx.upstream.kind` 构造自己的原生路径。不要把厂商 API Key 或 OAuth 凭据当作上游网关密钥。
 

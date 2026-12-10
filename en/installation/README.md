@@ -14,8 +14,6 @@ TokenHub supports multiple deployment methods. You can choose the most suitable 
 
   - [**Docker Compose Deployment**](deployment-methods/docker-compose-installation.md) — Orchestrate multiple services using Docker Compose, suitable for production environments.
   - [**Docker Single Container Deployment**](deployment-methods/docker-installation.md) — Quick deployment using Docker image, suitable for personal use.
-  - [**1Panel Deployment**](deployment-methods/1panel-installation.md) — Quick deployment via 1Panel graphical interface.
-  - [**Baota Panel Deployment**](deployment-methods/bt-docker-installation.md) — Quick deployment via Baota Panel graphical interface.
   - [**Cluster Deployment Mode**](deployment-methods/cluster-deployment.md) — Multi-node distributed deployment for high availability and load balancing.
   - [**Local Development Deployment**](deployment-methods/local-development.md) — Suitable for developers contributing code and customizing features.
 

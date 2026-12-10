@@ -53,7 +53,7 @@
 
 Provider Type: Types supported by TokenHub
 API Key: Obtained from TokenHub
-API Address: TokenHub site address (e.g., `https://<your-newapi-domain>/v1`)
+API Address: TokenHub site address (e.g., `https://<your-tokenhub-domain>/v1`)
 
 Please use your self-deployed TokenHub, or ensure that the service provider offers TokenHub services with legitimate upstream authorization and compliance obligations. Do not connect API addresses or keys from unknown sources to a production environment.
 
@@ -71,10 +71,10 @@ Please use your self-deployed TokenHub, or ensure that the service provider offe
 3.  **Add New Provider**
     - Click "Add Model"
     - Select TokenHub
-    ![Add TokenHub Provider](../../assets/aionui/newapi_provider.png)
+    ![Add TokenHub Provider](../../assets/aionui/tokenhub_provider.png)
 
 4.  **Configure API Information**
-    - API Address: Enter your TokenHub site address (format: `https://<your-newapi-domain>/v1`)
+    - API Address: Enter your TokenHub site address (format: `https://<your-tokenhub-domain>/v1`)
     - API Key: Paste the API Key copied from the TokenHub console
 
 5.  **Add Model**

@@ -6,8 +6,8 @@
 > **Contract Status and Authoritative Sources**
 >
 > This repository marks API v1 as a contract that has not yet been officially released. New capabilities may still use `apiVersion: 1`, and older hosts may reject unrecognized fields. This page summarizes the contract; the complete signature and validation structure are subject to
-> [v1.d.ts](https://github.com/QuantumNous/new-api-plugins/blob/main/docs/plugin-api/v1.d.ts), [v1.schema.json](https://github.com/QuantumNous/new-api-plugins/blob/main/docs/plugin-api/v1.schema.json)
-> and the [original specification](https://github.com/QuantumNous/new-api-plugins/blob/main/docs/plugin-api/v1.md).
+> v1.d.ts, v1.schema.json
+> and the original specification.
 
 ## Manifest: `meta`
 
@@ -26,7 +26,7 @@
 | `sortPriority`                  | integer              | Display sort order, larger value means higher priority; does not affect routing priority |
 | `baseUrl`                       | string               | Default upstream address usable by channel type 61                          |
 | `allowedHosts`                  | string[]             | Additional hosts allowed to access beyond channel host, can include port    |
-| `upstreams` | `("vendor" \| "new_api")[]` | Optional upstream kinds; vendor support is implied, while `new_api` enables binding to type-60 New API channels |
+| `upstreams` | `("vendor" \| "new_api")[]` | Optional upstream kinds; vendor support is implied, while `new_api` enables binding to type-60 TokenHub channels |
 | `auth`                          | string / object      | `none`, `api_key`, `vertex_oauth` or authentication object defined by specification |
 | `channelTypes`                  | number[]             | Adaptable legacy channel types; third-party plugins typically use key binding for type 61 |
 | `scope` | object | Models and channel types a request processing plugin asks to handle |
@@ -122,7 +122,7 @@ Optional usage and artifact hooks are detected once when the plugin loads. An ex
 
 ### Upstream kinds and gateway connections
 
-`meta.upstreams` accepts the distinct values `vendor` and `new_api`. Vendor support is implicit. Declare `new_api` to use a New API gateway with this plugin installed as the upstream. Type 60 binds plugins through `setting.task_plugin_key` or `setting.task_extend_plugin_keys`. Types 60 and 61 are reserved. Multiple plugins may list the same legacy channel type in `channelTypes`.
+`meta.upstreams` accepts the distinct values `vendor` and `new_api`. Vendor support is implicit. Declare `new_api` to use a TokenHub gateway with this plugin installed as the upstream. Type 60 binds plugins through `setting.task_plugin_key` or `setting.task_extend_plugin_keys`. Types 60 and 61 are reserved. Multiple plugins may list the same legacy channel type in `channelTypes`.
 
 The host supplies `ctx.upstream` on `DriverContext`, `TaskQueryContext`, `BatchQueryContext`, and the `buildContentRequest` context as `{ kind: "vendor" }` or `{ kind: "new_api" }`. Treat a missing field as `vendor`. For `new_api`, construct the plugin's own native paths, such as `/doubao/api/v3/...` or `/ali/api/v1/...`, instead of copying vendor paths. No prefix change is needed when the paths already match native routes or the plugin uses only host protocols.
 
@@ -189,7 +189,7 @@ routes: [
 
 Built-in and uploaded plugins both serve their declared paths and a copy under `/{key}`. For example, a plugin with key `demo-task` declaring `POST /v1/systemone` serves both `/v1/systemone` and `/demo-task/v1/systemone`. A path whose first segment is already the key or a proper prefix of it, such as `/ali/...` for `alibaba`, keeps that address without another copy.
 
-A host route of the same HTTP method, including its trailing-slash redirect, takes precedence. The gateway also skips a top-level path whose first segment belongs to another plugin's key or a built-in plugin's own prefix. The `/{key}` address remains available, and the plugin list (`GET /api/plugin/task`) and detail report skipped declarations in `skipped_routes`, for example `GET /v1/models`. The host's Video retrieval and Gemini `predictLongRunning` routes have specific plugin handoffs described in the [Manifest section](https://github.com/QuantumNous/new-api-plugins/blob/main/docs/plugin-api/v1.md#manifest).
+A host route of the same HTTP method, including its trailing-slash redirect, takes precedence. The gateway also skips a top-level path whose first segment belongs to another plugin's key or a built-in plugin's own prefix. The `/{key}` address remains available, and the plugin list (`GET /api/plugin/task`) and detail report skipped declarations in `skipped_routes`, for example `GET /v1/models`. The host's Video retrieval and Gemini `predictLongRunning` routes have specific plugin handoffs described in the Manifest section.
 
 Routes intersecting `/v1/tasks`, `/assets`, or reserved console paths fail compilation. Plugin keys must also avoid `api`, host route prefixes such as `v1`, `v1beta`, `mj`, `pg`, and `dashboard`, and built-in plugin prefixes. Conflicting keys are rejected during compilation or route registration.
 
@@ -279,4 +279,4 @@ The Root management interface is located at `/api/plugin/task`, including upload
 
 The runtime is published atomically as a complete generation. Requests consistently use one generation, while background polling may use updated plugins. Multi-node troubleshooting should compare database override revisions, not directly compare the auto-incrementing generation numbers of each node.
 
-For debugging steps, see [Development Guide](development.md); for release checks, see [Publishing Specification](publishing.md).
+For debugging steps, see [Development Guide](development.md).

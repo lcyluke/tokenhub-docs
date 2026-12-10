@@ -65,7 +65,7 @@
 
 | 字段 | 填法 |
 | --- | --- |
-| 服务商名称 | 例如 `New API` |
+| 服务商名称 | 例如 `TokenHub` |
 | 服务商类型 | `OpenAI`（推荐） |
 | API 地址 | TokenHub 站点地址，如 `https://your-tokenhub.example` |
 | API 密钥 | TokenHub 令牌 |

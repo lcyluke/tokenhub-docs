@@ -153,15 +153,14 @@ Claude Code 需要 Node.js 环境才能运行。
 #### 4.设置环境变量
 
 > [!NOTE]
-> **一键设置命令 (Windows 系统)**
+> **设置环境变量 (Windows 系统)**
 >
-> 为了让 Claude Code 连接到你的中转服务，需要设置多个环境变量：
-
-```powershell
-iex (irm 'https://raw.githubusercontent.com/QuantumNous/new-api-docs/refs/heads/main/helper/claude-cli-setup.ps1')
-```
-
-![windows-configure](../../assets/claude_code/windows_configure.png)
+> 在 PowerShell 中运行以下命令，把地址和令牌换成你自己的 TokenHub 站点地址和 API 令牌，然后重新打开终端：
+>
+> ```powershell
+> setx ANTHROPIC_BASE_URL "https://<your-tokenhub-domain>"
+> setx ANTHROPIC_AUTH_TOKEN "sk-xxx"
+> ```
 
 #### 5.开始使用 Claude Code
 
@@ -243,15 +242,17 @@ iex (irm 'https://raw.githubusercontent.com/QuantumNous/new-api-docs/refs/heads/
 为了让 Claude Code 连接到第三方中转服务，需要设置环境变量：
 
 > [!NOTE]
-> **一键设置 Claude Code 环境变量**
+> **设置 Claude Code 环境变量**
 >
-> 输入命令：
+> 运行以下命令，把地址和令牌换成你自己的 TokenHub 站点地址和 API 令牌：
 >
 > ```bash
-> curl -fsSL https://raw.githubusercontent.com/QuantumNous/new-api-docs/refs/heads/main/helper/claude-cli-setup.sh | bash
+> echo 'export ANTHROPIC_BASE_URL="https://<your-tokenhub-domain>"' >> ~/.zshrc
+> echo 'export ANTHROPIC_AUTH_TOKEN="sk-xxx"' >> ~/.zshrc
+> source ~/.zshrc
 > ```
-
-![macos-configure](../../assets/claude_code/macos_configure.png)
+>
+> 使用其他 shell 时，把 `~/.zshrc` 换成对应的配置文件（如 `~/.bashrc`）。
 
 > [!NOTE]
 > **验证 Claude Code 安装**
@@ -366,15 +367,17 @@ iex (irm 'https://raw.githubusercontent.com/QuantumNous/new-api-docs/refs/heads/
 为了让 Claude Code 连接到你的中转服务，需要设置两个环境变量：
 
 > [!NOTE]
-> **一键修改环境变量**
+> **设置 Claude Code 环境变量**
 >
-> 输入命令：
+> 运行以下命令，把地址和令牌换成你自己的 TokenHub 站点地址和 API 令牌：
 >
 > ```bash
-> curl -fsSL https://raw.githubusercontent.com/QuantumNous/new-api-docs/refs/heads/main/helper/claude-cli-setup.sh | bash
+> echo 'export ANTHROPIC_BASE_URL="https://<your-tokenhub-domain>"' >> ~/.bashrc
+> echo 'export ANTHROPIC_AUTH_TOKEN="sk-xxx"' >> ~/.bashrc
+> source ~/.bashrc
 > ```
-
-![macos-configure](../../assets/claude_code/macos_configure.png)
+>
+> 使用其他 shell 时，把 `~/.bashrc` 换成对应的配置文件（如 `~/.zshrc`）。
 
 #### 3.开始使用 Claude Code
 

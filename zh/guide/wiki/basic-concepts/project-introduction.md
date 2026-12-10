@@ -1,29 +1,14 @@
 # 项目介绍
 
-> 了解 New API，面向合法授权场景的 AI API 网关与用量管理系统
-
-<div className="my-8 text-center">
-  
-  <h1 className="mt-4 mb-2 text-4xl font-bold">New API</h1>
-  <img
-    src="../../../../assets/trendshift.svg"
-    alt="NewAPI Trendshift Badge"
-    className="mx-auto mt-4"
-    style={{ width: '250px', height: '55px' }}
-    width="250"
-    height="55"
-  />
-</div>
+> 了解 TokenHub，面向合法授权场景的 AI API 网关与用量管理系统
 
 ## 概述
 
-New API 是面向合法授权场景的 AI API 网关与用量管理系统，为您的 AI 应用提供统一的基础设施，默认面向自用、团队内部和企业私有化部署。
+TokenHub 是面向合法授权场景的 AI API 网关与用量管理系统，为您的 AI 应用提供统一的基础设施，默认面向自用、团队内部和企业私有化部署。
 
 > [!NOTE]
-> New API 无缝集成全球主流 AI 服务提供商，包括 OpenAI、Anthropic、Google
+> TokenHub 无缝集成全球主流 AI 服务提供商，包括 OpenAI、Anthropic、Google
 > Gemini、DeepSeek、Midjourney、Suno 等 30+ 模型服务。
-
-网关的适用场景、模型路由、访问控制与部署要求见[开源 AI 网关详情](https://www.newapi.ai/zh/ai-gateway)（[国内站](https://www.newapi.pro/zh/ai-gateway)）。
 
 ### 核心特性
 
@@ -36,16 +21,16 @@ New API 是面向合法授权场景的 AI API 网关与用量管理系统，为�
 
 ## 许可证
 
-New API 采用 **GNU AGPLv3** 开源协议，只要遵守开源协议即可免费使用。
+TokenHub 采用 **GNU AGPLv3** 开源协议，只要遵守开源协议即可免费使用。
 
 > [!WARNING]
-> 在使用 New API 之前，请阅读[项目
+> 在使用 TokenHub 之前，请阅读[项目
 > LICENSE](https://github.com/lcyluke/tokenhub/blob/main/LICENSE)
 > 中的完整许可条款。
 
 ### 开源许可证（AGPLv3）
 
-在 AGPLv3 下，您可以自由地使用、修改和分发 New API。
+在 AGPLv3 下，您可以自由地使用、修改和分发 TokenHub。
 
 **主要条款：**
 
@@ -53,13 +38,9 @@ New API 采用 **GNU AGPLv3** 开源协议，只要遵守开源协议即可免�
 - 完整许可文本：[GNU AGPLv3](https://www.gnu.org/licenses/agpl-3.0.html)
 - **核心义务**：如果您修改并作为网络服务（SaaS）部署，您必须在 AGPLv3 下提供完整的源代码
 
-### 商业授权
-
-如果您所在的组织政策不允许使用 AGPLv3 许可的软件，或您希望规避 AGPLv3 的开源义务，请发送邮件至：[support@quantumnous.com](mailto:support@quantumnous.com)
-
 ### 贡献
 
-所有对 New API 的贡献均在 AGPLv3 下授权。
+所有对 TokenHub 的贡献均在 AGPLv3 下授权。
 
 **提交贡献即表示：**
 
@@ -74,7 +55,7 @@ New API 采用 **GNU AGPLv3** 开源协议，只要遵守开源协议即可免�
 ## 免责声明
 
 > [!CAUTION]
-> 在使用 New API 之前，请阅读并理解这些重要声明。
+> 在使用 TokenHub 之前，请阅读并理解这些重要声明。
 
 **1. 合法授权与合规使用**
 
@@ -101,5 +82,5 @@ New API 采用 **GNU AGPLv3** 开源协议，只要遵守开源协议即可免�
 用户有责任确保遵守适用于其司法管辖区和使用场景的所有地方、国家和国际法律法规。
 
 > [!WARNING]
-> New API
+> TokenHub
 > 按"原样"提供，不提供任何形式的保证。开发者和维护者对使用本软件产生的任何损害或法律问题不承担责任。
