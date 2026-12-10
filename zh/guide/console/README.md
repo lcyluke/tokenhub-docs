@@ -1,0 +1,15 @@
+# 控制台
+
+- [数据看板](dashboard.md)
+- [API 令牌](api-token.md)
+- [渠道](channel-management.md)
+- [聊天](chat.md)
+- [操练场](playground.md)
+- [使用日志](usage-log.md)
+- [绘图日志](drawing-log.md)
+- [任务日志](task-log.md)
+- [用户管理](user-management.md)
+- [兑换码](redeem-code-management.md)
+- [钱包](wallet.md)
+- [个人设置](profile.md)
+- [设置](settings)

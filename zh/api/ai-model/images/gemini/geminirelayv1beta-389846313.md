@@ -1,0 +1,5 @@
+# OpenAI聊天格式
+
+Gemini 图片生成
+
+**API:** `POST /v1/chat/completions` — [OpenAPI](../../../../../openapi/generated/ai-model/%E5%9B%BE%E5%83%8F%EF%BC%88Images%EF%BC%89/%E5%8E%9F%E7%94%9FGemini%E6%A0%BC%E5%BC%8F/post-v1-chat-completions-geminirelayv1beta-389846313-389846313.json)
