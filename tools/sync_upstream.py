@@ -333,11 +333,27 @@ def write_readme(out, docs, commit):
         f.write('\n'.join(lines))
 
 
+# Locale-relative pages written for TokenHub rather than copied from upstream.
+LOCAL_PAGES = (
+    'guide/wiki/changelog.md',
+    'guide/wiki/project-records/changelog.md',
+)
+
+
 def main():
     src = os.path.abspath(sys.argv[1])
     locales = sys.argv[2:] or ['zh', 'en']
     out = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     docs = os.path.join(src, 'content', 'docs')
+
+    # Pages maintained in this repo: keep them across a re-sync.
+    kept = {}
+    for locale in locales:
+        for rel in LOCAL_PAGES:
+            path = os.path.join(out, locale, rel)
+            if os.path.exists(path):
+                with open(path, encoding='utf8') as f:
+                    kept[path] = f.read()
 
     for locale in locales:
         shutil.rmtree(os.path.join(out, locale), ignore_errors=True)
@@ -364,6 +380,10 @@ def main():
     for locale in locales:
         write_folder_readmes(out, docs, locale)
     write_readme(out, docs, commit)
+    for path, text in kept.items():
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, 'w', encoding='utf8') as f:
+            f.write(text)
 
 
 if __name__ == '__main__':
