@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/tokenhub-logo.svg" alt="TokenHub" width="96" />
+</p>
+
 # TokenHub 文档 / TokenHub Docs
 
 TokenHub 基于开源项目 [New API](https://github.com/QuantumNous/new-api) 构建，本文档的功能说明、部署方式和 API 参考同样适用于 TokenHub。
