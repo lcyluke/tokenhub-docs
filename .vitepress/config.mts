@@ -203,7 +203,12 @@ export default defineConfig({
   srcExclude: ['README.md', 'assets/**', 'public/**', 'tools/**', 'openapi/**', 'node_modules/**'],
   rewrites: (page: string) => page.replace(/(^|\/)README\.md$/, '$1index.md'),
   ignoreDeadLinks: [/^https?:\/\/localhost/, /^https?:\/\/127\.0\.0\.1/],
-  head: [['link', { rel: 'icon', type: 'image/svg+xml', href: `${BASE}tokenhub-logo.svg` }]],
+  // Tab icon: the T-node mark simplified for 16-32 px (the header keeps the
+  // full logo); ?v= drops an icon cached from an earlier version.
+  head: [
+    ['link', { rel: 'icon', href: `${BASE}favicon.ico?v=3`, sizes: '16x16 32x32 48x48' }],
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: `${BASE}favicon.svg?v=3` }],
+  ],
   markdown: {
     config: markdownPlugin,
   },
