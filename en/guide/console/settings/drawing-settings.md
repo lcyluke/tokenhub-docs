@@ -1,0 +1,5 @@
+# Drawing Settings
+
+Here you can adjust settings related to the drawing function.
+
+![Drawing Settings](../../../../assets/guide/drawing-setting.png)

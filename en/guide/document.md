@@ -1,0 +1,5 @@
+# Documentation
+
+Clicking "Documentation" in the top navigation bar will redirect to the documentation webpage (the documentation address is configured in System Settings -> Operation Settings).
+
+![Documentation](../../assets/guide/document.png)

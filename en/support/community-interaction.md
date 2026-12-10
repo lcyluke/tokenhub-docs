@@ -1,0 +1,35 @@
+# Discord Community
+
+> Read the community rules and complete the questionnaire to get an invitation to the New API Discord community.
+
+Welcome to the New API Discord community! Here, you can exchange experiences and share ideas with other developers.
+
+## 📜 Community Rules
+
+To maintain a positive community atmosphere, please adhere to the following rules:
+
+> [!WARNING]
+> **Important Notice**
+>
+> Violation of the following rules may result in removal from the Discord community. Please read and adhere to them carefully.
+
+1.  Community administrators are not obligated to provide any technical support. If you have questions, please submit an [issue](feedback-issues.md)
+2.  Discord discussions should focus on the use, deployment, development, and feedback of New API's open-source project. Do not post information related to account trading, purchase guidance, or solicitations.
+3.  This community is solely for open-source community communication. Please obtain project information through official repositories, documentation, and community channels.
+4.  New API adopts the GNU AGPLv3 open-source license. It can be used for free as long as the license is complied with. For details, please refer to [Project Introduction](../guide/wiki/basic-concepts/project-introduction.md)
+5.  When using this project, you should comply with relevant laws and regulations, upstream terms of service, platform rules, and content security requirements.
+6.  Community discussions should revolve around legal authorization, compliant deployment, and legitimate engineering issues. Related messages and member moderation will be handled according to community rules.
+
+> [!NOTE]
+> **Friendly Reminder**
+>
+> If you have any feature suggestions or bug feedback, it is recommended to submit an issue directly on GitHub, which allows for better tracking and resolution of problems.
+
+## 🤝 Join the New API Discord Community
+
+> [!NOTE]
+> **Please Complete the Questionnaire Before Joining**
+>
+> Please read the community rules above carefully, then complete the following questionnaire for verification. The Discord invitation link will be displayed once all answers are correct. You will be asked to confirm before submitting. Any incorrect answer after confirmation prevents further attempts in this browser, including after a refresh or language change.
+
+[Interactive content — open it on the original site](https://docs.newapi.ai/en/docs/support/community-interaction)

@@ -1,0 +1,5 @@
+# Playground
+
+Here you can quickly engage in AI chat, facilitating testing and use.
+
+![Playground](../../../assets/guide/feature-guide/playground.png)

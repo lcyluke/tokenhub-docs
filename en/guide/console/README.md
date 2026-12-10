@@ -1,0 +1,15 @@
+# Console
+
+- [Dashboard](dashboard.md)
+- [API Tokens](api-token.md)
+- [Channels](channel-management.md)
+- [Chat](chat.md)
+- [Playground](playground.md)
+- [Usage Logs](usage-log.md)
+- [Drawing Log](drawing-log.md)
+- [Task Logs](task-log.md)
+- [User Management](user-management.md)
+- [Redemption Codes](redeem-code-management.md)
+- [Wallet](wallet.md)
+- [Personal Settings](profile.md)
+- [Settings](settings)

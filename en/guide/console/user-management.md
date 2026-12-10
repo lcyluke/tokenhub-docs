@@ -1,0 +1,5 @@
+# User Management
+
+Here you can manage registered users of NewAPI.
+
+![User Management](../../../assets/guide/user-management.png)

@@ -1,0 +1,5 @@
+# Home
+
+Homepage content can be configured in System Settings -> Other Settings.
+
+![Homepage](../../assets/guide/home.png)

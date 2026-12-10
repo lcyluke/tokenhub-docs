@@ -1,0 +1,5 @@
+# Dashboard
+
+Here you can view NewAPI's overall statistics.
+
+![Dashboard](../../../assets/guide/dashboard.png)

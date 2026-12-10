@@ -1,0 +1,5 @@
+# Task Logs
+
+Suno task logs can be viewed here.
+
+![Task Logs](../../../assets/guide/task-log.png)

@@ -1,0 +1,321 @@
+# Environment Variable Configuration Guide
+
+This document lists all environment variables supported by New API and explains how to configure them. You can set these variables to customize system behavior.
+
+> [!NOTE]
+> **Tip**
+>
+> New API can read environment variables from a `.env` file. Use `.env.example`
+> as a template and rename it to `.env` before use.
+
+## Basic Configuration
+
+| Environment Variable | Description | Default | Example |
+| -------------------- | ----------- | ------- | ------- |
+| `PORT` | Port the service listens on | `3000` | `PORT=8080` |
+| `TZ` | Time zone | - | `TZ=America/New_York` |
+| `VERSION` | Overrides the runtime version number | - | `VERSION=1.2.3` |
+
+## Database Configuration
+
+| Environment Variable | Description | Default | Example |
+| -------------------- | ----------- | ------- | ------- |
+| `SQL_DSN` | Database connection string | SQLite (`one-api.db`) | PostgreSQL (recommended) `SQL_DSN=postgresql://root:123456@postgres:5432/new-api` \| MySQL `SQL_DSN=root:123456@tcp(localhost:3306)/new-api` |
+| `SQL_MAX_IDLE_CONNS` | Maximum number of idle connections in the pool | `100` | `SQL_MAX_IDLE_CONNS=50` |
+| `SQL_MAX_OPEN_CONNS` | Maximum number of open connections in the pool | `1000` | `SQL_MAX_OPEN_CONNS=500` |
+| `SQL_MAX_LIFETIME` | Maximum connection lifetime (seconds) | `60` | `SQL_MAX_LIFETIME=120` |
+| `LOG_SQL_DSN` | Connection string for a separate database that stores the log table | - | `LOG_SQL_DSN=postgresql://root:123456@postgres:5432/oneapi_logs` |
+| `SQLITE_PATH` | SQLite database path | `one-api.db` | `SQLITE_PATH=/var/lib/new-api/new-api.db` |
+
+> [!NOTE]
+> **Database Recommendation**
+>
+> PostgreSQL is recommended for production. MySQL remains a compatible option.
+> If `SQL_DSN` is unset, New API uses SQLite, which is better suited to local development and testing.
+
+## Cache Configuration
+
+| Environment Variable | Description | Default | Example |
+| -------------------- | ----------- | ------- | ------- |
+| `REDIS_CONN_STRING` | Redis connection string | - | `REDIS_CONN_STRING=redis://default:redispw@localhost:6379` |
+| `REDIS_POOL_SIZE` | Redis connection pool size | `10` | `REDIS_POOL_SIZE=20` |
+| `MEMORY_CACHE_ENABLED` | Enables in-memory caching (automatically enabled when Redis is enabled) | `false` | `MEMORY_CACHE_ENABLED=true` |
+| `SYNC_FREQUENCY` | Cache synchronization interval and maximum session cache staleness (seconds) in deployments with a separate Redis instance per node. Other nodes check for synchronization tasks roughly every 3 seconds. This setting controls the fallback full reload interval. | `60` | `SYNC_FREQUENCY=60` |
+| `BATCH_UPDATE_ENABLED` | Enables batching of database updates | `false` | `BATCH_UPDATE_ENABLED=true` |
+| `BATCH_UPDATE_INTERVAL` | Interval for batching updates (seconds) | `5` | `BATCH_UPDATE_INTERVAL=10` |
+
+`REDIS_CONN_STRING` must point to a single Redis-compatible endpoint, with credentials included directly in the URI. New API has no built-in support for parsing Redis Cluster or Sentinel node lists. For high availability, use a managed service or proxy that exposes a single compatible endpoint.
+
+The database is the sole source of truth for dashboard session state. The TTL of a session hash in Redis is the lesser of the session’s remaining lifetime and the effective `SYNC_FREQUENCY`. Reads leave the TTL unchanged. A delayed cache write for an active session uses only the time remaining in the observation window that began when the database was read. This prevents the entry from receiving a full TTL after the revocation tombstone expires.
+
+## Multi-Node and Security Configuration
+
+| Environment Variable | Description | Default | Example |
+| -------------------- | ----------- | ------- | ------- |
+| `SESSION_SECRET` | Session secret (required for multi-node deployments) | - | `SESSION_SECRET=your_session_secret` |
+| `CRYPTO_SECRET` | HMAC secret for cache keys. Nodes sharing Redis must use the same effective value. | Uses `SESSION_SECRET` | `CRYPTO_SECRET=your_crypto_secret` |
+| `FRONTEND_BASE_URL` | Frontend base URL. Secondary nodes redirect requests for unmatched routes to this address. | - | `FRONTEND_BASE_URL=https://<your-newapi-domain>` |
+| `NODE_TYPE` | Node type | `master` | `NODE_TYPE=slave` |
+| `TLS_INSECURE_SKIP_VERIFY` | Skips TLS certificate verification globally | `false` | `TLS_INSECURE_SKIP_VERIFY=true` |
+| `TRUSTED_REDIRECT_DOMAINS` | Comma-separated list of trusted redirect domains | - | `TRUSTED_REDIRECT_DOMAINS=example.com,api.example.com` |
+| `TRUSTED_PROXIES` | Comma-separated list of trusted reverse proxy IP addresses or CIDR ranges. Set to `none` to trust no proxies. If a proxy’s address is outside the trusted ranges, all requests from it are counted against the proxy’s IP address. | When unset or empty, trusts loopback, private network ranges (`10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`), and IPv6 unique local addresses (ULAs) | `TRUSTED_PROXIES=203.0.113.10,10.1.0.0/16` |
+| `NODE_NAME` | Node name used to identify each instance. Use a unique name for each instance. | Uses the operating system hostname when unset | `NODE_NAME=node-1` |
+| `PASSWORD_LOGIN_ENCRYPTION_ENABLED` | Enables encryption of passwords in transit. New API reads this setting at startup, so changes require a restart. Use the same value on all nodes. | `false` | `PASSWORD_LOGIN_ENCRYPTION_ENABLED=true` |
+
+> [!WARNING]
+> **SESSION_SECRET Requirements**
+>
+> New API refuses to start if `SESSION_SECRET` is set to `random_string`. All nodes in a multi-node deployment must use the same secret.
+
+> [!NOTE]
+> **Cluster Deployment**
+>
+> For instructions on setting up a complete cluster with these environment variables, see the [Cluster Deployment Guide](../deployment-methods/cluster-deployment.md).
+
+## User and Token Configuration
+
+| Environment Variable | Description | Default | Example |
+| -------------------- | ----------- | ------- | ------- |
+| `GENERATE_DEFAULT_TOKEN` | Generates an initial token for newly registered users | `false` | `GENERATE_DEFAULT_TOKEN=true` |
+| `NOTIFICATION_LIMIT_DURATION_MINUTE` | Notification rate limit window (minutes) | `10` | `NOTIFICATION_LIMIT_DURATION_MINUTE=15` |
+| `NOTIFY_LIMIT_COUNT` | Maximum number of notifications within the specified window | `2` | `NOTIFY_LIMIT_COUNT=3` |
+
+## Request Rate Limit Configuration
+
+| Environment Variable | Description | Default | Example |
+| -------------------- | ----------- | ------- | ------- |
+| `GLOBAL_API_RATE_LIMIT_ENABLE` | Enables global API rate limiting | `true` | `GLOBAL_API_RATE_LIMIT_ENABLE=false` |
+| `GLOBAL_API_RATE_LIMIT` | Global API rate limit per IP address | `360` | `GLOBAL_API_RATE_LIMIT=100` |
+| `GLOBAL_API_RATE_LIMIT_DURATION` | Global API rate limit window (seconds) | `180` | `GLOBAL_API_RATE_LIMIT_DURATION=120` |
+| `GLOBAL_WEB_RATE_LIMIT_ENABLE` | Enables global web rate limiting | `true` | `GLOBAL_WEB_RATE_LIMIT_ENABLE=false` |
+| `GLOBAL_WEB_RATE_LIMIT` | Global web rate limit per IP address | `120` | `GLOBAL_WEB_RATE_LIMIT=30` |
+| `GLOBAL_WEB_RATE_LIMIT_DURATION` | Global web rate limit window (seconds) | `180` | `GLOBAL_WEB_RATE_LIMIT_DURATION=120` |
+| `CRITICAL_RATE_LIMIT_ENABLE` | Enables rate limiting for critical operations | `true` | `CRITICAL_RATE_LIMIT_ENABLE=false` |
+| `CRITICAL_RATE_LIMIT` | Maximum number of critical operations per window | `20` | `CRITICAL_RATE_LIMIT=10` |
+| `CRITICAL_RATE_LIMIT_DURATION` | Rate limit window for critical operations (seconds) | `1200` | `CRITICAL_RATE_LIMIT_DURATION=600` |
+| `GLOBAL_STATIC_RATE_LIMIT_ENABLE` | Enables global rate limiting for static assets | `false` | `GLOBAL_STATIC_RATE_LIMIT_ENABLE=true` |
+| `GLOBAL_STATIC_RATE_LIMIT` | Global rate limit for static assets per IP address | `1000` | `GLOBAL_STATIC_RATE_LIMIT=500` |
+| `GLOBAL_STATIC_RATE_LIMIT_DURATION` | Global rate limit window for static assets (seconds) | `180` | `GLOBAL_STATIC_RATE_LIMIT_DURATION=120` |
+| `SEARCH_RATE_LIMIT_ENABLE` | Enables search rate limiting | `true` | `SEARCH_RATE_LIMIT_ENABLE=false` |
+| `SEARCH_RATE_LIMIT` | Maximum number of searches per window | `10` | `SEARCH_RATE_LIMIT=20` |
+| `SEARCH_RATE_LIMIT_DURATION` | Search rate limit window (seconds) | `60` | `SEARCH_RATE_LIMIT_DURATION=120` |
+
+## Relay and Proxy Configuration
+
+| Environment Variable | Description | Default | Example |
+| -------------------- | ----------- | ------- | ------- |
+| `RELAY_TIMEOUT` | Relay request timeout (seconds). Set to `0` for no timeout. | `0` | `RELAY_TIMEOUT=60` |
+| `STREAMING_TIMEOUT` | Timeout for a single streaming response (seconds) | `300` | `STREAMING_TIMEOUT=120` |
+| `RELAY_MAX_IDLE_CONNS` | Maximum number of idle connections in the relay HTTP client pool | `500` | `RELAY_MAX_IDLE_CONNS=1000` |
+| `RELAY_MAX_IDLE_CONNS_PER_HOST` | Maximum number of idle connections per host in the relay HTTP client pool | `100` | `RELAY_MAX_IDLE_CONNS_PER_HOST=200` |
+| `MAX_FILE_DOWNLOAD_MB` | Maximum file download size (MB) | `64` | `MAX_FILE_DOWNLOAD_MB=128` |
+| `MAX_REQUEST_BODY_MB` | Maximum request body size after decompression (MB). Helps prevent zip bombs and out-of-memory errors. | `128` | `MAX_REQUEST_BODY_MB=256` |
+| `STREAM_SCANNER_MAX_BUFFER_MB` | Maximum SSE stream scanner buffer size (MB) | `128` | `STREAM_SCANNER_MAX_BUFFER_MB=128` |
+
+> [!WARNING]
+> **RELAY_TIMEOUT Configuration Warning**
+>
+> Use caution when setting `RELAY_TIMEOUT`. A timeout that is too short can cause billing discrepancies.
+
+    - The upstream API may complete and charge for a request even if the local system times out before recording the charge.
+
+    - This billing discrepancy may result in a financial loss for the system.
+
+    - Leave this variable unset unless you know what you are doing.
+
+## Channel Management Configuration
+
+| Environment Variable | Description | Default | Example |
+| -------------------- | ----------- | ------- | ------- |
+| `CHANNEL_UPDATE_FREQUENCY` | Interval for updating channel balances (minutes). The “Batch Balance Update” background task performs the updates. | - (disabled when unset) | `CHANNEL_UPDATE_FREQUENCY=1440` |
+| `CHANNEL_TEST_FREQUENCY` | Interval for periodic channel checks (minutes). Overrides the database setting. | - (uses the database setting when unset) | `CHANNEL_TEST_FREQUENCY=1440` |
+| `POLLING_INTERVAL` | Request polling interval (seconds) | `0` | `POLLING_INTERVAL=5` |
+| `CHANNEL_TEST_ENABLED` | Overrides the “Periodic Channel Testing” toggle in the UI when set | - (uses the database setting when unset) | `CHANNEL_TEST_ENABLED=false` |
+
+### Upstream Model Synchronization for Channels
+
+| Environment Variable | Description | Default | Example |
+| -------------------- | ----------- | ------- | ------- |
+| `CHANNEL_UPSTREAM_MODEL_UPDATE_TASK_ENABLED` | Enables periodic synchronization of upstream providers’ model lists | `true` | `CHANNEL_UPSTREAM_MODEL_UPDATE_TASK_ENABLED=false` |
+| `CHANNEL_UPSTREAM_MODEL_UPDATE_TASK_INTERVAL_MINUTES` | Model list synchronization interval (minutes) | `30` | `CHANNEL_UPSTREAM_MODEL_UPDATE_TASK_INTERVAL_MINUTES=60` |
+| `CHANNEL_UPSTREAM_MODEL_UPDATE_MIN_CHECK_INTERVAL_SECONDS` | Minimum interval between checks for a single channel (seconds) | `300` | `CHANNEL_UPSTREAM_MODEL_UPDATE_MIN_CHECK_INTERVAL_SECONDS=600` |
+
+## Model and Request Processing Configuration
+
+| Environment Variable | Description | Default | Example |
+| -------------------- | ----------- | ------- | ------- |
+| `FORCE_STREAM_OPTION` | Overrides the client’s `stream_options` parameter to always retrieve usage data for streaming responses | `true` | `FORCE_STREAM_OPTION=false` |
+| `CountToken` | Enables local token counting | `true` | `CountToken=false` |
+| `GET_MEDIA_TOKEN` | Counts image and audio tokens in streaming mode | `true` | `GET_MEDIA_TOKEN=false` |
+| `GET_MEDIA_TOKEN_NOT_STREAM` | Counts image and audio tokens in non-streaming mode | `false` | `GET_MEDIA_TOKEN_NOT_STREAM=true` |
+
+## Asynchronous Task Configuration
+
+| Environment Variable | Description | Default | Example |
+| -------------------- | ----------- | ------- | ------- |
+| `UPDATE_TASK` | Enables polling for asynchronous task updates (MJ, Suno, etc.) | `true` | `UPDATE_TASK=false` |
+| `TASK_QUERY_LIMIT` | Maximum number of tasks queried per polling cycle | `1000` | `TASK_QUERY_LIMIT=500` |
+| `TASK_TIMEOUT_MINUTES` | Asynchronous task timeout (minutes). When a task times out, New API marks it as failed and issues a refund. Set to `0` to disable the timeout. | `4320` | `TASK_TIMEOUT_MINUTES=720` |
+| `TASK_PRICE_PATCH` | Task pricing override. Listed models are billed per request only. Separate model names with commas. | - | `TASK_PRICE_PATCH=sora-2,sora-2-pro` |
+| `TASK_PLUGIN_ENABLED` | Initial value of the global “Enable Plugins” toggle. Once the toggle is saved in the UI, the saved value takes precedence. | `true` | `TASK_PLUGIN_ENABLED=false` |
+| `TASK_POLL_MAX_FAILURES` | Number of consecutive unrecognized or transient polling failures before New API marks a task as failed and issues a refund | `20` | `TASK_POLL_MAX_FAILURES=10` |
+
+## Model-Specific Configuration
+
+| Environment Variable | Description | Default | Example |
+| -------------------- | ----------- | ------- | ------- |
+| `AZURE_DEFAULT_API_VERSION` | Default API version for Azure channels | `2025-04-01-preview` | `AZURE_DEFAULT_API_VERSION=2023-05-15` |
+| `COHERE_SAFETY_SETTING` | Cohere model safety setting | `NONE` | `COHERE_SAFETY_SETTING=CONTEXTUAL` |
+| `DIFY_DEBUG` | Enables workflow and node information in Dify channel output | `true` | `DIFY_DEBUG=false` |
+
+## Subscription Cache Configuration
+
+| Environment Variable | Description | Default | Example |
+| -------------------- | ----------- | ------- | ------- |
+| `SUBSCRIPTION_PLAN_CACHE_TTL` | Subscription plan cache TTL (seconds) | `300` | `SUBSCRIPTION_PLAN_CACHE_TTL=600` |
+| `SUBSCRIPTION_PLAN_INFO_CACHE_TTL` | Subscription plan details cache TTL (seconds) | `120` | `SUBSCRIPTION_PLAN_INFO_CACHE_TTL=300` |
+| `SUBSCRIPTION_PLAN_CACHE_CAP` | Maximum capacity of the subscription plan cache | `5000` | `SUBSCRIPTION_PLAN_CACHE_CAP=10000` |
+| `SUBSCRIPTION_PLAN_INFO_CACHE_CAP` | Maximum capacity of the subscription plan details cache | `10000` | `SUBSCRIPTION_PLAN_INFO_CACHE_CAP=20000` |
+
+## Other Configuration
+
+| Environment Variable | Description | Default | Example |
+| -------------------- | ----------- | ------- | ------- |
+| `ERROR_LOG_ENABLED` | Records error logs and displays them in the frontend | `false` | `ERROR_LOG_ENABLED=true` |
+| `SMTP_STARTTLS_ENABLE` | Controls whether “SMTP Encryption Method” is initially set to STARTTLS for outgoing email. The legacy name `SMTP_STARTTLS_ENABLED` is still supported. | `false` | `SMTP_STARTTLS_ENABLE=true` |
+| `SMTP_INSECURE_SKIP_VERIFY` | Initial value of “Skip SMTP TLS Certificate Verification” for outgoing email. The legacy name `SMTP_TLS_INSECURE_SKIP_VERIFY` is still supported. | `false` | `SMTP_INSECURE_SKIP_VERIFY=true` |
+
+## Analytics
+
+| Environment Variable | Description | Default | Example |
+| -------------------- | ----------- | ------- | ------- |
+| `UMAMI_WEBSITE_ID` | Umami website ID | - | `UMAMI_WEBSITE_ID=xxxx-xxxx` |
+| `UMAMI_SCRIPT_URL` | Umami script URL | `https://analytics.umami.is/script.js` | `UMAMI_SCRIPT_URL=https://umami.example.com/script.js` |
+| `GOOGLE_ANALYTICS_ID` | Google Analytics 4 website measurement ID | - | `GOOGLE_ANALYTICS_ID=G-XXXXXXX` |
+
+## Metadata Synchronization
+
+| Environment Variable | Description | Default | Example |
+| -------------------- | ----------- | ------- | ------- |
+| `SYNC_UPSTREAM_BASE` | Upstream base URL for model and provider metadata | `https://basellm.github.io/llm-metadata` | `SYNC_UPSTREAM_BASE=https://mirror.example.com/llm-metadata` |
+| `SYNC_HTTP_TIMEOUT_SECONDS` | HTTP timeout for synchronization (seconds) | `10` | `SYNC_HTTP_TIMEOUT_SECONDS=15` |
+| `SYNC_HTTP_RETRY` | Number of synchronization retries | `3` | `SYNC_HTTP_RETRY=5` |
+| `SYNC_HTTP_MAX_MB` | Maximum response body size (MB) | `10` | `SYNC_HTTP_MAX_MB=20` |
+
+## Frontend Configuration
+
+| Environment Variable | Description | Default | Example |
+| -------------------- | ----------- | ------- | ------- |
+| `VITE_REACT_APP_SERVER_URL` | Backend base URL for frontend requests (set at build time) | - | `VITE_REACT_APP_SERVER_URL=https://api.example.com` |
+
+> [!NOTE]
+> **Build-Time Variable**
+>
+> Vite injects `VITE_REACT_APP_SERVER_URL` when building the frontend. Changing it requires rebuilding the frontend.
+
+## Pyroscope Continuous Profiling
+
+| Environment Variable | Description | Default | Example |
+| -------------------- | ----------- | ------- | ------- |
+| `PYROSCOPE_URL` | Pyroscope server URL. Leave blank to disable profiling. | - | `PYROSCOPE_URL=http://pyroscope:4040` |
+| `PYROSCOPE_APP_NAME` | Application name reported to Pyroscope | `new-api` | `PYROSCOPE_APP_NAME=my-api` |
+| `PYROSCOPE_BASIC_AUTH_USER` | Pyroscope Basic Auth username | - | `PYROSCOPE_BASIC_AUTH_USER=admin` |
+| `PYROSCOPE_BASIC_AUTH_PASSWORD` | Pyroscope Basic Auth password | - | `PYROSCOPE_BASIC_AUTH_PASSWORD=secret` |
+| `HOSTNAME` | Hostname label reported to Pyroscope | `new-api` | `HOSTNAME=node-1` |
+| `PYROSCOPE_MUTEX_RATE` | Mutex profiling sampling rate | `5` | `PYROSCOPE_MUTEX_RATE=10` |
+| `PYROSCOPE_BLOCK_RATE` | Block profiling sampling rate | `5` | `PYROSCOPE_BLOCK_RATE=10` |
+
+## LinuxDo OAuth
+
+The defaults work for most deployments.
+
+| Environment Variable | Description | Default | Example |
+| -------------------- | ----------- | ------- | ------- |
+| `LINUX_DO_TOKEN_ENDPOINT` | LinuxDo token endpoint | `https://connect.linux.do/oauth2/token` | `LINUX_DO_TOKEN_ENDPOINT=https://connect.linux.do/oauth2/token` |
+| `LINUX_DO_USER_ENDPOINT` | LinuxDo user endpoint | `https://connect.linux.do/api/user` | `LINUX_DO_USER_ENDPOINT=https://connect.linux.do/api/user` |
+
+## Debugging
+
+| Environment Variable | Description | Default | Example |
+| -------------------- | ----------- | ------- | ------- |
+| `DEBUG` | Enables debug mode, including GORM debug output | `false` | `DEBUG=true` |
+| `GIN_MODE` | Gin runtime mode | `release` | `GIN_MODE=debug` |
+| `ENABLE_PPROF` | Enables pprof profiling on port 8005 | `false` | `ENABLE_PPROF=true` |
+
+## Deprecated Environment Variables
+
+The following environment variables are deprecated. Use the corresponding options in the System Settings UI.
+
+| Environment Variable | Replacement |
+| -------------------- | ----------- |
+| `GEMINI_MODEL_MAP` | Configure under System Settings → Model Settings |
+| `GEMINI_SAFETY_SETTING` | Configure under System Settings → Model Settings |
+| `GEMINI_VISION_MAX_IMAGE_NUM` | Configure under System Settings → Model Settings |
+
+## Multi-Node Deployment Example
+
+All nodes in a multi-node deployment must use the same remote database and `SESSION_SECRET`. Nodes can share one Redis instance, run separate Redis instances, or run without Redis. For details on how these configurations behave, see the [Cluster Deployment Guide](../deployment-methods/cluster-deployment.md).
+
+### Primary Node Configuration
+
+```bash
+# 数据库配置 - 使用远程数据库
+SQL_DSN=postgresql://newapi:password@db-server:5432/oneapi
+
+# 安全配置
+SESSION_SECRET=your_unique_session_secret
+CRYPTO_SECRET=your_unique_crypto_secret
+
+# Redis缓存配置（也可使用本节点 Redis，或省略以禁用 Redis）
+REDIS_CONN_STRING=redis://default:password@redis-server:6379
+```
+
+### Secondary Node Configuration
+
+```bash
+# 数据库配置 - 使用相同的远程数据库
+SQL_DSN=postgresql://newapi:password@db-server:5432/oneapi
+
+# 安全配置 - SESSION_SECRET 与主节点相同；共享 Redis 时 CRYPTO_SECRET 也相同
+SESSION_SECRET=your_unique_session_secret
+CRYPTO_SECRET=your_unique_crypto_secret
+
+# Redis缓存配置 - 可与主节点相同，也可指向本节点独立 Redis
+REDIS_CONN_STRING=redis://default:password@redis-slave-node:6379
+
+# 节点类型设置
+NODE_TYPE=slave
+
+# 可选：前端基础URL
+# FRONTEND_BASE_URL=https://<your-newapi-domain>
+
+# 可选：同步频率
+SYNC_FREQUENCY=60
+```
+
+> [!NOTE]
+> **Complete Cluster Configuration**
+>
+> This example uses a separate Redis instance for each node. To share a Redis instance, set the same `REDIS_CONN_STRING` on both nodes. Without Redis, session validation queries the shared database directly. For the complete configuration and consistency guarantees, see the [Cluster Deployment Guide](../deployment-methods/cluster-deployment.md).
+
+## Environment Variables in Docker Compose
+
+The following example shows how to set environment variables in a Docker Compose configuration file.
+
+```yaml
+services:
+  new-api:
+    image: calciumion/new-api:latest
+    environment:
+      - TZ=Asia/Shanghai
+      - SQL_DSN=postgresql://newapi:123456@postgres:5432/oneapi
+      - REDIS_CONN_STRING=redis://default:redispw@redis:6379
+      - SESSION_SECRET=your_unique_session_secret
+      - CRYPTO_SECRET=your_unique_crypto_secret
+      - MEMORY_CACHE_ENABLED=true
+      - GENERATE_DEFAULT_TOKEN=true
+      - STREAMING_TIMEOUT=120
+      - CHANNEL_UPDATE_FREQUENCY=1440
+```
+
+For the complete Docker Compose configuration and additional environment variable options, see the [Docker Compose Configuration Guide](docker-compose-yml.md).

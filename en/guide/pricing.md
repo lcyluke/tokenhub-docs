@@ -1,0 +1,5 @@
+# Pricing
+
+Here you can view site-wide model pricing.
+
+![Pricing](../../assets/guide/pricing.png)

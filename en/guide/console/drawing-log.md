@@ -1,0 +1,8 @@
+# Drawing Log
+
+```
+
+Here you can view Midjourney task records
+
+![Drawing Log](/assets/guide/drawing-log.png)
+```
